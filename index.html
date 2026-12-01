@@ -1,0 +1,4165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Chuqian Chen works on clinical AI evaluation, virtual medication benchmarks, patient world models, and reproducible health data.">
+  <meta name="theme-color" content="#1a291a">
+  <title>Chuqian Chen — AI Research &amp; Engineering</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Noto+Serif+SC:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f7f6ee;
+      --bg-warm: #f0efe3;
+      --surface: #fcfcf6;
+      --surface-pure: #ffffff;
+      --surface-sage: #eef3e1;
+      --ink: #1f2e1e;
+      --ink-2: #3b4f37;
+      --muted: #62735a;
+      --line: #dce3cf;
+      --line-strong: #c4d1b2;
+      --accent: #567a44;
+      --accent-soft: #e0eccb;
+      --accent-ink: #3c592e;
+      --dark: #1a291a;
+      --dark-2: #243823;
+      --dark-ink: #f2f6e9;
+      --dark-muted: #b3c4a7;
+      --lime: #d5e89e;
+      /* Companion Japanese botanical & ceramic accents */
+      --amber: #b3733e;
+      --amber-soft: #f6eadb;
+      --yuzu: #b58d35;
+      --yuzu-soft: #f6efd6;
+      --celadon: #3f6d70;
+      --celadon-soft: #e3f0f0;
+      --slate: #48697c;
+      --slate-soft: #e7eff4;
+      --clay: #9e5c55;
+      --clay-soft: #f5e7e4;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      --font-serif: 'Newsreader', 'Noto Serif SC', Georgia, 'Times New Roman', serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --radius-sm: 8px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --shadow-sm: 0 2px 8px rgba(31, 46, 30, 0.04), 0 1px 2px rgba(31, 46, 30, 0.03);
+      --shadow-md: 0 14px 34px -12px rgba(31, 46, 30, 0.13), 0 4px 12px -4px rgba(31, 46, 30, 0.05);
+      --shadow-lg: 0 30px 68px -24px rgba(24, 39, 23, 0.44);
+      --container: 1240px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 104px;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse 64% 560px at 8% 120px, rgba(204, 228, 162, 0.54), transparent 68%),
+        radial-gradient(ellipse 52% 460px at 92% 70px, rgba(242, 214, 172, 0.44), transparent 65%),
+        radial-gradient(ellipse 58% 520px at 50% 42%, rgba(196, 224, 220, 0.24), transparent 66%),
+        radial-gradient(ellipse 55% 480px at 14% 78%, rgba(238, 220, 186, 0.34), transparent 65%),
+        var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Subtle washi paper grain overlay */
+    .paper-grain {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      pointer-events: none;
+      opacity: 0.035;
+      mix-blend-mode: multiply;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 180px 180px;
+    }
+
+    ::selection {
+      background: #cfe3a8;
+      color: var(--dark);
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+      border-radius: 6px;
+    }
+
+    .sr-only, .skip {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
+    .skip:focus {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      width: auto;
+      height: auto;
+      clip: auto;
+      padding: 10px 16px;
+      background: var(--dark);
+      color: var(--dark-ink);
+      border-radius: 8px;
+      z-index: 100;
+      font-size: 13px;
+    }
+
+    /* Reading progress bar */
+    .reading-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2.5px;
+      z-index: 45;
+      pointer-events: none;
+    }
+    .reading-progress span {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, #4b6e3b, #8cb363, #d9b45b, #5e9794);
+      transform: scaleX(0);
+      transform-origin: left;
+      will-change: transform;
+    }
+
+    /* Header — morphs into floating frosted pill on scroll */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 35;
+      padding: 0;
+      transition: padding 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .header-inner {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 18px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      border-bottom: 1px solid rgba(220, 227, 207, 0.78);
+      background: rgba(247, 246, 238, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition:
+        max-width 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+        padding 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+        border-radius 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+        background 0.35s ease,
+        box-shadow 0.35s ease,
+        border-color 0.35s ease;
+    }
+
+    header.is-scrolled {
+      padding: 12px 20px 0;
+    }
+
+    header.is-scrolled .header-inner {
+      max-width: 960px;
+      padding: 10px 14px 10px 24px;
+      border-radius: 999px;
+      border: 1px solid rgba(196, 209, 178, 0.85);
+      background: rgba(252, 252, 246, 0.88);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      box-shadow: 0 14px 36px -14px rgba(26, 41, 26, 0.2), 0 2px 6px rgba(26, 41, 26, 0.05);
+    }
+
+    .wordmark {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      font-size: 13px;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .wordmark span {
+      padding-left: 11px;
+      border-left: 1px solid var(--line-strong);
+      font-family: var(--font-serif);
+      font-size: 14px;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink-2);
+    }
+
+    nav a:not(.nav-contact) {
+      position: relative;
+      padding: 4px 0;
+      transition: color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    nav a:not(.nav-contact)::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 100%;
+      bottom: -2px;
+      height: 1.5px;
+      background: var(--accent);
+      transition: right 0.25s ease;
+    }
+
+    nav a:not(.nav-contact):hover,
+    nav a:not(.nav-contact)[aria-current="location"] {
+      color: var(--ink);
+    }
+
+    nav a:not(.nav-contact):hover::after,
+    nav a:not(.nav-contact)[aria-current="location"]::after {
+      right: 0;
+    }
+
+    .nav-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: rgba(238, 243, 225, 0.85);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      gap: 2px;
+    }
+
+    .lang-toggle span {
+      padding: 4px 9px;
+      border-radius: 999px;
+      color: var(--muted);
+      transition: background 0.2s ease, color 0.2s ease;
+      line-height: 1;
+    }
+
+    .lang-toggle span.active {
+      background: var(--dark);
+      color: var(--dark-ink);
+    }
+
+    .nav-contact {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface-pure);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    .nav-contact:hover {
+      background: var(--dark);
+      border-color: var(--dark);
+      color: var(--dark-ink);
+      transform: translateY(-1px);
+    }
+
+    /* Shared typography & layout */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .eyebrow i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #6d944c;
+      box-shadow: 0 0 0 3px rgba(109, 148, 76, 0.22);
+      display: inline-block;
+    }
+
+    em {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      color: var(--ink);
+    }
+
+    p { color: var(--muted); }
+
+    .section {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 92px 32px;
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .section-heading .eyebrow::before {
+      content: '';
+      width: 24px;
+      height: 1px;
+      background: currentColor;
+      opacity: 0.55;
+    }
+
+    .section-heading h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(36px, 4.2vw, 54px);
+      font-weight: 400;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+      margin-top: 14px;
+    }
+
+    .section-heading h2 em { color: var(--accent); }
+
+    .section-heading > p {
+      max-width: 390px;
+      font-size: 14.5px;
+      line-height: 1.75;
+      margin: 0 0 6px;
+      color: var(--muted);
+    }
+
+    /* Buttons */
+    .button {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 13px 22px;
+      border-radius: 10px;
+      background: var(--dark);
+      color: var(--dark-ink);
+      font-size: 14px;
+      font-weight: 500;
+      border: 1px solid var(--dark);
+      box-shadow: 0 8px 20px -8px rgba(26, 41, 26, 0.45);
+      transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .button:hover {
+      background: #2b4426;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px -10px rgba(26, 41, 26, 0.5);
+    }
+
+    .button-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 20px;
+      border-radius: 10px;
+      border: 1px solid var(--line-strong);
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 500;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .button-ghost:hover {
+      background: var(--surface-pure);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    /* Hero */
+    .hero {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 64px 32px 72px;
+      display: grid;
+      grid-template-columns: 1.06fr 0.96fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hero-copy .eyebrow {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.76);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hero-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid #e2cfa8;
+      background: linear-gradient(120deg, rgba(247, 237, 214, 0.85), rgba(233, 242, 214, 0.78));
+      font-size: 11.5px;
+      font-weight: 500;
+      color: #6c4b23;
+    }
+
+    .hero-status i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #c5843c;
+      animation: status-pulse 2.6s ease-in-out infinite;
+    }
+
+    @keyframes status-pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(197, 132, 60, 0.48); }
+      50% { box-shadow: 0 0 0 5px rgba(197, 132, 60, 0); }
+    }
+
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(46px, 5.2vw, 74px);
+      font-weight: 400;
+      letter-spacing: -0.03em;
+      line-height: 1.06;
+      margin: 24px 0 22px;
+    }
+
+    html[lang="zh"] .hero h1 {
+      letter-spacing: -0.01em;
+      line-height: 1.18;
+      font-size: clamp(40px, 4.6vw, 64px);
+    }
+
+    .hero h1 em { color: var(--accent); }
+
+    .hero-copy > p {
+      font-size: 17px;
+      line-height: 1.78;
+      color: var(--ink-2);
+      max-width: 470px;
+      margin: 0;
+    }
+
+    .hero-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 32px;
+    }
+
+    .hero-index {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      margin-top: 44px;
+      padding-top: 26px;
+      border-top: 1px solid var(--line);
+      max-width: 490px;
+    }
+
+    .hero-index a {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 8px 10px;
+      margin: -8px -10px;
+      border-radius: 10px;
+      transition: background 0.2s ease;
+    }
+
+    .hero-index a:hover {
+      background: rgba(220, 234, 198, 0.52);
+    }
+
+    .hero-index b {
+      font-family: var(--font-serif);
+      font-size: 32px;
+      font-weight: 400;
+      line-height: 1;
+      color: var(--ink);
+    }
+
+    .hero-index span {
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    /* Ceremonial Matcha + Yuzu Gold + Celadon Hero Art */
+    .network-art {
+      position: relative;
+      aspect-ratio: 1 / 1.04;
+      border-radius: 24px 24px 58px 24px;
+      background:
+        radial-gradient(circle at 76% 24%, rgba(235, 198, 118, 0.22) 0%, transparent 44%),
+        radial-gradient(circle at 22% 82%, rgba(116, 194, 182, 0.18) 0%, transparent 46%),
+        radial-gradient(circle at 50% 48%, rgba(164, 206, 112, 0.26) 0%, rgba(92, 134, 67, 0.12) 38%, transparent 66%),
+        radial-gradient(ellipse at 32% 24%, #344f2c 0%, #1f331e 48%, #132114 100%);
+      border: 1px solid rgba(214, 232, 166, 0.26);
+      box-shadow: var(--shadow-lg), 0 0 0 8px rgba(234, 238, 214, 0.8), 0 0 0 9px rgba(214, 216, 186, 0.92);
+      color: var(--dark-ink);
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .network-art::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: 0.24;
+      background-image: radial-gradient(#d5e89e 0.65px, transparent 0.65px);
+      background-size: 24px 24px;
+      pointer-events: none;
+    }
+
+    .network-art::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(145deg, rgba(235, 248, 198, 0.1), transparent 46%, rgba(10, 20, 10, 0.28));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .network-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 1;
+    }
+
+    .network-rings {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .orbit-slow {
+      transform-origin: 300px 305px;
+      animation: orbit-spin 58s linear infinite;
+    }
+
+    .orbit-rev {
+      transform-origin: 300px 305px;
+      animation: orbit-spin 42s linear infinite reverse;
+    }
+
+    .core-medallion {
+      position: absolute;
+      left: 50%;
+      top: 48%;
+      transform: translate(-50%, -50%);
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 35% 30%, rgba(74, 110, 56, 0.85), rgba(24, 42, 23, 0.92));
+      border: 1px solid rgba(213, 232, 158, 0.58);
+      box-shadow:
+        0 0 0 8px rgba(213, 232, 158, 0.08),
+        0 0 36px rgba(186, 224, 120, 0.28),
+        inset 0 1px 1px rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      z-index: 3;
+      pointer-events: none;
+      animation: core-breathe 5.5s ease-in-out infinite;
+    }
+
+    .core-medallion span {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      line-height: 1;
+      color: #f4f9e8;
+      letter-spacing: -0.02em;
+    }
+
+    .core-medallion small {
+      font-family: var(--font-mono);
+      font-size: 7.5px;
+      letter-spacing: 0.16em;
+      color: var(--lime);
+      margin-top: 3px;
+    }
+
+    .art-top, .art-bottom {
+      position: absolute;
+      left: 24px;
+      right: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      color: #bdd0ae;
+      z-index: 4;
+    }
+
+    .art-top { top: 22px; }
+
+    .art-top span:first-child {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #e6f2d5;
+    }
+
+    .art-top i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--lime);
+      box-shadow: 0 0 12px var(--lime);
+      display: inline-block;
+    }
+
+    .art-bottom {
+      bottom: 20px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(196, 220, 158, 0.2);
+      gap: 12px;
+    }
+
+    .network-process {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      color: #d3e2be;
+    }
+
+    .network-process b {
+      font-weight: 400;
+      color: #84a26d;
+    }
+
+    .motion-toggle {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.04em;
+      border: 1px solid rgba(205, 228, 160, 0.3);
+      background: rgba(28, 45, 25, 0.72);
+      color: #dbe8c8;
+      border-radius: 999px;
+      padding: 5px 12px;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .motion-toggle:hover {
+      background: rgba(74, 108, 56, 0.85);
+      border-color: rgba(213, 232, 158, 0.65);
+      color: #f8fce8;
+    }
+
+    .network-label {
+      position: absolute;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      padding: 12px 15px;
+      background: linear-gradient(135deg, rgba(46, 72, 39, 0.8), rgba(24, 41, 22, 0.88));
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(213, 232, 158, 0.28);
+      box-shadow: 0 14px 30px rgba(8, 18, 8, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      cursor: default;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .network-label:hover,
+    .network-label.is-active {
+      border-color: rgba(226, 244, 174, 0.78);
+      background: linear-gradient(135deg, rgba(64, 100, 50, 0.9), rgba(28, 49, 25, 0.92));
+      box-shadow: 0 18px 36px rgba(8, 18, 8, 0.45), 0 0 24px rgba(210, 236, 148, 0.26);
+    }
+
+    .network-label > span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.12em;
+      color: var(--lime);
+      margin-bottom: 3px;
+    }
+
+    .network-label > span::before {
+      content: '';
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--lime);
+      box-shadow: 0 0 8px var(--lime);
+    }
+
+    .network-label b {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: #f4f9ea;
+    }
+
+    .network-label small {
+      font-size: 11px;
+      color: #bfd2b2;
+      margin-top: 2px;
+    }
+
+    .label-data { left: 5%; top: 15%; animation: label-drift 8s ease-in-out infinite; }
+    .label-evidence {
+      right: 4.5%; top: 41%;
+      animation: label-drift 9s -3s ease-in-out infinite;
+      border-color: rgba(242, 206, 132, 0.34);
+    }
+    .label-evidence > span { color: #f4d68c; }
+    .label-evidence > span::before { background: #f4d68c; box-shadow: 0 0 8px #f4d68c; }
+    .label-evidence:hover, .label-evidence.is-active {
+      border-color: rgba(244, 214, 140, 0.85);
+      box-shadow: 0 18px 36px rgba(8, 18, 8, 0.45), 0 0 24px rgba(244, 214, 140, 0.25);
+    }
+    .label-agent {
+      left: 8%; bottom: 16%;
+      animation: label-drift 10s -5s ease-in-out infinite;
+      border-color: rgba(154, 220, 208, 0.34);
+    }
+    .label-agent > span { color: #9ee0d2; }
+    .label-agent > span::before { background: #9ee0d2; box-shadow: 0 0 8px #9ee0d2; }
+    .label-agent:hover, .label-agent.is-active {
+      border-color: rgba(158, 224, 210, 0.85);
+      box-shadow: 0 18px 36px rgba(8, 18, 8, 0.45), 0 0 24px rgba(158, 224, 210, 0.24);
+    }
+
+    .network-art.motion-paused * { animation-play-state: paused !important; }
+
+    @keyframes enter-page {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes orbit-spin { to { transform: rotate(360deg); } }
+    @keyframes core-breathe {
+      0%, 100% { box-shadow: 0 0 0 8px rgba(213, 232, 158, 0.08), 0 0 32px rgba(186, 224, 120, 0.24), inset 0 1px 1px rgba(255, 255, 255, 0.22); }
+      50% { box-shadow: 0 0 0 12px rgba(213, 232, 158, 0.14), 0 0 48px rgba(186, 224, 120, 0.44), inset 0 1px 1px rgba(255, 255, 255, 0.28); }
+    }
+    @keyframes label-drift {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .hero-copy { animation: enter-page 0.75s ease-out both; }
+    .network-art { animation: enter-page 0.95s 0.1s ease-out both; }
+
+    /* Focus strip (3 pillars) */
+    .focus-wrap {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    .focus-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: linear-gradient(125deg, #f0f5e5 0%, #fcfcf6 65%, #f5f8ec 100%);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .focus-item {
+      padding: 28px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .focus-item + .focus-item {
+      border-left: 1px solid var(--line);
+    }
+
+    .focus-icon {
+      flex-shrink: 0;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid #c6d6b5;
+      background: linear-gradient(145deg, #ffffff, #e6f0d6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+    }
+
+    .focus-item:nth-child(2) .focus-icon {
+      border-color: #e2caa7;
+      background: linear-gradient(145deg, #ffffff, var(--amber-soft));
+      color: var(--amber);
+    }
+    .focus-item:nth-child(2) .focus-item-meta b { color: var(--amber); }
+
+    .focus-item:nth-child(3) .focus-icon {
+      border-color: #bdd6d6;
+      background: linear-gradient(145deg, #ffffff, var(--celadon-soft));
+      color: var(--celadon);
+    }
+    .focus-item:nth-child(3) .focus-item-meta b { color: var(--celadon); }
+
+    .focus-item-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .focus-item-meta b {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--accent);
+    }
+
+    .focus-item strong {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+
+    .focus-item p {
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--muted);
+      margin: 6px 0 0;
+    }
+
+    /* Filters */
+    .filters {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 5px;
+      border-radius: 999px;
+      background: #ebf0df;
+      border: 1px solid var(--line);
+      margin-bottom: 32px;
+    }
+
+    .filters button {
+      border: 0;
+      background: transparent;
+      color: var(--ink-2);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 18px;
+      border-radius: 999px;
+      transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .filters button small {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      opacity: 0.65;
+      margin-left: 6px;
+    }
+
+    .filters button:not(.active):hover {
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--ink);
+    }
+
+    .filters button.active {
+      background: var(--dark);
+      color: var(--dark-ink);
+      box-shadow: 0 3px 10px rgba(26, 41, 26, 0.2);
+    }
+
+    /* Project cards — Featured Bento Flagship + 2-col grid */
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+    }
+
+    .project-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding: 14px 14px 26px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+
+    .project-card::before {
+      content: '';
+      position: absolute;
+      inset: -1px -1px auto;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), #a4c37e, transparent);
+      border-radius: var(--radius-md) var(--radius-md) 0 0;
+      opacity: 0;
+      transition: opacity 0.28s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+      border-color: #b4c8a2;
+    }
+
+    .project-card:hover::before { opacity: 1; }
+    .project-card[hidden] { display: none; }
+
+    /* Flagship Featured Card */
+    .project-card.is-featured {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1.24fr 0.86fr;
+      gap: 28px;
+      padding: 18px 26px 18px 18px;
+      background: linear-gradient(135deg, #fdfdf8 0%, #f4f8e8 58%, #faf4e2 100%);
+      border-color: #cdd9b8;
+      box-shadow: var(--shadow-md);
+      align-items: stretch;
+    }
+
+    .project-card.is-featured::before {
+      opacity: 1;
+      background: linear-gradient(90deg, #567a44, #c59b43, #689996 85%, transparent);
+    }
+
+    .project-card.is-featured .project-body {
+      padding: 14px 6px 10px;
+    }
+
+    .project-card.is-featured h3 {
+      font-size: 32px;
+      margin: 14px 0 12px;
+    }
+
+    .project-card.is-featured .project-desc {
+      font-size: 15px;
+      line-height: 1.75;
+    }
+
+    .featured-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      align-self: flex-start;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: linear-gradient(120deg, #1d2f1d, #364e2a);
+      color: #f3dc93;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 12px rgba(29, 47, 29, 0.18);
+    }
+
+    .featured-summary {
+      margin: 4px 0 18px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid #dce5cf;
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--ink-2);
+    }
+
+    .featured-summary strong {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .project-visual {
+      padding: 16px 16px 14px;
+      border-radius: 11px;
+      background: linear-gradient(145deg, #eff5e3, #e8f0d8);
+      border: 1px solid #d7e3c5;
+      color: #2c4427;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .tone-1 { background: linear-gradient(145deg, #eef4e4, #e5eed8); border-color: #d4e0c4; }
+    .tone-2 { background: linear-gradient(145deg, #f5e9e6, #eedcd7); border-color: #e2c7c0; color: #542e2a; }
+    .tone-3 { background: linear-gradient(145deg, #e7f1f1, #dcebeb); border-color: #c6dcdc; color: #24474a; }
+    .tone-4 { background: linear-gradient(145deg, #f6f1df, #efe7ce); border-color: #e3d6b3; color: #4c3d1e; }
+    .tone-5 { background: linear-gradient(145deg, #f6ece0, #eeddcb); border-color: #e2cbb4; color: #543724; }
+    .tone-6 { background: linear-gradient(145deg, #e9f0f4, #dde7ee); border-color: #c8d8e3; color: #284252; }
+
+    /* Per-card subtle companion color accents */
+    .project-card[data-tone="2"]::before { background: linear-gradient(90deg, var(--clay), #d6968d, transparent); }
+    .project-card[data-tone="2"] .project-meta > span:first-child::before { background: var(--clay); }
+    .project-card[data-tone="2"] .project-meta > span:last-child { background: var(--clay-soft); border-color: #e3c8c2; color: #783f39; }
+
+    .project-card[data-tone="3"]::before { background: linear-gradient(90deg, var(--celadon), #7eb5b5, transparent); }
+    .project-card[data-tone="3"] .project-meta > span:first-child::before { background: var(--celadon); }
+    .project-card[data-tone="3"] .project-meta > span:last-child { background: var(--celadon-soft); border-color: #c5dbdc; color: #2c5558; }
+
+    .project-card[data-tone="4"]::before { background: linear-gradient(90deg, var(--yuzu), #dfbe68, transparent); }
+    .project-card[data-tone="4"] .project-meta > span:first-child::before { background: var(--yuzu); }
+    .project-card[data-tone="4"] .project-meta > span:last-child { background: var(--yuzu-soft); border-color: #e4d4a6; color: #75581b; }
+
+    .project-card[data-tone="5"]::before { background: linear-gradient(90deg, var(--amber), #d99b66, transparent); }
+    .project-card[data-tone="5"] .project-meta > span:first-child::before { background: var(--amber); }
+    .project-card[data-tone="5"] .project-meta > span:last-child { background: var(--amber-soft); border-color: #e2c7ad; color: #7a4923; }
+
+    .project-card[data-tone="6"]::before { background: linear-gradient(90deg, var(--slate), #7ea3b8, transparent); }
+    .project-card[data-tone="6"] .project-meta > span:first-child::before { background: var(--slate); }
+    .project-card[data-tone="6"] .project-meta > span:last-child { background: var(--slate-soft); border-color: #c9dae4; color: #315061; }
+
+    .visual-top,
+    .visual-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .visual-top {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      padding: 0 2px 11px;
+      border-bottom: 1px solid rgba(44, 68, 39, 0.14);
+      color: var(--ink-2);
+    }
+
+    .visual-top > span:last-child { opacity: 0.65; }
+
+    .visual-bottom {
+      padding: 11px 2px 0;
+      border-top: 1px solid rgba(44, 68, 39, 0.14);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink-2);
+    }
+
+    .visual-bottom > span { max-width: 66%; }
+
+    .project-card .figure-expand {
+      border: 1px solid rgba(44, 68, 39, 0.22);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.8);
+      font-size: 11.5px;
+      font-weight: 500;
+      white-space: nowrap;
+      padding: 5px 12px;
+      color: var(--accent-ink);
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .project-card .figure-expand:hover {
+      background: #ffffff;
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .method-figure {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+      margin: 10px 0 6px;
+      font-family: var(--font-sans);
+    }
+
+    .f-panel { fill: rgba(255, 255, 255, 0.72); stroke: rgba(45, 72, 42, 0.14); stroke-width: 1; }
+    .f-card { fill: #ffffff; stroke: rgba(45, 72, 42, 0.18); stroke-width: 1; filter: drop-shadow(0 6px 12px rgba(28, 46, 26, 0.06)); }
+    .f-card-soft { fill: rgba(255, 255, 255, 0.88); stroke: rgba(45, 72, 42, 0.14); stroke-width: 1; }
+    .f-accent, .f-hub { fill: #253d22; stroke: #1b2f19; stroke-width: 1; filter: drop-shadow(0 8px 16px rgba(25, 45, 23, 0.2)); }
+    .f-title { fill: #1d2e1c; font-family: var(--font-serif); font-size: 16.5px; font-weight: 500; letter-spacing: -0.015em; }
+    .f-heading { fill: #557249; font-family: var(--font-mono); font-size: 9.5px; font-weight: 600; letter-spacing: 0.11em; }
+    .f-number { fill: #6c8d56; font-family: var(--font-mono); font-size: 10.5px; font-weight: 600; }
+    .f-label { fill: #1f331d; font-size: 12.5px; font-weight: 600; }
+    .f-sub { fill: #5e7157; font-size: 10px; }
+    .f-white { fill: #f5fae9; font-size: 12.5px; font-weight: 600; }
+    .f-white-sub { fill: #cfe2bc; font-size: 10px; }
+    .f-note { fill: #697b60; font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.03em; }
+    .f-arrow { fill: none; stroke: #769562; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .f-dashed { stroke-dasharray: 5 4; }
+    .f-network { fill: none; stroke: #8aa874; stroke-width: 1.25; stroke-linecap: round; }
+    .f-node { fill: #6c944c; stroke: #ffffff; stroke-width: 1.6; }
+    .f-node-surface { fill: #f2f7e6; stroke: #9fb98a; stroke-width: 1.1; }
+    .f-chip { fill: #eef4e1; stroke: #cfddc0; stroke-width: 0.9; }
+    .f-chip-warm { fill: #f8eed8; stroke: #e3cc9d; stroke-width: 0.9; }
+    .f-chip-cool { fill: #e6f2f2; stroke: #bfd9da; stroke-width: 0.9; }
+    .f-token { fill: #bcd49a; }
+    .f-cell { fill: #3f6f72; }
+    .f-gridline { fill: none; stroke: #e3e8da; stroke-width: 1; }
+    .f-warning { fill: #f5dfb0; stroke: #d8b263; stroke-width: 0.8; }
+    .f-phone { fill: #253023; stroke: #3e4e3a; stroke-width: 1.5; filter: drop-shadow(0 8px 16px rgba(34, 46, 30, 0.18)); }
+    .f-wall { fill: #f4ead7; stroke: #d6c3a4; stroke-width: 1; }
+    .f-route { fill: none; stroke: #b57242; stroke-width: 1.8; stroke-dasharray: 4 4; stroke-linecap: round; }
+    .f-hold { fill: #c67643; stroke: #8a4b25; stroke-width: 1; }
+    .f-hold-green { fill: #6d9254; stroke: #486435; stroke-width: 1; }
+    .f-hold-gold { fill: #d4a64a; stroke: #987124; stroke-width: 1; }
+    .f-retina { fill: #e6b87c; stroke: #be894e; stroke-width: 1; }
+    .f-vessel { fill: none; stroke: #a65c3a; stroke-width: 1.25; stroke-linecap: round; }
+    .f-oct { fill: none; stroke: #4d788b; stroke-width: 1.5; stroke-linecap: round; }
+    .f-stack { fill: #ffffff; stroke: #b2c5d1; stroke-width: 1; filter: drop-shadow(0 4px 8px rgba(42, 68, 86, 0.08)); }
+
+    .project-card:hover .f-dashed { animation: figure-flow 3s linear infinite; }
+    @keyframes figure-flow { to { stroke-dashoffset: -36; } }
+
+    .project-body {
+      padding: 20px 12px 0;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .project-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .project-meta > span:first-child {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .project-meta > span:first-child::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #6c944c;
+    }
+
+    .project-meta > span:last-child {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--surface-sage);
+      border: 1px solid var(--line);
+      color: var(--accent-ink);
+    }
+
+    .project-card h3 {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.24;
+      margin: 12px 0 8px;
+    }
+
+    .project-card .project-desc {
+      font-size: 14px;
+      line-height: 1.72;
+      color: var(--muted);
+      margin: 0 0 18px;
+    }
+
+    .project-tech {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 22px;
+    }
+
+    .project-tech span {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-2);
+      border: 1px solid var(--line);
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: #f5f7ee;
+    }
+
+    .project-actions {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid #e7ece0;
+    }
+
+    .project-detail-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 0;
+      background: none;
+      padding: 0;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--accent-ink);
+      transition: color 0.2s ease, gap 0.2s ease;
+    }
+
+    .project-detail-btn:hover {
+      color: var(--ink);
+      gap: 9px;
+    }
+
+    .project-source-link {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--muted);
+      transition: color 0.2s ease;
+    }
+
+    .project-source-link:hover { color: var(--ink); }
+
+    /* Manuscripts / Papers */
+    .band-wrap {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    .manuscripts {
+      position: relative;
+      background: linear-gradient(135deg, #f3efe1 0%, #eaf0df 55%, #e6efe8 100%);
+      border: 1px solid #d5ddc4;
+      border-radius: var(--radius-lg);
+      padding: 64px 48px 52px;
+      isolation: isolate;
+      overflow: hidden;
+    }
+
+    .manuscripts::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background-image: radial-gradient(rgba(96, 128, 72, 0.2) 0.7px, transparent 0.7px);
+      background-size: 16px 16px;
+      mask-image: linear-gradient(100deg, transparent 10%, #000 90%);
+      -webkit-mask-image: linear-gradient(100deg, transparent 10%, #000 90%);
+    }
+
+    .paper-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .paper-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface-pure);
+      border: 1px solid #d1dec4;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .paper-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .paper-art {
+      width: 100%;
+      aspect-ratio: 3.1;
+      background: linear-gradient(125deg, #dce8ca, #eef4e3);
+      border-bottom: 1px solid #d3dfc4;
+      padding: 10px 18px;
+    }
+
+    .paper-card:last-child .paper-art {
+      background: linear-gradient(125deg, #f1e6d2, #edf2e3);
+      border-bottom-color: #e0d3bc;
+    }
+    .paper-card:last-child .micro { color: var(--amber); }
+    .paper-card:last-child .status { background: var(--amber-soft); border-color: #e2cbb4; color: #7a4923; }
+
+    .paper-art svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .paper-art .paper-line { stroke: #7c9b68; stroke-width: 1.2; fill: none; }
+    .paper-art text { font-family: var(--font-sans); fill: #35542d; font-size: 9.5px; font-weight: 600; letter-spacing: 0.8px; }
+    .paper-art .paper-block { fill: #fcfdf8; stroke: #a4bc92; stroke-width: 1; }
+    .paper-art .paper-dark { fill: #314f2a; stroke: #314f2a; }
+    .paper-art .paper-light { fill: #e8f1d8; }
+    .paper-art .paper-text-white { fill: #e9f5d5; font-size: 10px; letter-spacing: 0.6px; }
+    .paper-art .paper-micro { font-family: var(--font-mono); font-size: 7.5px; font-weight: 500; letter-spacing: 0.9px; fill: #627d52; }
+
+    .paper-content {
+      padding: 24px 26px 26px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .micro {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .paper-card h3 {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 400;
+      line-height: 1.28;
+      letter-spacing: -0.015em;
+      margin: 10px 0 12px;
+    }
+
+    .paper-card p {
+      font-size: 14px;
+      line-height: 1.72;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .paper-footer {
+      margin-top: auto;
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .authorship {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-2);
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid #c7d6b9;
+      background: var(--surface-sage);
+      color: var(--accent-ink);
+      white-space: nowrap;
+    }
+
+    /* Research in progress (dark matcha showcase) */
+    .research-wrap {
+      max-width: var(--container);
+      margin: 48px auto 0;
+      padding: 0 32px;
+    }
+
+    .research {
+      position: relative;
+      border-radius: var(--radius-lg);
+      background:
+        radial-gradient(ellipse at 90% 10%, rgba(124, 168, 78, 0.34), transparent 54%),
+        radial-gradient(ellipse at 12% 94%, rgba(204, 148, 74, 0.22), transparent 50%),
+        var(--dark);
+      color: var(--dark-ink);
+      padding: 64px 48px 44px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .research::before {
+      content: '';
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      border: 1px solid rgba(213, 232, 158, 0.14);
+      border-radius: 50%;
+      right: -120px;
+      top: -160px;
+      box-shadow: 0 0 0 44px rgba(213, 232, 158, 0.03), 0 0 0 92px rgba(213, 232, 158, 0.02);
+      pointer-events: none;
+    }
+
+    .research .eyebrow { color: var(--lime); }
+    .research h2 { color: var(--dark-ink); }
+    .research h2 em { color: var(--lime); }
+    .research .section-heading > p { color: var(--dark-muted); }
+
+    .research-row {
+      display: grid;
+      grid-template-columns: 56px 1fr auto;
+      gap: 24px;
+      align-items: start;
+      padding: 28px 14px;
+      margin: 0 -14px;
+      border-top: 1px solid rgba(179, 196, 167, 0.18);
+      border-radius: 10px;
+      transition: background 0.25s ease;
+    }
+
+    .research-row:hover {
+      background: rgba(213, 232, 158, 0.06);
+    }
+
+    .row-num {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      color: var(--lime);
+      width: 42px;
+      height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(213, 232, 158, 0.28);
+      border-radius: 10px;
+      background: rgba(213, 232, 158, 0.06);
+    }
+
+    .research .micro { color: #c1db9e; }
+
+    .research-row h3 {
+      font-family: var(--font-serif);
+      font-size: 27px;
+      font-weight: 400;
+      line-height: 1.26;
+      color: var(--dark-ink);
+      margin: 8px 0 10px;
+    }
+
+    .research-row p {
+      font-size: 14.5px;
+      line-height: 1.75;
+      color: var(--dark-muted);
+      max-width: 720px;
+      margin: 0;
+    }
+
+    .research .status {
+      color: #d9eab9;
+      background: rgba(213, 232, 158, 0.08);
+      border-color: rgba(213, 232, 158, 0.28);
+      margin-top: 4px;
+    }
+
+    .research .status::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--lime);
+    }
+
+    .research-row:nth-of-type(2) .row-num { color: #f2d488; border-color: rgba(242, 212, 136, 0.32); }
+    .research-row:nth-of-type(2) .micro { color: #ebd08c; }
+    .research-row:nth-of-type(2) .status { color: #f2dfb0; border-color: rgba(242, 212, 136, 0.32); }
+    .research-row:nth-of-type(2) .status::before { background: #f2d488; }
+
+    .research-row:nth-of-type(3) .row-num { color: #9ee0d2; border-color: rgba(158, 224, 210, 0.32); }
+    .research-row:nth-of-type(3) .micro { color: #a8dfd4; }
+    .research-row:nth-of-type(3) .status { color: #c4ebe2; border-color: rgba(158, 224, 210, 0.32); }
+    .research-row:nth-of-type(3) .status::before { background: #9ee0d2; }
+
+    .research-row:nth-of-type(4) .row-num { color: #e8b8b0; border-color: rgba(232, 184, 176, 0.32); }
+    .research-row:nth-of-type(4) .micro { color: #ebbeb6; }
+    .research-row:nth-of-type(4) .status { color: #f2d2cc; border-color: rgba(232, 184, 176, 0.32); }
+    .research-row:nth-of-type(4) .status::before { background: #e8b8b0; }
+
+    /* About with Personal Warmth Portrait Frame */
+    .about {
+      display: grid;
+      grid-template-columns: 1.04fr 0.94fr;
+      gap: 68px;
+      align-items: center;
+      padding-top: 96px;
+      padding-bottom: 84px;
+    }
+
+    .about-intro-row {
+      display: flex;
+      gap: 28px;
+      align-items: flex-start;
+      margin-top: 26px;
+    }
+
+    .portrait-frame {
+      flex-shrink: 0;
+      width: 144px;
+      border-radius: 76px 76px 16px 16px;
+      padding: 7px;
+      background: linear-gradient(160deg, #ffffff, #e5eed6);
+      border: 1px solid #cbd8bc;
+      box-shadow: var(--shadow-md);
+    }
+
+    .portrait-inner {
+      width: 100%;
+      aspect-ratio: 3 / 3.7;
+      border-radius: 70px 70px 11px 11px;
+      background:
+        radial-gradient(circle at 50% 34%, rgba(196, 224, 134, 0.34), transparent 62%),
+        linear-gradient(165deg, #2b4426 0%, #1a2b19 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      color: var(--dark-ink);
+    }
+
+    .portrait-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .portrait-monogram {
+      font-family: var(--font-serif);
+      font-size: 38px;
+      font-style: italic;
+      line-height: 1;
+      color: var(--lime);
+      letter-spacing: -0.02em;
+    }
+
+    .portrait-cn {
+      font-family: var(--font-serif);
+      font-size: 13px;
+      letter-spacing: 0.24em;
+      color: #d9e6cd;
+      margin-top: 8px;
+    }
+
+    .portrait-caption {
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.08em;
+      color: var(--accent-ink);
+      padding: 8px 4px 3px;
+    }
+
+    .about h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(36px, 4.2vw, 54px);
+      font-weight: 400;
+      letter-spacing: -0.025em;
+      line-height: 1.08;
+      margin-top: 14px;
+    }
+
+    .about h2 em { color: var(--accent); }
+
+    .about p {
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--muted);
+      max-width: 480px;
+      margin: 14px 0 0;
+    }
+
+    .about p.about-lead {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      line-height: 1.45;
+      color: var(--ink);
+      margin-top: 0;
+    }
+
+    .now-card {
+      margin-top: 24px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      border: 1px solid #d4dfc7;
+      background: rgba(238, 243, 225, 0.72);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      font-size: 12.5px;
+      color: var(--ink-2);
+    }
+
+    .now-card span {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .now-card b {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+    }
+
+    .text-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 22px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent-ink);
+      padding-bottom: 3px;
+      border-bottom: 1.5px solid rgba(86, 122, 68, 0.45);
+      transition: border-color 0.2s ease, gap 0.2s ease;
+    }
+
+    .text-link:hover {
+      border-color: var(--accent);
+      gap: 9px;
+    }
+
+    .practice {
+      border: 1px solid #d1dec4;
+      border-radius: var(--radius-md);
+      padding: 32px 34px;
+      background: linear-gradient(145deg, #f0f5e6 0%, #e6eed9 100%);
+      box-shadow: 10px 10px 0 rgba(217, 228, 200, 0.58);
+    }
+
+    .practice-title {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      margin-bottom: 18px;
+    }
+
+    .practice-item {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      padding: 20px 0;
+      border-top: 1px solid #cdd9be;
+    }
+
+    .practice-item b {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid #b5c9a3;
+      background: rgba(255, 255, 255, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--accent-ink);
+      margin-top: 2px;
+    }
+
+    .practice-item h3 {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    .practice-item p {
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--muted);
+      margin: 6px 0 0;
+    }
+
+    .practice-stack {
+      border-top: 1px solid #cdd9be;
+      padding-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .practice-stack span {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.76);
+      border: 1px solid #cdd9c2;
+      color: var(--ink-2);
+    }
+
+    /* Experience & Toolkit */
+    .experience {
+      border-top: 1px solid var(--line);
+      padding-top: 84px;
+      padding-bottom: 96px;
+    }
+
+    .experience-layout {
+      display: grid;
+      grid-template-columns: 1.12fr 0.95fr;
+      gap: 64px;
+      align-items: start;
+    }
+
+    .experience-list article {
+      position: relative;
+      border-left: 1.5px solid #c7d6b8;
+      padding: 0 0 36px 30px;
+    }
+
+    .experience-list article:last-child { padding-bottom: 0; }
+
+    .experience-list article::before {
+      content: '';
+      position: absolute;
+      left: -6px;
+      top: 5px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #7ca05e;
+      border: 2.5px solid var(--bg);
+      box-shadow: 0 0 0 3px #e3ecd6;
+    }
+
+    .experience-list article:first-child::before {
+      background: var(--accent);
+      box-shadow: 0 0 0 4px #d6e7c4;
+    }
+
+    .experience-list article:nth-child(2)::before {
+      background: var(--amber);
+      box-shadow: 0 0 0 4px var(--amber-soft);
+    }
+    .experience-list article:nth-child(2) .micro { color: var(--amber); }
+
+    .experience-list article:nth-child(3)::before {
+      background: var(--celadon);
+      box-shadow: 0 0 0 4px var(--celadon-soft);
+    }
+    .experience-list article:nth-child(3) .micro { color: var(--celadon); }
+
+    .experience-list article:nth-child(4)::before {
+      background: var(--clay);
+      box-shadow: 0 0 0 4px var(--clay-soft);
+    }
+    .experience-list article:nth-child(4) .micro { color: var(--clay); }
+
+    .experience-list h3 {
+      font-family: var(--font-serif);
+      font-size: 25px;
+      font-weight: 400;
+      line-height: 1.3;
+      margin: 8px 0 8px;
+    }
+
+    .experience-list p {
+      font-size: 14.5px;
+      line-height: 1.75;
+      color: var(--muted);
+      max-width: 460px;
+      margin: 0;
+    }
+
+    .toolbox {
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--accent);
+      border-radius: var(--radius-md);
+      padding: 28px 30px;
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .toolbox > .eyebrow { margin-bottom: 18px; }
+
+    .toolbox-group {
+      padding: 16px 0;
+      border-top: 1px solid #e6ece0;
+    }
+
+    .toolbox-group h3 {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 400;
+      margin-bottom: 10px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .pill-row span {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink-2);
+      background: #f1f5e8;
+      border: 1px solid #d9e2cd;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    .toolbox-group:nth-of-type(2) .pill-row span {
+      background: #f8f1e1;
+      border-color: #e5d5b4;
+      color: #634822;
+    }
+
+    .toolbox-group:nth-of-type(3) .pill-row span {
+      background: #e9f3f3;
+      border-color: #c9dede;
+      color: #295053;
+    }
+
+    /* Contact & Footer */
+    .contact {
+      position: relative;
+      background: radial-gradient(ellipse at 88% 100%, #3a572f, var(--dark) 62%);
+      color: var(--dark-ink);
+      overflow: hidden;
+    }
+
+    .contact::before {
+      content: '';
+      position: absolute;
+      right: 10%;
+      top: 14%;
+      width: 240px;
+      height: 240px;
+      background-image: radial-gradient(rgba(213, 232, 158, 0.25) 0.8px, transparent 0.8px);
+      background-size: 16px 16px;
+      transform: rotate(14deg);
+      pointer-events: none;
+    }
+
+    .contact::after {
+      content: '';
+      position: absolute;
+      width: 440px;
+      height: 440px;
+      right: -80px;
+      top: -60px;
+      border: 1px solid rgba(213, 232, 158, 0.16);
+      border-radius: 50%;
+      box-shadow: 0 0 0 38px rgba(213, 232, 158, 0.04), 0 0 0 84px rgba(213, 232, 158, 0.02);
+      pointer-events: none;
+    }
+
+    .contact-inner {
+      position: relative;
+      z-index: 1;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 84px 32px 76px;
+    }
+
+    .contact .eyebrow { color: var(--lime); }
+
+    .contact h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(40px, 5vw, 66px);
+      font-weight: 400;
+      letter-spacing: -0.025em;
+      line-height: 1.08;
+      color: var(--dark-ink);
+      margin: 18px 0 34px;
+      max-width: 720px;
+    }
+
+    .contact h2 em { color: var(--lime); }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      max-width: 740px;
+    }
+
+    .contact-email {
+      flex: 1 1 320px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      border-bottom: 1px solid rgba(202, 224, 168, 0.42);
+      padding-bottom: 16px;
+      font-size: clamp(20px, 2.8vw, 32px);
+      font-family: var(--font-serif);
+      color: var(--dark-ink);
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .contact-email:hover {
+      color: var(--lime);
+      border-color: var(--lime);
+    }
+
+    .contact-email span {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(213, 232, 158, 0.4);
+      font-family: var(--font-sans);
+      font-size: 20px;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .contact-email:hover span {
+      transform: translate(3px, -3px);
+      background: rgba(213, 232, 158, 0.14);
+    }
+
+    .copy-email {
+      border: 1px solid rgba(213, 232, 158, 0.34);
+      background: rgba(255, 255, 255, 0.06);
+      color: #ddebd2;
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .copy-email:hover {
+      background: rgba(213, 232, 158, 0.16);
+      border-color: var(--lime);
+      color: #ffffff;
+    }
+
+    .contact-note {
+      font-size: 14px;
+      color: var(--dark-muted);
+      margin: 22px 0 0;
+    }
+
+    footer {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 26px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    footer div { display: flex; gap: 24px; }
+    footer a { transition: color 0.2s ease; }
+    footer a:hover { color: var(--ink); }
+
+    /* Dialogs */
+    dialog {
+      border: 1px solid #c5d6b6;
+      border-radius: 16px;
+      background: var(--surface);
+      color: var(--ink);
+      padding: 40px 42px;
+      max-width: 640px;
+      width: calc(100% - 32px);
+      max-height: 86vh;
+      overflow: auto;
+      box-shadow: 0 28px 90px rgba(18, 34, 18, 0.38);
+    }
+
+    dialog[open] { animation: enter-page 0.22s ease-out both; }
+
+    dialog::backdrop {
+      background: rgba(20, 34, 20, 0.68);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    dialog h2 {
+      font-family: var(--font-serif);
+      font-size: 34px;
+      font-weight: 400;
+      line-height: 1.15;
+      margin: 12px 36px 12px 0;
+    }
+
+    dialog p {
+      font-size: 14.5px;
+      line-height: 1.78;
+      color: var(--ink-2);
+      margin: 8px 0 0;
+    }
+
+    .close {
+      position: absolute;
+      right: 18px;
+      top: 16px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: var(--surface-pure);
+      font-size: 22px;
+      line-height: 1;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .close:hover {
+      background: var(--surface-sage);
+      border-color: var(--accent);
+    }
+
+    .detail-label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid #e4ebe0;
+    }
+
+    .tags {
+      margin-top: 22px;
+      padding: 12px 15px;
+      background: var(--surface-sage);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-2);
+    }
+
+    dialog .button { margin-top: 22px; }
+
+    dialog.figure-dialog {
+      max-width: 1120px;
+      padding: 36px 32px 26px;
+      background: #f6f8f0;
+    }
+
+    .figure-dialog .figure-counter {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+    }
+
+    .figure-dialog h2 { font-size: 28px; margin: 8px 44px 18px 0; }
+
+    .figure-scroll {
+      overflow: auto;
+      background: #eef3e4;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .figure-dialog .method-figure { min-width: 680px; margin: 0; }
+
+    .figure-dialog .figure-caption {
+      font-size: 13.5px;
+      max-width: 820px;
+      margin: 14px 0 0;
+      color: var(--muted);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .hero { gap: 36px; padding: 52px 24px 60px; }
+      .header-inner, .section, .focus-wrap, .band-wrap, .research-wrap, .contact-inner, footer {
+        padding-left: 24px; padding-right: 24px;
+      }
+      .manuscripts, .research { padding: 48px 32px 38px; }
+      .about, .experience-layout { gap: 44px; }
+      .project-card.is-featured { grid-template-columns: 1fr; padding: 14px 14px 26px; }
+    }
+
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; padding-top: 36px; }
+      .network-art { max-width: 540px; width: 100%; margin: 0 auto; }
+      .focus-strip { grid-template-columns: 1fr; }
+      .focus-item + .focus-item { border-left: 0; border-top: 1px solid var(--line); }
+      .section-heading { flex-direction: column; align-items: flex-start; gap: 16px; }
+      .section-heading > p { max-width: none; }
+      .project-grid, .paper-grid, .about, .experience-layout { grid-template-columns: 1fr; }
+      .research-row { grid-template-columns: 44px 1fr; gap: 16px; }
+      .research-row .status { grid-column: 2; justify-self: start; }
+      .nav-contact { display: none; }
+    }
+
+    @media (max-width: 640px) {
+      header.is-scrolled { padding: 8px 12px 0; }
+      header.is-scrolled .header-inner { padding: 8px 14px; }
+      .header-inner { padding: 14px 18px; }
+      .wordmark span { display: none; }
+      nav { gap: 14px; font-size: 12.5px; }
+      .hero, .section, .focus-wrap, .band-wrap, .research-wrap, .contact-inner, footer {
+        padding-left: 18px; padding-right: 18px;
+      }
+      .section { padding-top: 64px; padding-bottom: 64px; }
+      .hero h1 { font-size: clamp(40px, 10.5vw, 54px); }
+      .hero-index { gap: 12px; }
+      .about-intro-row { flex-direction: column; gap: 20px; }
+      .network-art {
+        border-radius: 18px 18px 40px 18px;
+        box-shadow: var(--shadow-md), 0 0 0 5px rgba(226, 236, 208, 0.78);
+      }
+      .network-label { padding: 9px 11px; }
+      .network-label b { font-size: 11.5px; }
+      .network-label small { font-size: 10px; }
+      .art-top span:last-child, .network-process { display: none; }
+      .art-bottom { justify-content: flex-end; }
+      .manuscripts, .research { padding: 36px 20px 28px; border-radius: 16px; }
+      .filters { border-radius: 14px; }
+      .filters button { padding: 7px 13px; font-size: 12.5px; }
+      .visual-top > span:last-child { display: none; }
+      footer { flex-direction: column; align-items: flex-start; }
+      dialog { padding: 30px 22px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .reveal { opacity: 1; transform: none; }
+      .motion-toggle { display: none; }
+    }
+  .research-more{margin-top:22px;border-top:1px solid var(--line);padding-top:15px}.research-more>summary{padding:9px 0;cursor:pointer}
+  .paper-accepted{grid-column:1/-1}.paper-accepted h3{max-width:72ch}
+  </style>
+</head>
+<body>
+  <div class="paper-grain" aria-hidden="true"></div>
+  <div class="reading-progress" aria-hidden="true"><span></span></div>
+  <a class="skip" href="#work" data-i18n="skip">Skip to selected work</a>
+
+  <header id="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="#">CHUQIAN CHEN<span>陈楚茜</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#work" data-i18n="nav.work">Work</a>
+        <a href="#manuscripts" data-i18n="nav.papers">Papers</a>
+        <a href="#research" data-i18n="nav.research">Research</a>
+        <a href="#about" data-i18n="nav.about">About</a>
+      </nav>
+      <div class="nav-right">
+        <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Switch language between English and Chinese">
+          <span data-lang="en" class="active">EN</span>
+          <span data-lang="zh">中</span>
+        </button>
+        <a class="nav-contact" href="mailto:ccq33927@gmail.com" data-i18n="nav.connect">Let’s connect ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="hero-badges">
+          <div class="eyebrow"><i></i> <span data-i18n="hero.eyebrow">CLINICAL AI RESEARCH &amp; ENGINEERING</span></div>
+          <div class="hero-status"><i></i> <span data-i18n="hero.status">Open to remote research collaborations</span></div>
+        </div>
+        <h1 data-i18n-html="hero.title">Health AI.<br>Better tests.<br><em>Clear evidence.</em></h1>
+        <p data-i18n="hero.desc">I’m Chuqian (Chloe) Chen. I work on virtual medication research, testing whether patient models capture what changes when treatment changes, and whether decision agents can recover when a prediction is wrong.</p>
+        <div class="hero-links">
+          <a class="button" href="#research"><span data-i18n="hero.cta">Current research</span> <span>↓</span></a>
+          <a class="button-ghost" href="https://github.com/Chuqian-Chen" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a class="button-ghost" href="https://openreview.net/profile?id=~Chuqian_Chen2" target="_blank" rel="noopener noreferrer">OpenReview ↗</a>
+        </div>
+        <div class="hero-index">
+          <a href="#work"><b>07</b><span data-i18n-html="hero.stat1">Selected<br>projects</span></a>
+          <a href="#manuscripts"><b>01</b><span data-i18n-html="hero.stat2">Accepted<br>journal review</span></a>
+          <a href="#research"><b>03</b><span data-i18n-html="hero.stat3">Current research<br>threads</span></a>
+        </div>
+      </div>
+
+      <div class="network-art" id="hero-network" role="group" aria-label="Interactive animated matcha knowledge network linking health data, evidence, and agent systems">
+        <div class="art-top">
+          <span><i></i> EVIDENCE IN MOTION</span>
+          <span>RESEARCH / ENGINEERING</span>
+        </div>
+
+        <canvas class="network-canvas" id="matcha-sphere" aria-hidden="true"></canvas>
+
+        <svg class="network-rings" viewBox="0 0 600 624" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="matchaOrbit" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#e5f4b5" stop-opacity="0"/>
+              <stop offset="50%" stop-color="#d8eb9c" stop-opacity="0.72"/>
+              <stop offset="100%" stop-color="#a8c978" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <g fill="none" stroke="#cde29e" stroke-opacity="0.13">
+            <path d="M52 300H548M300 76V536"/>
+            <circle cx="300" cy="300" r="222" stroke-dasharray="1.5 11"/>
+          </g>
+          <g class="orbit-slow" fill="none">
+            <ellipse cx="300" cy="300" rx="236" ry="96" transform="rotate(-26 300 300)" stroke="url(#matchaOrbit)" stroke-width="1.35"/>
+            <circle cx="512" cy="196" r="3.2" fill="#e5f4b5"/>
+          </g>
+          <g class="orbit-rev" fill="none">
+            <ellipse cx="300" cy="300" rx="204" ry="82" transform="rotate(34 300 300)" stroke="#c5df8e" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="5 9"/>
+          </g>
+        </svg>
+
+        <div class="core-medallion" aria-hidden="true">
+          <span>AI</span>
+          <small>CORE</small>
+        </div>
+
+        <div class="network-label label-data" data-node="0" tabindex="0">
+          <span>01 / INPUT</span>
+          <b data-i18n="art.n1.title">Health data</b>
+          <small data-i18n="art.n1.sub">Reports · Signals · Context</small>
+        </div>
+        <div class="network-label label-evidence" data-node="1" tabindex="0">
+          <span>02 / GROUNDING</span>
+          <b data-i18n="art.n2.title">Connected knowledge</b>
+          <small data-i18n="art.n2.sub">Structure · Sources · Evidence</small>
+        </div>
+        <div class="network-label label-agent" data-node="2" tabindex="0">
+          <span>03 / REASONING</span>
+          <b data-i18n="art.n3.title">Agent systems</b>
+          <small data-i18n="art.n3.sub">Retrieve · Evaluate · Explain</small>
+        </div>
+
+        <div class="art-bottom">
+          <div class="network-process" aria-hidden="true">
+            <span>INGEST</span><b>&rarr;</b><span>STRUCTURE</span><b>&rarr;</b><span>REASON</span><b>&rarr;</b><span>REVIEW</span>
+          </div>
+          <button class="motion-toggle" type="button" aria-label="Pause illustration animation" aria-pressed="false" data-i18n="art.pause">Pause motion</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="focus-wrap">
+      <div class="focus-strip" aria-label="Research and engineering approach">
+        <div class="focus-item">
+          <div class="focus-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/></svg>
+          </div>
+          <div>
+            <div class="focus-item-meta"><b>01</b><strong data-i18n="focus.1.title">Structure the data</strong></div>
+            <p data-i18n="focus.1.desc">Clear schemas, reproducible pipelines, and reliable foundations.</p>
+          </div>
+        </div>
+        <div class="focus-item">
+          <div class="focus-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.3 11l7.4-3.8M8.3 13l7.4 3.8"/></svg>
+          </div>
+          <div>
+            <div class="focus-item-meta"><b>02</b><strong data-i18n="focus.2.title">Connect the evidence</strong></div>
+            <p data-i18n="focus.2.desc">Traceable sources, clinical context, and explicit uncertainty.</p>
+          </div>
+        </div>
+        <div class="focus-item">
+          <div class="focus-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3M8 10l2.5 2.5L16 7"/></svg>
+          </div>
+          <div>
+            <div class="focus-item-meta"><b>03</b><strong data-i18n="focus.3.title">Build for people</strong></div>
+            <p data-i18n="focus.3.desc">Readable interfaces, thoughtful fallbacks, and room for review.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section id="work" class="work section">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow" data-i18n="work.eyebrow">01 / SELECTED WORK</div>
+          <h2 data-i18n-html="work.title">Selected <em>projects.</em></h2>
+        </div>
+        <p data-i18n="work.desc">Seven projects across health AI, research data engineering, and independent products. Open a card to see the approach and scope.</p>
+      </div>
+
+      <div class="filters" role="group" aria-label="Filter projects">
+        <button class="active" aria-pressed="true" data-filter="all"><span data-i18n="filter.all">All work</span> <small>07</small></button>
+        <button aria-pressed="false" data-filter="health"><span data-i18n="filter.health">Health AI</span> <small>03</small></button>
+        <button aria-pressed="false" data-filter="data"><span data-i18n="filter.data">Data &amp; evidence</span> <small>03</small></button>
+        <button aria-pressed="false" data-filter="product"><span data-i18n="filter.product">Products</span> <small>01</small></button>
+      </div>
+
+      <p id="filter-status" class="sr-only" aria-live="polite"></p>
+      <div class="project-grid" id="projects"></div>
+    </section>
+
+    <div class="band-wrap">
+      <section id="manuscripts" class="manuscripts">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow" data-i18n="papers.eyebrow">02 / SELECTED PUBLICATIONS</div>
+            <h2 data-i18n-html="papers.title">Papers &amp; <em>benchmarks.</em></h2>
+          </div>
+          <p data-i18n="papers.desc">An accepted review of automated analysis in intrapartum fetal heart rate monitoring.</p>
+        </div>
+
+        <div class="paper-grid">
+          <article class="paper-card paper-accepted">
+            <div class="paper-content">
+              <div class="micro" data-i18n="accepted.label">JOURNAL REVIEW</div>
+              <h3>A Scope Review of Automatic Analysis for Basic Features/Patterns in Intrapartum Cardiotocographic Fetal Heart Rate</h3>
+              <p><em>Journal of Advances in Artificial Intelligence</em></p>
+              <p data-i18n="accepted.desc">Reviews automated methods for identifying basic features and patterns in fetal heart rate recordings during labor.</p>
+              <div class="paper-footer">
+                <span class="authorship" data-i18n="accepted.author">Chuqian Chen · Co-author</span>
+                <span class="status" data-i18n="accepted.status">Accepted for publication</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+    </div>
+
+    <div class="research-wrap">
+      <section id="research" class="research">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow" data-i18n="research.eyebrow">03 / RESEARCH IN PROGRESS</div>
+            <h2 data-i18n-html="research.title">Virtual <em>medication.</em></h2>
+          </div>
+          <p data-i18n="research.desc">Three ongoing research threads: benchmarking patient models and agents, connecting evidence across scales, and improving agents through feedback. This work is not validated for clinical use.</p>
+        </div>
+
+        <article class="research-row"><span class="row-num">01</span><div><span class="micro" data-i18n="current1.label">BENCHMARK DESIGN</span><h3 data-i18n="current1.title">Virtual medication benchmarks</h3><p data-i18n="current1.desc">I help design a two-stage benchmark for patient world models and medication decision agents. I compare candidate scenarios and define which can test differences in treatment response, which can test recovery from a bad prediction, and how to link the two evaluations at the case level.</p></div><span class="status" data-i18n="current1.status">In development</span></article>
+        <article class="research-row"><span class="row-num">02</span><div><span class="micro" data-i18n="current2.label">CROSS-SCALE AGENTS</span><h3 data-i18n="current2.title">Patient and cellular agents</h3><p data-i18n="current2.desc">I study how to link patient-level trajectories with cell-level drug responses, and what evidence is needed to test whether those links hold.</p></div><span class="status" data-i18n="current2.status">In progress</span></article>
+        <article class="research-row"><span class="row-num">03</span><div><span class="micro" data-i18n="current3.label">AGENT POST-TRAINING</span><h3 data-i18n="current3.title">Post-training for medication agents</h3><p data-i18n="current3.desc">I investigate how feedback in simulated medication scenarios can improve when agents question predictions, revise decisions, or defer when evidence is insufficient.</p></div><span class="status" data-i18n="current3.status">In progress</span></article>
+        <details class="research-more"><summary data-i18n="research.more">Additional research</summary>
+        <article class="research-row">
+          <span class="row-num">01</span>
+          <div>
+            <span class="micro">CLINICAL MACHINE LEARNING · NHANES &amp; KNHANES</span>
+            <h3 data-i18n="res1.title">Do Language Models Know the Numbers? LLM-Written Clinical Risk Equations</h3>
+            <p data-i18n="res1.desc">Examines which variables and coefficients language models choose when writing clinical risk equations, and how those equations can be evaluated in population data.</p>
+          </div>
+          <span class="status" data-i18n="res1.status">Manuscript in prep</span>
+        </article>
+
+        <article class="research-row">
+          <span class="row-num">02</span>
+          <div>
+            <span class="micro">MODEL BEHAVIOR &amp; HUMAN SIMULATION · UMAP 2027 DRAFT</span>
+            <h3 data-i18n="res2.title">How Many Directions Make a Society? Activation Steering for Human Simulation</h3>
+            <p data-i18n="res2.desc">Evaluating seven-choice activation-steering personalization across 7B language models on public goods games (Fischbacher &amp; Gächter 2010) and frozen-source cross-study transfer.</p>
+          </div>
+          <span class="status" data-i18n="res2.status">Manuscript in prep</span>
+        </article>
+
+        <article class="research-row">
+          <span class="row-num">03</span>
+          <div>
+            <span class="micro">CLINICAL NLP FAIRNESS · MIMIC-III + SBDH</span>
+            <h3 data-i18n="res3.title">Selective SDoH Omission in LLM Clinical Summarization</h3>
+            <p data-i18n="res3.desc">Auditing whether LLM discharge summarizers selectively omit social determinants of health across patient groups under compression curves and counterfactual demographic cue tests.</p>
+          </div>
+          <span class="status" data-i18n="res3.status">Active audit</span>
+        </article>
+
+        <article class="research-row">
+          <span class="row-num">04</span>
+          <div>
+            <span class="micro">EVIDENCE-GROUNDED CLINICAL AGENTS · NEO4J + SURVIVAL ML</span>
+            <h3 data-i18n="res4.title">Dual-Source Knowledge Graphs for Clinical Risk Explanations</h3>
+            <p data-i18n="res4.desc">Explores how to link evidence from medical literature and longitudinal records to explanations of clinical risk estimates.</p>
+          </div>
+          <span class="status" data-i18n="res4.status">Research direction</span>
+        </article>
+      </details>
+      </section>
+    </div>
+
+    <section id="about" class="about section">
+      <div>
+        <div class="eyebrow" data-i18n="about.eyebrow">04 / ABOUT</div>
+        <h2 data-i18n-html="about.title">About <em>me.</em></h2>
+
+        <div class="about-intro-row">
+          <!-- Tip: To display a personal photo, replace the monogram div inside .portrait-inner with <img src="your-photo.jpg" alt="Chuqian Chen"> -->
+          <div class="portrait-frame">
+            <div class="portrait-inner" aria-hidden="true">
+              <div class="portrait-monogram">CC</div>
+              <div class="portrait-cn">陈楚茜</div>
+            </div>
+            <div class="portrait-caption">CHUQIAN · CHLOE</div>
+          </div>
+
+          <div>
+            <p class="about-lead" data-i18n="about.lead">I build clinical data workflows and design tests for clinical AI.</p>
+            <p data-i18n="about.p1">I earned a master’s degree in Analytics at USC Viterbi and worked on glaucoma-related data engineering at USC Information Sciences Institute. I later worked on aligning longitudinal records and linking evidence for pediatric stem cell transplant research.</p>
+            <p data-i18n="about.p2">That work shapes how I evaluate models today: I want to know where an answer came from, whether it used the right evidence, and how an agent responds when a prediction no longer fits the evidence.</p>
+          </div>
+        </div>
+
+        <div class="now-card">
+          <span><b data-i18n="now.affLabel">BACKGROUND</b> <span data-i18n="now.base">Fudan University research team · USC ISI</span></span>
+          <span><b data-i18n="now.focusLabel">FOCUS</b> <span data-i18n="now.focus">Virtual Medication &amp; Clinical AI Evaluation</span></span>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:22px;align-items:center">
+          <a class="text-link" href="https://openreview.net/profile?id=~Chuqian_Chen2" target="_blank" rel="noopener noreferrer">OpenReview ↗</a>
+          <a class="text-link" href="https://orcid.org/0009-0005-7024-6174" target="_blank" rel="noopener noreferrer">ORCID ↗</a>
+          <a class="text-link" href="https://www.linkedin.com/in/chloe-chen-chuqian" target="_blank" rel="noopener noreferrer" data-i18n="about.linkedin">LinkedIn ↗</a>
+        </div>
+      </div>
+
+      <div class="practice">
+        <div class="practice-title" data-i18n="practice.title">HOW I APPROACH THE WORK</div>
+        <div class="practice-item">
+          <b>01</b>
+          <div>
+            <h3 data-i18n="practice.1.title">Start with the data.</h3>
+            <p data-i18n="practice.1.desc">Quality checks, clear schemas, reproducible pipelines.</p>
+          </div>
+        </div>
+        <div class="practice-item">
+          <b>02</b>
+          <div>
+            <h3 data-i18n="practice.2.title">Keep the evidence close.</h3>
+            <p data-i18n="practice.2.desc">Traceable sources and explicit uncertainty.</p>
+          </div>
+        </div>
+        <div class="practice-item">
+          <b>03</b>
+          <div>
+            <h3 data-i18n="practice.3.title">Build for actual use.</h3>
+            <p data-i18n="practice.3.desc">Readable interfaces, thoughtful fallbacks, human review.</p>
+          </div>
+        </div>
+        <div class="practice-stack">
+          <span>Python</span><span>FastAPI</span><span>SQL</span><span>Neo4j</span><span>PyTorch</span><span>TypeScript</span><span>WeChat</span><span>Cloud workflows</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="experience section" id="experience">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow" data-i18n="exp.eyebrow">05 / BACKGROUND</div>
+          <h2 data-i18n-html="exp.title">Experience &amp; <em>skills.</em></h2>
+        </div>
+        <p data-i18n="exp.desc">Research experience, academic training, and the technical toolkit I use daily.</p>
+      </div>
+
+      <div class="experience-layout">
+        <div class="experience-list">
+          <article>
+            <span class="micro" data-i18n="exp.1.label">CURRENT FOCUS</span>
+            <h3 data-i18n="exp.1.title">Virtual medication research</h3>
+            <p data-i18n="exp.1.desc">Patient world model and agent benchmarks, cross-scale modeling, and post-training.</p>
+          </article>
+          <article>
+            <span class="micro" data-i18n="exp.mc.label">CURRENT RESEARCH</span>
+            <h3 data-i18n="exp.mc.title">Fudan University research team</h3>
+            <p data-i18n="exp.mc.desc">Virtual medication benchmark design and related research on cross-scale agents and post-training.</p>
+          </article>
+          <article>
+            <span class="micro" data-i18n="exp.2.label">RESEARCH EXPERIENCE</span>
+            <h3>USC Information Sciences Institute</h3>
+            <p data-i18n="exp.2.desc">Glaucoma imaging data pipelines and shared research catalogs.</p>
+          </article>
+          <article>
+            <span class="micro" data-i18n="exp.3.label">EDUCATION</span>
+            <h3>University of Southern California</h3>
+            <p data-i18n="exp.3.desc">Master's in Analytics · USC Viterbi</p>
+          </article>
+        </div>
+
+        <div class="toolbox">
+          <div class="eyebrow" data-i18n="tool.eyebrow">A PRACTICAL TOOLKIT</div>
+          <div class="toolbox-group">
+            <h3 data-i18n="tool.1.title">Data &amp; knowledge</h3>
+            <div class="pill-row">
+              <span>Python</span><span>SQL</span><span>PostgreSQL</span><span>Neo4j</span><span>Ontologies</span>
+            </div>
+          </div>
+          <div class="toolbox-group">
+            <h3 data-i18n="tool.2.title">Models &amp; evaluation</h3>
+            <div class="pill-row">
+              <span>PyTorch</span><span>Clinical ML</span><span>LLM evaluation</span><span>Reproducible experiments</span>
+            </div>
+          </div>
+          <div class="toolbox-group">
+            <h3 data-i18n="tool.3.title">Applications &amp; delivery</h3>
+            <div class="pill-row">
+              <span>FastAPI</span><span>TypeScript</span><span>Streamlit</span><span>WeChat Mini Programs</span>
+            </div>
+          </div>
+          <a class="text-link" href="https://github.com/Chuqian-Chen" target="_blank" rel="noopener noreferrer" data-i18n="tool.github">Explore code on GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact">
+      <div class="contact-inner">
+        <div class="eyebrow" data-i18n="contact.eyebrow">NEXT / LET’S TALK</div>
+        <h2 data-i18n-html="contact.title">Let’s build<br><em>something useful.</em></h2>
+        <div class="contact-row">
+          <a class="contact-email" href="mailto:ccq33927@gmail.com">ccq33927@gmail.com <span>↗</span></a>
+          <button type="button" class="copy-email" id="copy-email" data-i18n="contact.copy">Copy email</button>
+        </div>
+        <p class="contact-note" data-i18n="contact.note">Open to remote research collaborations on clinical AI evaluation, patient simulation, and reproducible health data workflows.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© <span id="year">2026</span> Chuqian Chen</span>
+    <div>
+      <a href="https://github.com/Chuqian-Chen" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      <a href="https://openreview.net/profile?id=~Chuqian_Chen2" target="_blank" rel="noopener noreferrer">OpenReview ↗</a>
+      <a href="https://orcid.org/0009-0005-7024-6174" target="_blank" rel="noopener noreferrer">ORCID ↗</a>
+      <a href="https://www.linkedin.com/in/chloe-chen-chuqian" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+      <a href="#" data-i18n="footer.top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <dialog id="figure-viewer" class="figure-dialog" aria-labelledby="figure-title">
+    <button type="button" class="close" id="close-figure" aria-label="Close method figure">×</button>
+    <div id="figure-body"></div>
+  </dialog>
+
+  <dialog id="detail">
+    <button id="close-detail" class="close" aria-label="Close project details">×</button>
+    <div id="detail-body"></div>
+  </dialog>
+
+  <script>
+    const i18n = {
+      en: {
+        'accepted.label': "JOURNAL REVIEW",
+        'accepted.desc': "Reviews automated methods for identifying basic features and patterns in fetal heart rate recordings during labor.",
+        'accepted.author': "Chuqian Chen · Co-author",
+        'accepted.status': "Accepted for publication",
+        'research.more': "Additional research",
+        'current1.label': "BENCHMARK DESIGN",
+        'current1.title': "Virtual medication benchmarks",
+        'current1.desc': "I help design a two-stage benchmark for patient world models and medication decision agents. I compare candidate scenarios and define which can test differences in treatment response, which can test recovery from a bad prediction, and how to link the two evaluations at the case level.",
+        'current1.status': "In development",
+        'current2.label': "CROSS-SCALE AGENTS",
+        'current2.title': "Patient and cellular agents",
+        'current2.desc': "I study how to link patient-level trajectories with cell-level drug responses, and what evidence is needed to test whether those links hold.",
+        'current2.status': "In progress",
+        'current3.label': "AGENT POST-TRAINING",
+        'current3.title': "Post-training for medication agents",
+        'current3.desc': "I investigate how feedback in simulated medication scenarios can improve when agents question predictions, revise decisions, or defer when evidence is insufficient.",
+        'current3.status': "In progress",
+        skip: 'Skip to selected work',
+        'nav.work': 'Work',
+        'nav.papers': 'Papers',
+        'nav.research': 'Research',
+        'nav.about': 'About',
+        'nav.connect': 'Let’s connect ↗',
+        'hero.eyebrow': "CLINICAL AI RESEARCH & ENGINEERING",
+        'hero.status': "Open to remote research collaborations",
+        'hero.title': "Health AI.<br>Better tests.<br><em>Clear evidence.</em>",
+        'hero.desc': "I’m Chuqian (Chloe) Chen. I work on virtual medication research, testing whether patient models capture what changes when treatment changes, and whether decision agents can recover when a prediction is wrong.",
+        'hero.cta': "Current research",
+        'hero.stat1': 'Selected<br>projects',
+        'hero.stat2': "Accepted<br>journal review",
+        'hero.stat3': "Current research<br>threads",
+        'art.n1.title': 'Health data',
+        'art.n1.sub': 'Reports · Signals · Context',
+        'art.n2.title': 'Connected knowledge',
+        'art.n2.sub': 'Structure · Sources · Evidence',
+        'art.n3.title': 'Agent systems',
+        'art.n3.sub': 'Retrieve · Evaluate · Explain',
+        'art.pause': 'Pause motion',
+        'art.resume': 'Resume motion',
+        'focus.1.title': 'Structure the data',
+        'focus.1.desc': 'Clear schemas, reproducible pipelines, and reliable foundations.',
+        'focus.2.title': 'Connect the evidence',
+        'focus.2.desc': 'Traceable sources, clinical context, and explicit uncertainty.',
+        'focus.3.title': 'Build for people',
+        'focus.3.desc': 'Readable interfaces, thoughtful fallbacks, and room for review.',
+        'work.eyebrow': '01 / SELECTED WORK',
+        'work.title': 'Selected <em>projects.</em>',
+        'work.desc': "Seven projects across health AI, research data engineering, and independent products. Open a card to see the approach and scope.",
+        'filter.all': 'All work',
+        'filter.health': 'Health AI',
+        'filter.data': 'Data & evidence',
+        'filter.product': 'Products',
+        'papers.eyebrow': "02 / SELECTED PUBLICATIONS",
+        'papers.title': 'Papers &amp; <em>benchmarks.</em>',
+        'papers.desc': "An accepted review of automated analysis in intrapartum fetal heart rate monitoring.",
+        'research.eyebrow': '03 / RESEARCH IN PROGRESS',
+        'research.title': "Virtual <em>medication.</em>",
+        'research.desc': "Three ongoing research threads: benchmarking patient models and agents, connecting evidence across scales, and improving agents through feedback. This work is not validated for clinical use.",
+        'res1.title': 'Do Language Models Know the Numbers? LLM-Written Clinical Risk Equations',
+        'res1.desc': "Examines which variables and coefficients language models choose when writing clinical risk equations, and how those equations can be evaluated in population data.",
+        'res1.status': 'Manuscript in prep',
+        'res2.title': 'How Many Directions Make a Society? Activation Steering for Human Simulation',
+        'res2.desc': 'Evaluating seven-choice activation-steering personalization across 7B language models on public goods games (Fischbacher & Gächter 2010) and frozen-source cross-study transfer.',
+        'res2.status': 'Manuscript in prep',
+        'res3.title': 'Selective SDoH Omission in LLM Clinical Summarization',
+        'res3.desc': 'Auditing whether LLM discharge summarizers selectively omit social determinants of health across patient groups under compression curves and counterfactual demographic cue tests.',
+        'res3.status': 'Active audit',
+        'res4.title': 'Dual-Source Knowledge Graphs for Clinical Risk Explanations',
+        'res4.desc': "Explores how to link evidence from medical literature and longitudinal records to explanations of clinical risk estimates.",
+        'res4.status': "Research direction",
+        'about.eyebrow': '04 / ABOUT',
+        'about.title': 'About <em>me.</em>',
+        'about.lead': "I build clinical data workflows and design tests for clinical AI.",
+        'about.p1': "I earned a master’s degree in Analytics at USC Viterbi and worked on glaucoma-related data engineering at USC Information Sciences Institute. I later worked on aligning longitudinal records and linking evidence for pediatric stem cell transplant research.",
+        'about.p2': "That work shapes how I evaluate models today: I want to know where an answer came from, whether it used the right evidence, and how an agent responds when a prediction no longer fits the evidence.",
+        'about.linkedin': 'LinkedIn ↗',
+        'now.affLabel': 'BACKGROUND',
+        'now.base': "Fudan University research team · USC ISI",
+        'now.focusLabel': 'FOCUS',
+        'now.focus': "Virtual Medication & Clinical AI Evaluation",
+        'practice.title': 'HOW I APPROACH THE WORK',
+        'practice.1.title': 'Start with the data.',
+        'practice.1.desc': 'Quality checks, clear schemas, reproducible pipelines.',
+        'practice.2.title': 'Keep the evidence close.',
+        'practice.2.desc': 'Traceable sources and explicit uncertainty.',
+        'practice.3.title': 'Build for actual use.',
+        'practice.3.desc': 'Readable interfaces, thoughtful fallbacks, human review.',
+        'exp.eyebrow': '05 / BACKGROUND',
+        'exp.title': 'Experience &amp; <em>skills.</em>',
+        'exp.desc': 'Research experience, academic training, and the technical toolkit I use daily.',
+        'exp.1.label': 'CURRENT FOCUS',
+        'exp.1.title': "Virtual medication research",
+        'exp.1.desc': "Patient world model and agent benchmarks, cross-scale modeling, and post-training.",
+        'exp.mc.label': "CURRENT RESEARCH",
+        'exp.mc.title': "Fudan University research team",
+        'exp.mc.desc': "Virtual medication benchmark design and related research on cross-scale agents and post-training.",
+        'exp.2.label': 'RESEARCH EXPERIENCE',
+        'exp.2.desc': 'Glaucoma imaging data pipelines and shared research catalogs.',
+        'exp.3.label': 'EDUCATION',
+        'exp.3.desc': "Master's in Analytics · USC Viterbi",
+        'tool.eyebrow': 'A PRACTICAL TOOLKIT',
+        'tool.1.title': 'Data & knowledge',
+        'tool.2.title': 'Models & evaluation',
+        'tool.3.title': 'Applications & delivery',
+        'tool.github': 'Explore code on GitHub ↗',
+        'contact.eyebrow': 'NEXT / LET’S TALK',
+        'contact.title': 'Let’s build<br><em>something useful.</em>',
+        'contact.copy': 'Copy email',
+        'contact.copied': 'Copied ✓',
+        'contact.note': "Open to remote research collaborations on clinical AI evaluation, patient simulation, and reproducible health data workflows.",
+        'footer.top': 'Back to top ↑',
+        'ui.featured': 'FEATURED PROJECT',
+        'ui.approach': 'KEY APPROACH',
+        'ui.enlarge': 'Enlarge ↗',
+        'ui.details': 'Project details',
+        'ui.source': 'Source ↗',
+        'ui.problem': 'PROBLEM',
+        'ui.method': 'APPROACH',
+        'ui.scope': 'STATUS & SCOPE',
+        'ui.viewcode': 'View code ↗',
+        'ui.discuss': 'Discuss project ↗'
+      },
+      zh: {
+        'accepted.label': "期刊综述",
+        'accepted.desc': "综述分娩过程中胎心率监护信号的基本特征和模式的自动分析方法。",
+        'accepted.author': "陈楚茜 · 共同作者",
+        'accepted.status': "已录用",
+        'research.more': "其他研究项目",
+        'current1.label': "双层评测",
+        'current1.title': "虚拟用药双层评测",
+        'current1.desc': "我参与设计双层评测，比较哪些场景能检验患者模型对换药的反应，哪些能检验智能体在预测出错时能否及时纠正，并按病例把两层证据串起来。",
+        'current1.status': "设计中",
+        'current2.label': "宏微观智能体",
+        'current2.title': "患者与细胞层面的智能体",
+        'current2.desc': "我研究怎样连接患者层面的变化轨迹与细胞层面的药物反应，以及需要什么证据才能检验这种联系。",
+        'current2.status': "在研",
+        'current3.label': "智能体后训练",
+        'current3.title': "用药智能体后训练",
+        'current3.desc': "我研究如何通过模拟用药情境中的反馈，训练智能体在适当的时候质疑预测、修正决策，或在证据不足时暂缓行动。",
+        'current3.status': "在研",
+        skip: '跳至精选项目',
+        'nav.work': '项目',
+        'nav.papers': '论文',
+        'nav.research': '在研方向',
+        'nav.about': '关于我',
+        'nav.connect': '联系我 ↗',
+        'hero.eyebrow': "临床 AI 研究与工程",
+        'hero.status': "欢迎远程科研合作",
+        'hero.title': "临床 AI，<br>严谨评测，<br><em>证据清楚。</em>",
+        'hero.desc': "我是陈楚茜（Chuqian / Chloe）。我做虚拟用药研究：换药后，患者模型能否分辨反应的变化？如果预测错了，智能体能否及时纠正？",
+        'hero.cta': "查看当前研究",
+        'hero.stat1': '精选<br>工程与研究项目',
+        'hero.stat2': "已录用<br>期刊综述",
+        'hero.stat3': "当前<br>研究主线",
+        'art.n1.title': '健康数据输入',
+        'art.n1.sub': '报告 · 时序信号 · 上下文',
+        'art.n2.title': '知识与证据关联',
+        'art.n2.sub': '结构化本体 · 可溯源证据',
+        'art.n3.title': '智能体推理系统',
+        'art.n3.sub': '检索 · 评估 · 可解释输出',
+        'art.pause': '暂停动画',
+        'art.resume': '恢复动画',
+        'focus.1.title': '从数据结构出发',
+        'focus.1.desc': '清晰的 Schema 定义、可复现数据管线与可靠底座。',
+        'focus.2.title': '让证据始终可溯源',
+        'focus.2.desc': '连接临床上下文、参考文献来源，并显式呈现不确定性。',
+        'focus.3.title': '面向真实使用场景',
+        'focus.3.desc': '易读的交互界面、稳健的离线回退与人工复核机制。',
+        'work.eyebrow': '01 / 精选作品',
+        'work.title': '精选<em>项目。</em>',
+        'work.desc': "七个代表项目，涵盖医疗 AI、科研数据工程与独立产品。点击卡片查看方法和项目边界。",
+        'filter.all': '全部项目',
+        'filter.health': '医疗 AI',
+        'filter.data': '数据与证据',
+        'filter.product': '独立产品',
+        'papers.eyebrow': "02 / 论文成果",
+        'papers.title': '论文与<em>评测基准。</em>',
+        'papers.desc': "已录用综述：分娩过程中胎心率监护信号的自动分析。",
+        'research.eyebrow': '03 / 在研课题',
+        'research.title': "虚拟<em>用药。</em>",
+        'research.desc': "三条研究线同步进行：评测患者模型和智能体、连接患者与细胞层证据、研究反馈驱动的后训练。尚未经过临床验证。",
+        'res1.title': '大语言模型真的懂数字吗？LLM 生成临床风险方程的知识阶梯分解',
+        'res1.desc': "研究大模型编写临床风险方程时如何选择变量和系数，以及如何用人群数据评估这些方程。",
+        'res1.status': '论文撰稿中',
+        'res2.title': '多少个方向构成一个社会？面向人类行为模拟的激活引导',
+        'res2.desc': '在两个 7B 模型上系统评测激活引导（Activation Steering）在公共品博弈（Fischbacher & Gächter 2010）中的个体化模拟与跨研究迁移能力。',
+        'res2.status': '论文撰稿中',
+        'res3.title': '大语言模型临床出院摘要中的社会决定因素（SDoH）选择性遗漏审计',
+        'res3.desc': '基于 MIMIC-III 与 SBDH 检验临床摘要模型在压缩曲线与反事实人群线索下是否对不同患者群体选择性遗漏健康社会决定因素。',
+        'res3.status': '实验审计中',
+        'res4.title': '双源医学知识图谱驱动的临床生存风险解释智能体',
+        'res4.desc': "探索如何把医学文献与纵向病历中的证据接到临床风险解释上。",
+        'res4.status': "探索方向",
+        'about.eyebrow': '04 / 关于我',
+        'about.title': '关于<em>我。</em>',
+        'about.lead': "我做临床数据工程，也设计医疗 AI 的评测。",
+        'about.p1': "我在南加州大学 Viterbi 获得分析学硕士学位，曾在 USC ISI 参与青光眼相关的科研数据工程，后来也做过儿童造血干细胞移植的纵向病历对齐与证据溯源。",
+        'about.p2': "这些经历影响了我现在做评测的方式：答案从哪来？有没有用对证据？预测和新证据对不上时，智能体会怎么做？",
+        'about.linkedin': 'LinkedIn ↗',
+        'now.affLabel': '背景',
+        'now.base': "复旦大学课题组 · USC ISI",
+        'now.focusLabel': '方向',
+        'now.focus': "虚拟用药与临床 AI 评测",
+        'practice.title': '我的工作方法',
+        'practice.1.title': '先打牢数据底座。',
+        'practice.1.desc': '质量核查、清晰 Schema 与可复现处理流水线。',
+        'practice.2.title': '让证据触手可及。',
+        'practice.2.desc': '每一条结论都保留来源脉络与不确定性说明。',
+        'practice.3.title': '为真实用户而建。',
+        'practice.3.desc': '清爽界面、审慎的降级策略与清晰的人机协作边界。',
+        'exp.eyebrow': '05 / 经历与技能',
+        'exp.title': '背景与<em>技术栈。</em>',
+        'exp.desc': '科研经历、教育背景与日常使用的核心技术工具箱。',
+        'exp.1.label': '当前聚焦',
+        'exp.1.title': "虚拟用药研究",
+        'exp.1.desc': "患者世界模型与智能体评测、宏微观建模及后训练。",
+        'exp.mc.label': "当前科研",
+        'exp.mc.title': "复旦大学课题组",
+        'exp.mc.desc': "开展虚拟用药评测设计，以及宏微观智能体和后训练相关研究。",
+        'exp.2.label': '科研经历',
+        'exp.2.desc': '青光眼影像数据管线与共享科研数据目录建设。',
+        'exp.3.label': '教育背景',
+        'exp.3.desc': '南加州大学 Viterbi 工程学院 · 分析学硕士',
+        'tool.eyebrow': '实用工具箱',
+        'tool.1.title': '数据与知识图谱',
+        'tool.2.title': '模型与实验评测',
+        'tool.3.title': '应用与工程交付',
+        'tool.github': '在 GitHub 探索代码 ↗',
+        'contact.eyebrow': '下一步 / 联系交流',
+        'contact.title': '一起做点<br><em>真正有用的事。</em>',
+        'contact.copy': '复制邮箱',
+        'contact.copied': '已复制 ✓',
+        'contact.note': "欢迎围绕临床 AI 评测、患者模拟和可复现的临床数据流程开展远程科研合作。",
+        'footer.top': '回到顶部 ↑',
+        'ui.featured': '代表项目 · FEATURED',
+        'ui.approach': '核心思路',
+        'ui.enlarge': '放大架构图 ↗',
+        'ui.details': '项目详情',
+        'ui.source': '源码 ↗',
+        'ui.problem': '研究与工程问题',
+        'ui.method': '实现方法',
+        'ui.scope': '状态与边界说明',
+        'ui.viewcode': '查看代码 ↗',
+        'ui.discuss': '邮件交流此项目 ↗'
+      }
+    };
+
+    const projects = [
+      {
+        title: 'Health Digital Life & Patient Twin',
+        subtitle: { en: 'Multimodal data → digital twin → grounded action', zh: '多模态数据 → 数字孪生 → 循证干预' },
+        category: 'health',
+        label: 'HEALTH AI',
+        type: { en: 'Research prototype', zh: '研究原型' },
+        desc: {
+          en: 'A self-evolving personal health digital-twin platform combining multimodal clinical data, UK Biobank norms, 3D organ risk views, and safety-gated agent workflows.',
+          zh: '自演化个人健康数字孪生平台，整合多模态临床与穿戴数据、UK Biobank 群体常模、3D 器官风险视图与安全门控智能体工作流。'
+        },
+        problem: {
+          en: 'Personal health data is fragmented across clinical reports, wearables/CGM, imaging, and diet logs without unified risk reasoning or traceable clinical evidence.',
+          zh: '个人健康信息分散在检验报告、CGM/穿戴设备、超声影像与饮食记录中，缺乏统一的风险推理与可溯源循证依据。'
+        },
+        approach: {
+          en: 'Ingests multimodal inputs into a federated personal ontology, runs Framingham/FINDRISC risk models against UK Biobank norms, explores care plans via event-sourced digital-twin simulation, and pairs a FastAPI backend with an interactive 3D React Native organ client.',
+          zh: '基于 FastAPI 与联邦健康本体接入多模态记录，结合 Framingham/FINDRISC 模型与 UK Biobank 常模评估风险，支持事件溯源数字孪生仿真、安全门控建议及 React Native 3D 器官交互客户端。'
+        },
+        boundary: {
+          en: 'Research prototype (private repo). Not clinically validated and does not provide medical advice.',
+          zh: '科研与工程原型（私有仓库）；未经过临床验证，不构成医疗建议。'
+        },
+        stack: 'FastAPI · Python · React Native · Three.js · Ontologies'
+      },
+      {
+        title: 'UKB Medical Ontology Platform',
+        subtitle: { en: '26 object types aligned to UK Biobank', zh: '对齐 UK Biobank 的 26 类医学本体' },
+        category: 'data',
+        label: 'DATA & EVIDENCE',
+        type: { en: 'System prototype', zh: '系统原型' },
+        desc: {
+          en: 'A Palantir-style medical ontology with 26 Object Types aligned to the UK Biobank dictionary for similar-patient retrieval and auditable AI actions.',
+          zh: '参照 Palantir 范式构建的医学本体系统，包含 26 类对象并完整对齐 UK Biobank 词典字段，支撑相似患者检索与可审计行动库。'
+        },
+        problem: {
+          en: 'AI workflows need consistent definitions, typed relationships, and CI-validated schemas across heterogeneous population and clinical records.',
+          zh: '跨源人群队列与临床记录缺乏统一语义和 CI 校验的 Schema 约束，导致下游 AI 流程难以复现与审计。'
+        },
+        approach: {
+          en: 'Maps people, measurements, events, risks, and actions into 26 typed Object Types with schema generators and CI checks aligned to UK Biobank terminology, supporting top-10 similar-patient lookup.',
+          zh: '将人物、指标、事件、风险与干预映射至 26 类强类型对象，配合代码生成器与 CI 校验对齐 UK Biobank 术语，支持 Top-10 相似人群检索与动作推荐。'
+        },
+        boundary: {
+          en: 'Architecture & schema prototype (private repo); no individual patient records are exposed.',
+          zh: '架构与本体原型（私有仓库）；不展示任何真实患者个体数据。'
+        },
+        stack: 'Python · Medical Ontologies · UK Biobank Schema · CI'
+      },
+      {
+        title: 'CRF Intelligent Pre-Fill & De-ID',
+        subtitle: { en: 'Scanned records → local de-ID → verified CRF', zh: '扫描病历 → 本地脱敏 → 溯源预填' },
+        category: 'health',
+        label: 'CLINICAL AI',
+        type: { en: 'Workflow prototype', zh: '工作流原型' },
+        desc: {
+          en: 'Extracts structured clinical trial CRF fields from scanned coronary intervention surgical records with local OCR de-identification and source-image coordinate highlighting.',
+          zh: '面向冠脉介入手术扫描病历的多模态大模型 CRF 智能预填系统，内置本地 OCR 脱敏、人工审核门控与原图坐标高亮溯源。'
+        },
+        problem: {
+          en: 'Manual CRF transcription from scanned surgical records is slow and error-prone, while sending raw patient identifiers to cloud models creates privacy risks.',
+          zh: '临床研究从扫描手术记录人工抄录 CRF 耗时易错，而直接将含隐私信息的原始病历发往云端大模型存在合规风险。'
+        },
+        approach: {
+          en: 'Performs local OCR de-identification with human review gating before multimodal LLM field extraction, links every extracted value back to bounding-box coordinates on the source scan, and exports Excel/CSV or 5-page verified CRF PDFs.',
+          zh: '先在本地完成 OCR 隐私脱敏与人工复核，再由多模态大模型抽取结构化字段并回标原图坐标框，支持双向核验及 5 页标准 CRF PDF / Excel 导出。'
+        },
+        boundary: {
+          en: 'Clinical engineering demo (private repo); no clinical records or sample files are shared on this site.',
+          zh: '临床工程演示系统（私有仓库）；页面不分享病历或样本文件。'
+        },
+        stack: 'FastAPI · Multimodal LLM · Local OCR · PDF/Excel Export'
+      },
+      {
+        title: 'NIV2IMV Predictor',
+        subtitle: { en: 'When does ventilation support need to change?', zh: '何时需要升级通气支持？' },
+        category: 'health',
+        label: 'CLINICAL ML',
+        type: { en: 'Research project', zh: '科研项目' },
+        desc: {
+          en: 'Tracks HACOR scores and clinical parameters at 1h, 6h, 12h, and 24h after BiPAP/NIV initiation to stratify early (≤6h) and overall (≤48h) intubation risk.',
+          zh: '在无创通气（BiPAP/NIV）启动后 1h、6h、12h、24h 追踪 HACOR 评分与临床特征，分层分析早期（≤6h）与总体（≤48h）插管升级风险。'
+        },
+        problem: {
+          en: 'Patients receiving non-invasive ventilation may require timely escalation to invasive mechanical ventilation.',
+          zh: '接受无创通气的患者需要及时识别失败信号，避免延误有创机械通气升级时机。'
+        },
+        approach: {
+          en: 'Aligns HACOR scores and physiological covariates across fixed clinical windows, separates early and later failure trajectories, and provides interactive cohort exploration in Streamlit.',
+          zh: '在固定时间窗对齐 HACOR 评分与生命体征，区分早期与晚期失败轨迹，并通过 Streamlit 提供可解释队列探索与模型分析。'
+        },
+        boundary: {
+          en: 'Research application (private repo); not a deployed bedside decision system.',
+          zh: '科研分析应用（私有仓库）；未用于床旁部署，此处不作临床性能宣称。'
+        },
+        stack: 'Python · Streamlit · PostgreSQL · HACOR · Clinical ML'
+      },
+      {
+        title: 'Data Preprocessing Workbench v2',
+        subtitle: { en: 'Messy CSVs. Clear next steps.', zh: '杂乱表格，清晰清洗路径' },
+        category: 'data',
+        label: 'DATA ENGINEERING',
+        type: { en: 'Public source', zh: '开源项目' },
+        desc: {
+          en: 'Local-first workbench for CSV/ZIP profiling, statistical & AI cross-table join discovery (Mermaid), whitelisted JSON cleaning, and before/after Chart.js visuals.',
+          zh: '本地优先的数据质控与预处理工作台，支持 CSV/ZIP 自动体检、跨表关联发现（Mermaid）、白名单 JSON 清洗与前后对比可视化。'
+        },
+        problem: {
+          en: 'New multi-table datasets require repeatable quality checks, join discovery, and safe cleaning without overwriting original files.',
+          zh: '多表新数据集需要可复现的质量诊断、关联键发现与安全清洗，同时确保原始文件不被破坏。'
+        },
+        approach: {
+          en: 'FastAPI + offline-capable vanilla JS workbench that profiles types, missingness, and ranges, discovers joins statistically or with AI, and applies human-approved whitelisted JSON transforms to a separate clean export.',
+          zh: '基于 FastAPI 与离线可用的纯前端构建，自动诊断缺失值与分布、辅助发现跨表 Join 关系，经人工审核白名单变换后导出独立清洗结果。'
+        },
+        boundary: {
+          en: 'Open source on GitHub. Original files stay separate; core statistical QC runs offline without an AI key.',
+          zh: 'GitHub 开源项目；原始输入与清洗输出严格隔离，核心统计质控无需联网即可运行。'
+        },
+        stack: 'FastAPI · Python · JavaScript · Chart.js · Mermaid',
+        url: 'https://github.com/Chuqian-Chen/preprocess-ui'
+      },
+      {
+        title: 'Climbing Beta · 岩友Beta',
+        subtitle: { en: 'Find your route. Log your progress.', zh: '看懂线路 Beta，记录每一次完攀' },
+        category: 'product',
+        label: 'INDEPENDENT PRODUCT',
+        type: { en: 'Public source', zh: '开源项目' },
+        desc: {
+          en: 'WeChat Mini Program with a 130+ gym directory, AI-assisted wall hold annotation, height/ape-index-matched beta, 13 cloud functions, and ascent heatmaps.',
+          zh: '微信小程序产品，收录 130+ 岩馆目录，支持 AI 辅助岩点标注、身高臂展匹配 Beta 拆解、13 个云函数与完攀热力图/难度金字塔。'
+        },
+        problem: {
+          en: 'Indoor climbers need a fast way to read route beta tailored to their reach and track attempts, sends, and grade progression across gyms.',
+          zh: '室内抱石岩友需要快速获取贴合自身身高臂展的线路拆解，并持续记录不同岩馆的尝试与完攀进度。'
+        },
+        approach: {
+          en: 'Connects gym/route browsing to interactive wall hold annotation (with AI candidate hold detection + vision review), quick check-in posters, and footprint pyramids, with a local demo fallback.',
+          zh: '打通岩馆线路浏览、交互式岩壁标注（结合 AI 候选岩点识别与视觉复核）、快速打卡海报与个人足迹金字塔，并支持本地离线演示模式。'
+        },
+        boundary: {
+          en: 'Public demo on GitHub; includes automated demo-video tooling and local fallback state.',
+          zh: 'GitHub 公开演示项目；内置演示模式与自动化录屏工具。'
+        },
+        stack: 'JavaScript · WeChat Mini Program · Cloud Functions · Vision AI',
+        url: 'https://github.com/Chuqian-Chen/Climbing_Project_Demo'
+      },
+      {
+        title: 'Eye-AI Data Infrastructure',
+        subtitle: { en: 'Imaging data, ready for research.', zh: '面向科研复现的眼科影像数据底座' },
+        category: 'data',
+        label: 'RESEARCH DATA',
+        type: { en: 'USC ISI', zh: 'USC ISI' },
+        desc: {
+          en: 'Organizes glaucoma fundus imaging, OCT scans, and clinical metadata in Deriva versioned catalogs for reproducible research workflows.',
+          zh: '在 USC ISI 参与构建青光眼科研数据基础设施，将眼底影像、OCT 与临床元数据整合至 Deriva 版本化目录。'
+        },
+        problem: {
+          en: 'Imaging research depends on consistent, versioned, accessible data across clinical records and multiple ophthalmic image modalities.',
+          zh: '眼科医学影像研究高度依赖跨模态影像与临床记录之间的一致性、版本控制与可复现访问。'
+        },
+        approach: {
+          en: 'Standardizes fundus images, OCT, and clinical metadata through Deriva versioned catalogs and shared terminology to enable reproducible ML cohorts.',
+          zh: '依托 Deriva 版本化数据目录与统一术语规范，连接多模态影像与临床元数据，支撑可复现的机器学习研究队列。'
+        },
+        boundary: {
+          en: 'Describes research engineering experience at USC ISI; no institutional datasets or participant data are shown.',
+          zh: 'USC ISI 科研工程经历说明；不展示机构内部数据集或受试者信息。'
+        },
+        stack: 'Deriva · Python · Ophthalmic Imaging · Research Pipelines',
+        url: 'https://github.com/eye-ai-usc'
+      }
+    ];
+
+    const visualContent = [
+      /* FIG 01: Health Life Agent — Matcha & Yuzu Gold */
+      `<defs>
+        <linearGradient id="g1-hero" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#2c4a26"/><stop offset="100%" stop-color="#192d18"/></linearGradient>
+        <linearGradient id="g1-flow" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#7c9f62"/><stop offset="100%" stop-color="#c69d46"/></linearGradient>
+        <radialGradient id="g1-aura"><stop offset="0%" stop-color="#d5e89e" stop-opacity="0.45"/><stop offset="100%" stop-color="#d5e89e" stop-opacity="0"/></radialGradient>
+      </defs>
+      <text x="20" y="24" class="f-title">Personal context, grounded in evidence</text>
+      <text x="700" y="24" class="f-heading" text-anchor="end">SYSTEM OVERVIEW</text>
+      <rect x="16" y="42" width="188" height="264" rx="14" class="f-panel"/>
+      <text x="30" y="64" class="f-number">01</text><text x="50" y="64" class="f-heading">MULTIMODAL INPUT</text>
+      <rect x="218" y="42" width="272" height="264" rx="14" class="f-panel"/>
+      <text x="232" y="64" class="f-number">02</text><text x="252" y="64" class="f-heading">ONTOLOGY &amp; EVIDENCE</text>
+      <rect x="504" y="42" width="200" height="264" rx="14" class="f-panel"/>
+      <text x="518" y="64" class="f-number">03</text><text x="538" y="64" class="f-heading">AGENT REASONING</text>
+
+      <!-- Curved Bezier Flows -->
+      <path d="M190 120 C212 120, 212 134, 234 134" class="f-arrow" stroke="url(#g1-flow)" marker-end="url(#ARROW)"/>
+      <path d="M190 184 C214 184, 212 146, 234 146" class="f-arrow" stroke="url(#g1-flow)" marker-end="url(#ARROW)"/>
+      <path d="M190 250 C214 250, 214 238, 234 238" class="f-arrow" stroke="#c59742" marker-end="url(#ARROW)"/>
+      <path d="M474 138 C498 138, 496 172, 520 172" class="f-arrow" marker-end="url(#ARROW)"/>
+      <path d="M474 238 C498 238, 496 196, 520 196" class="f-arrow" stroke="#c59742" marker-end="url(#ARROW)"/>
+
+      <!-- Input Cards with bespoke micro-visuals -->
+      <rect x="28" y="88" width="162" height="60" rx="10" class="f-card"/>
+      <rect x="38" y="100" width="26" height="34" rx="5" fill="#eef4e1" stroke="#c4d6b0"/>
+      <path d="M44 109 H58 M44 116 H55 M44 123 H57" stroke="#5c7f46" stroke-width="1.5" stroke-linecap="round"/>
+      <text x="74" y="114" class="f-label">Clinical reports</text>
+      <text x="74" y="130" class="f-sub">Labs &amp; documents</text>
+
+      <rect x="28" y="156" width="162" height="60" rx="10" class="f-card"/>
+      <rect x="38" y="168" width="26" height="34" rx="5" fill="#e6f2f2" stroke="#b6d3d4"/>
+      <path d="M41 187 L46 187 L49 178 L53 194 L56 184 L61 184" fill="none" stroke="#3f6d70" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="74" y="182" class="f-label">Device streams</text>
+      <text x="74" y="198" class="f-sub">Longitudinal vitals</text>
+
+      <rect x="28" y="224" width="162" height="60" rx="10" class="f-card"/>
+      <rect x="38" y="236" width="26" height="34" rx="5" fill="#f8eed8" stroke="#e2c995"/>
+      <circle cx="51" cy="249" r="5" fill="none" stroke="#b37c32" stroke-width="1.4"/>
+      <path d="M45 262 H57" stroke="#b37c32" stroke-width="1.5" stroke-linecap="round"/>
+      <text x="74" y="250" class="f-label">Medical evidence</text>
+      <text x="74" y="266" class="f-sub">Clinical references</text>
+
+      <!-- Center: Knowledge Graph & Evidence Stack -->
+      <rect x="234" y="88" width="240" height="94" rx="11" class="f-card"/>
+      <circle cx="354" cy="144" r="34" fill="url(#g1-aura)"/>
+      <text x="248" y="109" class="f-label">Personal health graph</text>
+      <text x="248" y="123" class="f-sub">Typed entities · temporal relations</text>
+      <path d="M262 158 Q296 134 328 156 T398 150 T450 144" class="f-network" stroke-width="1.5"/>
+      <path d="M296 146 L354 166 L418 136" class="f-network" stroke-opacity="0.55"/>
+      <circle cx="262" cy="158" r="4.5" class="f-node"/><circle cx="296" cy="146" r="5" fill="#d4a64a" stroke="#fff" stroke-width="1.5"/>
+      <circle cx="328" cy="156" r="4.5" class="f-node"/><circle cx="354" cy="166" r="4" fill="#4f8387" stroke="#fff" stroke-width="1.5"/>
+      <circle cx="398" cy="150" r="5.5" class="f-node"/><circle cx="450" cy="144" r="4.5" fill="#d4a64a" stroke="#fff" stroke-width="1.5"/>
+
+      <rect x="234" y="196" width="240" height="88" rx="11" class="f-card"/>
+      <text x="248" y="218" class="f-label">Evidence linkage</text>
+      <text x="248" y="233" class="f-sub">Retrieval · citation provenance</text>
+      <rect x="248" y="246" width="52" height="22" rx="11" class="f-chip-warm"/><text x="274" y="260" class="f-sub" text-anchor="middle" style="fill:#855b1e;font-weight:600">[1] Ref</text>
+      <rect x="308" y="246" width="52" height="22" rx="11" class="f-chip"/><text x="334" y="260" class="f-sub" text-anchor="middle" style="fill:#3f6130;font-weight:600">[2] Lab</text>
+      <rect x="368" y="246" width="90" height="22" rx="11" class="f-chip-cool"/><text x="413" y="260" class="f-sub" text-anchor="middle" style="fill:#2d585b;font-weight:600">Traceable</text>
+
+      <!-- Right: Health Agent Core -->
+      <rect x="520" y="114" width="168" height="106" rx="13" fill="url(#g1-hero)" filter="drop-shadow(0 10px 20px rgba(24,42,22,0.22))"/>
+      <circle cx="654" cy="142" r="14" fill="none" stroke="#d5e89e" stroke-opacity="0.35"/>
+      <circle cx="654" cy="142" r="5" fill="#d5e89e"/>
+      <text x="536" y="146" class="f-white" style="font-size:14px">Health Agent</text>
+      <text x="536" y="164" class="f-white-sub">Evidence-linked</text>
+      <text x="536" y="178" class="f-white-sub">structured explanation</text>
+      <rect x="536" y="191" width="114" height="18" rx="9" fill="rgba(213,232,158,0.16)" stroke="rgba(213,232,158,0.4)"/>
+      <text x="593" y="203" class="f-white-sub" text-anchor="middle" style="font-size:9px;fill:#e8f6bd">Deterministic fallback</text>
+
+      <rect x="524" y="240" width="160" height="44" rx="10" class="f-card"/>
+      <circle cx="542" cy="262" r="8" fill="#eef4e1" stroke="#7c9f62"/>
+      <path d="M538 262 l3 3 5-5" fill="none" stroke="#456b32" stroke-width="1.6" stroke-linecap="round"/>
+      <text x="558" y="259" class="f-label" style="font-size:11.5px">Auditable output</text>
+      <text x="558" y="273" class="f-sub">Clear next steps</text>
+
+      <!-- Curved feedback loop -->
+      <path d="M604 284 C604 334, 354 334, 354 284" class="f-arrow f-dashed" stroke="#9db588" marker-end="url(#ARROW)"/>
+      <rect x="424" y="314" width="114" height="19" rx="9.5" fill="#fcfcf6" stroke="#d3dfc4"/>
+      <text x="481" y="327" class="f-note" text-anchor="middle">HUMAN REVIEW LOOP</text>
+      <text x="20" y="356" class="f-note">Multimodal health records → personal ontology &amp; evidence linkage → grounded agent explanation</text>`,
+
+      /* FIG 02: Health Ontology Platform — Radial Semantic Wheel */
+      `<defs>
+        <linearGradient id="g2-hub" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#35572c"/><stop offset="100%" stop-color="#1c321a"/></linearGradient>
+        <radialGradient id="g2-glow"><stop offset="0%" stop-color="#c9e29c" stop-opacity="0.45"/><stop offset="100%" stop-color="#c9e29c" stop-opacity="0"/></radialGradient>
+      </defs>
+      <text x="20" y="24" class="f-title">A shared semantic language for health</text>
+      <text x="700" y="24" class="f-heading" text-anchor="end">ONTOLOGY ARCHITECTURE</text>
+      <rect x="16" y="42" width="176" height="264" rx="14" class="f-panel"/>
+      <text x="30" y="64" class="f-number">01</text><text x="50" y="64" class="f-heading">NORMALIZE</text>
+      <rect x="206" y="42" width="292" height="264" rx="14" class="f-panel"/>
+      <text x="220" y="64" class="f-number">02</text><text x="240" y="64" class="f-heading">SEMANTIC GRAPH</text>
+      <rect x="512" y="42" width="192" height="264" rx="14" class="f-panel"/>
+      <text x="526" y="64" class="f-number">03</text><text x="546" y="64" class="f-heading">OPERATE</text>
+
+      <!-- Left: Normalize cards -->
+      <rect x="28" y="92" width="152" height="62" rx="10" class="f-card"/>
+      <text x="40" y="114" class="f-label">Raw health records</text>
+      <rect x="40" y="124" width="38" height="18" rx="9" class="f-chip"/><text x="59" y="136" class="f-sub" text-anchor="middle" style="font-size:9px">FHIR</text>
+      <rect x="83" y="124" width="42" height="18" rx="9" class="f-chip-warm"/><text x="104" y="136" class="f-sub" text-anchor="middle" style="font-size:9px">Labs</text>
+      <rect x="130" y="124" width="40" height="18" rx="9" class="f-chip-cool"/><text x="150" y="136" class="f-sub" text-anchor="middle" style="font-size:9px">Notes</text>
+
+      <path d="M104 154 V182" class="f-arrow" marker-end="url(#ARROW)"/>
+
+      <rect x="28" y="184" width="152" height="68" rx="10" class="f-card"/>
+      <text x="40" y="208" class="f-label">Canonical mapping</text>
+      <text x="40" y="224" class="f-sub">Shared terminology &amp;</text>
+      <text x="40" y="238" class="f-sub">schema alignment</text>
+
+      <rect x="38" y="266" width="132" height="24" rx="12" class="f-chip"/>
+      <text x="104" y="281" class="f-sub" text-anchor="middle" style="font-weight:600;fill:#3b5a2e">Consistent types</text>
+
+      <!-- Center: Radial Ontology Wheel -->
+      <circle cx="352" cy="186" r="96" fill="url(#g2-glow)"/>
+      <circle cx="352" cy="186" r="80" fill="none" stroke="#a6bf92" stroke-dasharray="4 5" stroke-width="1.2"/>
+      <circle cx="352" cy="186" r="46" fill="none" stroke="#c7d8b5" stroke-width="1"/>
+      <!-- Curved relation arcs -->
+      <path d="M352 186 Q312 152 280 144" class="f-network" stroke-width="1.5"/>
+      <path d="M352 186 Q392 152 424 144" class="f-network" stroke-width="1.5"/>
+      <path d="M352 186 Q310 218 282 242" class="f-network" stroke-width="1.5"/>
+      <path d="M352 186 Q394 218 422 242" class="f-network" stroke-width="1.5"/>
+      <path d="M352 186 V108" class="f-network" stroke-width="1.4"/>
+
+      <!-- Orbiting Entity Orbs -->
+      <g filter="drop-shadow(0 4px 8px rgba(34,54,30,0.09))">
+        <circle cx="352" cy="108" r="22" fill="#ffffff" stroke="#85a66d" stroke-width="1.4"/>
+        <text x="352" y="111" class="f-sub" text-anchor="middle" style="font-weight:600;fill:#2b4724">Profile</text>
+
+        <circle cx="280" cy="144" r="24" fill="#eef5e2" stroke="#7c9f62" stroke-width="1.4"/>
+        <text x="280" y="147" class="f-sub" text-anchor="middle" style="font-weight:600;fill:#2b4724">Measure</text>
+
+        <circle cx="424" cy="144" r="24" fill="#e6f2f2" stroke="#5d9497" stroke-width="1.4"/>
+        <text x="424" y="147" class="f-sub" text-anchor="middle" style="font-weight:600;fill:#254c4f">Event</text>
+
+        <circle cx="282" cy="242" r="24" fill="#f8eed8" stroke="#cf9e4a" stroke-width="1.4"/>
+        <text x="282" y="245" class="f-sub" text-anchor="middle" style="font-weight:600;fill:#755219">Risk</text>
+
+        <circle cx="422" cy="242" r="24" fill="#f6eae0" stroke="#c47e4e" stroke-width="1.4"/>
+        <text x="422" y="245" class="f-sub" text-anchor="middle" style="font-weight:600;fill:#734222">Action</text>
+      </g>
+
+      <!-- Center Hub -->
+      <circle cx="352" cy="186" r="29" fill="url(#g2-hub)" filter="drop-shadow(0 6px 14px rgba(24,42,22,0.25))"/>
+      <text x="352" y="190" class="f-white" text-anchor="middle">Person</text>
+
+      <!-- Connector arrows -->
+      <path d="M180 218 C198 218, 198 186, 252 186" class="f-arrow" marker-end="url(#ARROW)"/>
+      <path d="M448 186 H524" class="f-arrow" marker-end="url(#ARROW)"/>
+
+      <!-- Right: Controlled Operations -->
+      <rect x="524" y="92" width="168" height="74" rx="10" class="f-card"/>
+      <text x="536" y="114" class="f-label">Typed constraints</text>
+      <text x="536" y="130" class="f-sub">Allowed relations &amp; rules</text>
+      <rect x="536" y="140" width="66" height="16" rx="8" class="f-chip"/><text x="569" y="151" class="f-sub" text-anchor="middle" style="font-size:8.5px">✓ Validated</text>
+      <rect x="608" y="140" width="68" height="16" rx="8" class="f-chip-warm"/><text x="642" y="151" class="f-sub" text-anchor="middle" style="font-size:8.5px">Auditable</text>
+
+      <path d="M608 166 V190" class="f-arrow" marker-end="url(#ARROW)"/>
+
+      <rect x="524" y="192" width="168" height="86" rx="12" fill="url(#g2-hub)" filter="drop-shadow(0 8px 16px rgba(24,42,22,0.2))"/>
+      <text x="538" y="218" class="f-white">Agent workflow</text>
+      <text x="538" y="235" class="f-white-sub">Controlled execution</text>
+      <rect x="538" y="248" width="140" height="18" rx="9" fill="rgba(213,232,158,0.16)" stroke="rgba(213,232,158,0.38)"/>
+      <text x="608" y="260" class="f-white-sub" text-anchor="middle" style="font-size:9px;fill:#e8f6bd">Entity → Relation → Action</text>
+
+      <text x="20" y="356" class="f-note">Conceptual health ontology separating schema, entities, and auditable agent actions</text>`,
+
+      /* FIG 03 (index 2): CRF Intelligent Pre-Fill & De-ID — Warm Rose-Clay Clinical Document Pipeline */
+      `<defs>
+        <linearGradient id="g7-dark" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#6b3833"/><stop offset="100%" stop-color="#40201d"/></linearGradient>
+        <linearGradient id="g7-scan" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#b5655d"/><stop offset="100%" stop-color="#d4a056"/></linearGradient>
+      </defs>
+      <text x="20" y="24" class="f-title">De-identified clinical extraction with visual provenance</text>
+      <text x="700" y="24" class="f-heading" text-anchor="end" style="fill:#874842">CLINICAL DOCUMENT AI</text>
+      <rect x="16" y="42" width="188" height="264" rx="14" class="f-panel"/>
+      <text x="30" y="64" class="f-number" style="fill:#9e5c55">01</text><text x="50" y="64" class="f-heading" style="fill:#874842">LOCAL DE-ID GATE</text>
+      <rect x="218" y="42" width="272" height="264" rx="14" class="f-panel"/>
+      <text x="232" y="64" class="f-number" style="fill:#9e5c55">02</text><text x="252" y="64" class="f-heading" style="fill:#874842">BBOX EXTRACTION</text>
+      <rect x="504" y="42" width="200" height="264" rx="14" class="f-panel"/>
+      <text x="518" y="64" class="f-number" style="fill:#9e5c55">03</text><text x="538" y="64" class="f-heading" style="fill:#874842">VERIFIED CRF</text>
+
+      <!-- Left: Scanned Surgical Record with Redacted PHI -->
+      <rect x="28" y="84" width="164" height="156" rx="10" class="f-card"/>
+      <text x="40" y="103" class="f-heading" style="fill:#874842;font-size:8.5px">SURGICAL SCAN.PDF</text>
+      <!-- Masked PHI bars -->
+      <rect x="40" y="114" width="54" height="11" rx="3" fill="#442724"/>
+      <text x="67" y="122" class="f-white-sub" text-anchor="middle" style="font-size:7px;fill:#f2d2cc">PHI REDACTED</text>
+      <rect x="100" y="114" width="46" height="11" rx="3" fill="#442724"/>
+      <rect x="40" y="135" width="136" height="6" rx="3" fill="#e5d7d3"/>
+      <rect x="40" y="149" width="112" height="6" rx="3" fill="#e5d7d3"/>
+      <!-- Highlighted clinical finding box -->
+      <rect x="38" y="164" width="140" height="28" rx="5" fill="#f9ece8" stroke="#c4746b" stroke-dasharray="3 2"/>
+      <text x="46" y="176" class="f-note" style="fill:#7c3a33;font-weight:700">LAD 85% · DES 3.0mm</text>
+      <text x="46" y="187" class="f-sub" style="font-size:8.5px;fill:#9e5c55">bbox [x:142, y:388]</text>
+      <rect x="40" y="202" width="124" height="6" rx="3" fill="#e5d7d3"/>
+      <rect x="40" y="216" width="94" height="6" rx="3" fill="#e5d7d3"/>
+
+      <rect x="34" y="252" width="152" height="28" rx="14" fill="#f5e7e4" stroke="#dfb9b2"/>
+      <text x="110" y="270" class="f-sub" text-anchor="middle" style="fill:#783a34;font-weight:600">Local OCR · Zero PHI leak</text>
+
+      <!-- Center: Multimodal Extraction + Reverse Coordinate Linkage -->
+      <rect x="234" y="84" width="240" height="90" rx="11" class="f-card"/>
+      <text x="248" y="106" class="f-label">Multimodal LLM extractor</text>
+      <text x="248" y="121" class="f-sub">Structured clinical trial schema</text>
+      <rect x="248" y="132" width="98" height="28" rx="6" fill="#fcf5f3" stroke="#e4c5be"/>
+      <text x="256" y="145" class="f-note" style="fill:#874842">VESSEL</text>
+      <text x="256" y="156" class="f-label" style="font-size:10px">LAD Proximal</text>
+      <rect x="356" y="132" width="104" height="28" rx="6" fill="#f8f2e2" stroke="#e2cf9e"/>
+      <text x="364" y="145" class="f-note" style="fill:#85611c">STENT</text>
+      <text x="364" y="156" class="f-label" style="font-size:10px">DES 3.0 × 24</text>
+
+      <path d="M354 174 V196" class="f-arrow" stroke="#9e5c55" marker-end="url(#ARROW)"/>
+
+      <rect x="234" y="198" width="240" height="86" rx="11" class="f-card"/>
+      <text x="248" y="220" class="f-label">Coordinate reverse-check</text>
+      <text x="248" y="235" class="f-sub">Click any field → jump to scan highlight</text>
+      <rect x="248" y="248" width="76" height="22" rx="11" fill="#f5e7e4" stroke="#dfb9b2"/><text x="286" y="262" class="f-sub" text-anchor="middle" style="fill:#783a34;font-weight:600">BBox Pin</text>
+      <rect x="332" y="248" width="126" height="22" rx="11" class="f-chip"/><text x="395" y="262" class="f-sub" text-anchor="middle" style="fill:#3a5c2c;font-weight:600">✓ Clinician verified</text>
+
+      <!-- Curved Arrows -->
+      <path d="M192 176 C212 176, 212 128, 234 128" class="f-arrow" stroke="url(#g7-scan)" marker-end="url(#ARROW)"/>
+      <path d="M474 240 C496 240, 496 146, 520 146" class="f-arrow" stroke="#9e5c55" marker-end="url(#ARROW)"/>
+
+      <!-- Right: Structured Exports -->
+      <rect x="520" y="96" width="168" height="82" rx="10" class="f-card"/>
+      <text x="534" y="120" class="f-label">5-Page CRF PDF</text>
+      <text x="534" y="136" class="f-sub">Pre-filled trial template</text>
+      <rect x="534" y="148" width="64" height="17" rx="8.5" fill="#f5e7e4" stroke="#dfb9b2"/><text x="566" y="160" class="f-sub" text-anchor="middle" style="font-size:8.5px;fill:#783a34">PDF / Print</text>
+      <rect x="604" y="148" width="68" height="17" rx="8.5" class="f-chip"/><text x="638" y="160" class="f-sub" text-anchor="middle" style="font-size:8.5px;fill:#3b5c2c">Excel / CSV</text>
+
+      <path d="M604 178 V204" class="f-arrow" stroke="#9e5c55" marker-end="url(#ARROW)"/>
+
+      <rect x="520" y="206" width="168" height="78" rx="12" fill="url(#g7-dark)" filter="drop-shadow(0 8px 16px rgba(64,32,29,0.24))"/>
+      <text x="534" y="232" class="f-white">Audit-ready trial data</text>
+      <text x="534" y="248" class="f-white-sub" style="fill:#f0ccc6">Every value tied to scan</text>
+      <rect x="534" y="257" width="112" height="17" rx="8.5" fill="rgba(240,204,198,0.16)" stroke="rgba(240,204,198,0.42)"/>
+      <text x="590" y="269" class="f-white-sub" text-anchor="middle" style="font-size:8.5px;fill:#fae2dd">Reverse-verified ✓</text>
+
+      <path d="M354 284 C354 330, 110 330, 110 280" class="f-arrow f-dashed" stroke="#b57a72" marker-end="url(#ARROW)"/>
+      <rect x="172" y="313" width="132" height="19" rx="9.5" fill="#fcfcf6" stroke="#e2c7c0"/>
+      <text x="238" y="326" class="f-note" text-anchor="middle" style="fill:#7c3f38">SOURCE TRACEABILITY</text>
+      <text x="20" y="356" class="f-note">Scanned surgical PDF → local OCR de-ID → multimodal extraction → coordinate-verified CRF</text>`,
+
+      /* FIG 03: NIV2IMV Predictor — Celadon Clinical Waveform + Heatmap + Risk Curves */
+      `<defs>
+        <linearGradient id="g3-wave" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#4e8a8e" stop-opacity="0.34"/><stop offset="100%" stop-color="#4e8a8e" stop-opacity="0.02"/></linearGradient>
+        <linearGradient id="g3-dark" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#275357"/><stop offset="100%" stop-color="#173639"/></linearGradient>
+      </defs>
+      <text x="20" y="24" class="f-title">From clinical time windows to escalation analysis</text>
+      <text x="700" y="24" class="f-heading" text-anchor="end" style="fill:#3a686b">TEMPORAL CLINICAL ML</text>
+      <rect x="16" y="42" width="194" height="264" rx="14" class="f-panel"/>
+      <text x="30" y="64" class="f-number" style="fill:#3f6f72">01</text><text x="50" y="64" class="f-heading" style="fill:#3a686b">OBSERVE WINDOWS</text>
+      <rect x="224" y="42" width="262" height="264" rx="14" class="f-panel"/>
+      <text x="238" y="64" class="f-number" style="fill:#3f6f72">02</text><text x="258" y="64" class="f-heading" style="fill:#3a686b">TIME-ALIGNED MATRIX</text>
+      <rect x="500" y="42" width="204" height="264" rx="14" class="f-panel"/>
+      <text x="514" y="64" class="f-number" style="fill:#3f6f72">03</text><text x="534" y="64" class="f-heading" style="fill:#3a686b">STRATIFIED RISK</text>
+
+      <!-- Left: Live-style clinical respiratory waveform -->
+      <rect x="28" y="84" width="170" height="122" rx="10" class="f-card"/>
+      <text x="40" y="103" class="f-heading" style="fill:#3f6f72;font-size:8.5px">PHYSIOLOGY TRACE</text>
+      <path d="M40 162 L40 118 M82 162 L82 118 M124 162 L124 118 M166 162 L166 118" stroke="#dce8e8" stroke-dasharray="2 3"/>
+      <path d="M36 150 C52 148, 56 126, 70 132 C84 138, 92 152, 108 134 C122 118, 134 146, 150 128 C162 116, 174 126, 186 122 L186 168 L36 168 Z" fill="url(#g3-wave)"/>
+      <path d="M36 150 C52 148, 56 126, 70 132 C84 138, 92 152, 108 134 C122 118, 134 146, 150 128 C162 116, 174 126, 186 122" fill="none" stroke="#316669" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="40" cy="149" r="3.5" fill="#316669" stroke="#fff" stroke-width="1.5"/>
+      <circle cx="82" cy="138" r="3.5" fill="#316669" stroke="#fff" stroke-width="1.5"/>
+      <circle cx="124" cy="128" r="3.5" fill="#cf8a3c" stroke="#fff" stroke-width="1.5"/>
+      <circle cx="166" cy="122" r="4" fill="#cf8a3c" stroke="#fff" stroke-width="1.5"/>
+      <text x="40" y="186" class="f-sub" text-anchor="middle" style="font-size:9px">1h</text>
+      <text x="82" y="186" class="f-sub" text-anchor="middle" style="font-size:9px">6h</text>
+      <text x="124" y="186" class="f-sub" text-anchor="middle" style="font-size:9px">12h</text>
+      <text x="166" y="186" class="f-sub" text-anchor="middle" style="font-size:9px">24h</text>
+
+      <rect x="28" y="218" width="170" height="68" rx="10" class="f-card"/>
+      <text x="40" y="241" class="f-label">HACOR &amp; covariates</text>
+      <text x="40" y="257" class="f-sub">Fixed-window alignment</text>
+      <text x="40" y="271" class="f-sub">for cohort exploration</text>
+
+      <!-- Center: Feature x Time Heatmap -->
+      <rect x="238" y="84" width="234" height="202" rx="11" class="f-card"/>
+      <text x="252" y="106" class="f-label">Feature × Time Matrix</text>
+      <text x="326" y="124" class="f-note" text-anchor="middle">1h</text>
+      <text x="360" y="124" class="f-note" text-anchor="middle">6h</text>
+      <text x="394" y="124" class="f-note" text-anchor="middle">12h</text>
+      <text x="428" y="124" class="f-note" text-anchor="middle">24h</text>
+
+      <text x="252" y="148" class="f-sub" style="font-weight:600">HACOR</text>
+      <rect x="312" y="132" width="28" height="24" rx="5" fill="#d5e9e9"/><rect x="346" y="132" width="28" height="24" rx="5" fill="#9bc7ca"/><rect x="380" y="132" width="28" height="24" rx="5" fill="#5b989c"/><rect x="414" y="132" width="28" height="24" rx="5" fill="#2b6469"/>
+
+      <text x="252" y="180" class="f-sub" style="font-weight:600">Vitals</text>
+      <rect x="312" y="164" width="28" height="24" rx="5" fill="#9bc7ca"/><rect x="346" y="164" width="28" height="24" rx="5" fill="#5b989c"/><rect x="380" y="164" width="28" height="24" rx="5" fill="#2b6469"/><rect x="414" y="164" width="28" height="24" rx="5" fill="#e5b869"/>
+
+      <text x="252" y="212" class="f-sub" style="font-weight:600">Gas / pH</text>
+      <rect x="312" y="196" width="28" height="24" rx="5" fill="#d5e9e9"/><rect x="346" y="196" width="28" height="24" rx="5" fill="#7ab0b3"/><rect x="380" y="196" width="28" height="24" rx="5" fill="#e9c88a"/><rect x="414" y="196" width="28" height="24" rx="5" fill="#cf8a3c"/>
+
+      <rect x="252" y="238" width="206" height="32" rx="8" fill="#f3f8f8" stroke="#d5e4e4"/>
+      <text x="355" y="258" class="f-sub" text-anchor="middle" style="fill:#315d60">Interpretable model features</text>
+
+      <!-- Curved Arrows -->
+      <path d="M198 152 C216 152, 216 176, 238 176" class="f-arrow" stroke="#4c7c7f" marker-end="url(#ARROW)"/>
+      <path d="M472 176 C494 176, 492 128, 514 128" class="f-arrow" stroke="#c9883b" marker-end="url(#ARROW)"/>
+      <path d="M472 176 C494 176, 492 224, 514 224" class="f-arrow" stroke="#3f6f72" marker-end="url(#ARROW)"/>
+
+      <!-- Right: Bifurcated Outcome Cards with mini trend curves -->
+      <rect x="514" y="84" width="176" height="88" rx="11" class="f-card"/>
+      <rect x="526" y="96" width="76" height="17" rx="8.5" class="f-chip-warm"/><text x="564" y="108" class="f-sub" text-anchor="middle" style="font-size:8.5px;fill:#8a581c;font-weight:600">EARLY WINDOW</text>
+      <text x="526" y="131" class="f-label">Early failure</text>
+      <path d="M526 158 C550 156, 566 144, 594 140 C622 136, 650 144, 676 148" fill="none" stroke="#cf8a3c" stroke-width="2" stroke-linecap="round"/>
+
+      <rect x="514" y="186" width="176" height="100" rx="12" fill="url(#g3-dark)" filter="drop-shadow(0 8px 16px rgba(23,54,57,0.22))"/>
+      <rect x="526" y="198" width="76" height="17" rx="8.5" fill="rgba(158,224,210,0.16)" stroke="rgba(158,224,210,0.4)"/><text x="564" y="210" class="f-white-sub" text-anchor="middle" style="font-size:8.5px;fill:#bceee3">LATER WINDOW</text>
+      <text x="526" y="233" class="f-white">Later failure</text>
+      <text x="526" y="248" class="f-white-sub">Separate risk trajectory</text>
+      <path d="M526 272 C558 272, 590 268, 622 256 C646 248, 662 240, 676 236" fill="none" stroke="#9ee0d2" stroke-width="2" stroke-linecap="round"/>
+
+      <text x="20" y="356" class="f-note">Illustrative temporal workflow; colors encode structure, not clinical performance metrics</text>`,
+
+      /* FIG 04: Data Preprocessing Workbench — Warm Yuzu & Ochre Human-in-the-Loop */
+      `<defs>
+        <linearGradient id="g4-gate" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#3f542d"/><stop offset="100%" stop-color="#26351c"/></linearGradient>
+      </defs>
+      <text x="20" y="24" class="f-title">An inspectable data preparation loop</text>
+      <text x="700" y="24" class="f-heading" text-anchor="end" style="fill:#8a6823">HUMAN-IN-THE-LOOP</text>
+      <rect x="16" y="42" width="188" height="264" rx="14" class="f-panel"/>
+      <text x="30" y="64" class="f-number" style="fill:#9c7830">01</text><text x="50" y="64" class="f-heading" style="fill:#8a6823">PROFILE CSV</text>
+      <rect x="218" y="42" width="272" height="264" rx="14" class="f-panel"/>
+      <text x="232" y="64" class="f-number" style="fill:#9c7830">02</text><text x="252" y="64" class="f-heading" style="fill:#8a6823">PROPOSE + REVIEW</text>
+      <rect x="504" y="42" width="200" height="264" rx="14" class="f-panel"/>
+      <text x="518" y="64" class="f-number" style="fill:#9c7830">03</text><text x="538" y="64" class="f-heading" style="fill:#8a6823">SAFE EXPORT</text>
+
+      <!-- Left: Raw CSV Table with highlighted anomalies + mini sparkbars -->
+      <rect x="28" y="86" width="164" height="148" rx="10" class="f-card"/>
+      <rect x="28" y="86" width="164" height="28" rx="10" fill="#f7efd8"/>
+      <text x="40" y="104" class="f-heading" style="fill:#7c5b1c;font-size:8.5px">RAW_INPUT.CSV</text>
+      <circle cx="172" cy="100" r="3.5" fill="#cf8a3c"/>
+      <path d="M36 142 H184 M36 170 H184 M36 198 H184 M82 118 V224 M134 118 V224" class="f-gridline"/>
+      <text x="58" y="133" class="f-sub" text-anchor="middle">24.5</text>
+      <rect x="90" y="121" width="36" height="17" rx="4" class="f-warning"/>
+      <text x="108" y="133" class="f-sub" text-anchor="middle" style="fill:#8a5315;font-weight:700">null</text>
+      <text x="160" y="133" class="f-sub" text-anchor="middle">OK</text>
+      <text x="58" y="161" class="f-sub" text-anchor="middle">19.1</text>
+      <text x="108" y="161" class="f-sub" text-anchor="middle">42.0</text>
+      <rect x="142" y="149" width="36" height="17" rx="4" fill="#f8ded7" stroke="#d99787"/>
+      <text x="160" y="161" class="f-sub" text-anchor="middle" style="fill:#943d2b;font-weight:700">dup</text>
+      <text x="58" y="189" class="f-sub" text-anchor="middle">31.0</text>
+      <text x="108" y="189" class="f-sub" text-anchor="middle">38.4</text>
+      <text x="160" y="189" class="f-sub" text-anchor="middle">OK</text>
+      <!-- Mini distribution bars -->
+      <rect x="40" y="210" width="12" height="12" rx="2" fill="#d5c28f"/><rect x="56" y="204" width="12" height="18" rx="2" fill="#c7a148"/><rect x="72" y="208" width="12" height="14" rx="2" fill="#d5c28f"/>
+      <text x="96" y="218" class="f-note">Missing · Types</text>
+
+      <rect x="38" y="250" width="144" height="28" rx="14" class="f-chip-warm"/>
+      <text x="110" y="268" class="f-sub" text-anchor="middle" style="fill:#7c5718;font-weight:600">Original file untouched</text>
+
+      <!-- Center: Profile -> AI Diff Proposal -> Human Review Gate -->
+      <rect x="234" y="86" width="240" height="62" rx="10" class="f-card"/>
+      <text x="248" y="108" class="f-label">Deterministic quality profile</text>
+      <text x="248" y="124" class="f-sub">Missingness · duplicates · value ranges</text>
+      <rect x="248" y="132" width="180" height="5" rx="2.5" fill="#ede7d5"/>
+      <rect x="248" y="132" width="132" height="5" rx="2.5" fill="#7c9f62"/>
+
+      <path d="M354 148 C354 162, 294 156, 294 176" class="f-arrow" stroke="#b58d35" marker-end="url(#ARROW)"/>
+
+      <rect x="234" y="178" width="114" height="104" rx="10" class="f-card"/>
+      <text x="246" y="200" class="f-label">AI proposal</text>
+      <rect x="246" y="210" width="90" height="19" rx="4" fill="#f9e6e0"/>
+      <text x="252" y="223" class="f-note" style="fill:#943d2b">- null / dup</text>
+      <rect x="246" y="234" width="90" height="19" rx="4" fill="#ebf4e0"/>
+      <text x="252" y="247" class="f-note" style="fill:#3a6128">+ median</text>
+      <text x="246" y="272" class="f-sub" style="font-size:9px">Column-level diff</text>
+
+      <path d="M348 230 H364" class="f-arrow" stroke="#8a6823" marker-end="url(#ARROW)"/>
+
+      <rect x="366" y="178" width="108" height="104" rx="11" fill="url(#g4-gate)" filter="drop-shadow(0 8px 16px rgba(38,53,28,0.22))"/>
+      <text x="378" y="202" class="f-white">Human</text>
+      <text x="378" y="218" class="f-white">review</text>
+      <rect x="378" y="230" width="84" height="19" rx="9.5" fill="rgba(213,232,158,0.2)" stroke="#d5e89e"/>
+      <text x="420" y="243" class="f-white-sub" text-anchor="middle" style="font-size:9px;fill:#eef9c8">Approve ✓</text>
+      <rect x="378" y="255" width="84" height="17" rx="8.5" fill="rgba(246,214,144,0.14)" stroke="rgba(246,214,144,0.45)"/>
+      <text x="420" y="267" class="f-white-sub" text-anchor="middle" style="font-size:8.5px;fill:#f5dc9f">Revise ↺</text>
+
+      <!-- Curved Connectors -->
+      <path d="M192 134 C212 134, 214 116, 234 116" class="f-arrow" stroke="#9c7830" marker-end="url(#ARROW)"/>
+      <path d="M474 230 C498 230, 496 146, 520 146" class="f-arrow" marker-end="url(#ARROW)"/>
+
+      <!-- Right: Clean Export -->
+      <rect x="520" y="96" width="168" height="84" rx="10" class="f-card"/>
+      <text x="534" y="120" class="f-label">Apply approved</text>
+      <text x="534" y="136" class="f-sub">Only reviewed edits run</text>
+      <rect x="534" y="148" width="136" height="18" rx="9" class="f-chip"/><text x="602" y="160" class="f-sub" text-anchor="middle" style="font-size:9px;fill:#3b5c2c">✓ 100% reproducible</text>
+
+      <path d="M604 180 V206" class="f-arrow" marker-end="url(#ARROW)"/>
+
+      <rect x="520" y="208" width="168" height="74" rx="11" fill="url(#g4-gate)" filter="drop-shadow(0 8px 16px rgba(38,53,28,0.2))"/>
+      <text x="536" y="234" class="f-white">cleaned_data.csv</text>
+      <text x="536" y="251" class="f-white-sub">Ready for modeling</text>
+      <circle cx="666" cy="242" r="11" fill="rgba(213,232,158,0.2)"/>
+      <path d="M661 242 l3 3 6-6" fill="none" stroke="#d5e89e" stroke-width="1.8" stroke-linecap="round"/>
+
+      <path d="M420 282 C420 330, 290 330, 290 282" class="f-arrow f-dashed" stroke="#b58d35" marker-end="url(#ARROW)"/>
+      <rect x="304" y="313" width="104" height="19" rx="9.5" fill="#fcfcf6" stroke="#e2d2a8"/>
+      <text x="356" y="326" class="f-note" text-anchor="middle" style="fill:#85611c">REVISE PROPOSAL</text>
+      <text x="20" y="356" class="f-note">Deterministic checks → AI edit proposals → explicit human approval → clean export</text>`,
+
+      /* FIG 05: Climbing Beta · 岩友Beta — Faceted Bouldering Wall + Phone + Grade Pyramid */
+      `<defs>
+        <linearGradient id="g5-wall1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#f5e9d4"/><stop offset="100%" stop-color="#e8d6b8"/></linearGradient>
+        <linearGradient id="g5-wall2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ebd9bd"/><stop offset="100%" stop-color="#dcc5a1"/></linearGradient>
+        <linearGradient id="g5-dark" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#5d3b22"/><stop offset="100%" stop-color="#3a2313"/></linearGradient>
+      </defs>
+      <text x="20" y="24" class="f-title">From route discovery to climbing progress</text>
+      <text x="700" y="24" class="f-heading" text-anchor="end" style="fill:#8c542c">MINI PROGRAM FLOW</text>
+      <rect x="16" y="42" width="176" height="264" rx="14" class="f-panel"/>
+      <text x="30" y="64" class="f-number" style="fill:#a8643c">01</text><text x="50" y="64" class="f-heading" style="fill:#8c542c">DISCOVER</text>
+      <rect x="206" y="42" width="292" height="264" rx="14" class="f-panel"/>
+      <text x="220" y="64" class="f-number" style="fill:#a8643c">02</text><text x="240" y="64" class="f-heading" style="fill:#8c542c">WALL BETA &amp; HOLDS</text>
+      <rect x="512" y="42" width="192" height="264" rx="14" class="f-panel"/>
+      <text x="526" y="64" class="f-number" style="fill:#a8643c">03</text><text x="546" y="64" class="f-heading" style="fill:#8c542c">PROGRESS LOG</text>
+
+      <!-- Left: Sleek Phone Mockup -->
+      <rect x="44" y="84" width="120" height="202" rx="18" class="f-phone"/>
+      <rect x="51" y="93" width="106" height="184" rx="12" fill="#fcfaf4"/>
+      <rect x="88" y="98" width="32" height="4" rx="2" fill="#d5ccb8"/>
+      <text x="61" y="119" class="f-heading" style="fill:#7c4a26;font-size:8px">岩友 BETA</text>
+      <rect x="60" y="128" width="88" height="36" rx="7" fill="#f7ece0" stroke="#e2cab0"/>
+      <rect x="66" y="135" width="24" height="14" rx="7" fill="#b86b3a"/><text x="78" y="145" class="f-white-sub" text-anchor="middle" style="font-size:8px;fill:#fff">V4</text>
+      <text x="95" y="145" class="f-label" style="font-size:9.5px">Overhang</text>
+      <text x="66" y="158" class="f-sub" style="font-size:8px">5 moves · beta</text>
+
+      <rect x="60" y="172" width="88" height="36" rx="7" fill="#eef4e2" stroke="#cddbb8"/>
+      <rect x="66" y="179" width="24" height="14" rx="7" fill="#5e8446"/><text x="78" y="189" class="f-white-sub" text-anchor="middle" style="font-size:8px;fill:#fff">V3</text>
+      <text x="95" y="189" class="f-label" style="font-size:9.5px">Slab wall</text>
+      <text x="66" y="202" class="f-sub" style="font-size:8px">Balance · crimp</text>
+
+      <rect x="60" y="216" width="88" height="36" rx="7" fill="#f8f0dc" stroke="#e2cf9e"/>
+      <rect x="66" y="223" width="24" height="14" rx="7" fill="#c79538"/><text x="78" y="233" class="f-white-sub" text-anchor="middle" style="font-size:8px;fill:#fff">V5</text>
+      <text x="95" y="233" class="f-label" style="font-size:9.5px">Dyno line</text>
+      <text x="66" y="246" class="f-sub" style="font-size:8px">Dynamic · top</text>
+
+      <!-- Center: Faceted Architectural Climbing Wall -->
+      <rect x="222" y="84" width="154" height="202" rx="12" class="f-card"/>
+      <polygon points="232,276 238,98 308,98 296,276" fill="url(#g5-wall1)" stroke="#d8c5a5"/>
+      <polygon points="308,98 364,98 368,276 296,276" fill="url(#g5-wall2)" stroke="#cfb994"/>
+      <polygon points="238,98 308,98 286,158 234,174" fill="rgba(255,255,255,0.28)"/>
+      <!-- Climbing Beta Dotted Path -->
+      <path d="M258 250 C276 244, 286 228, 306 222 C320 218, 280 198, 276 186 C272 174, 316 168, 334 156 C344 148, 326 128, 312 120" class="f-route"/>
+      <!-- Sculpted Climbing Holds -->
+      <ellipse cx="258" cy="250" rx="11" ry="6" transform="rotate(-22 258 250)" class="f-hold-green"/>
+      <ellipse cx="306" cy="222" rx="10" ry="6" transform="rotate(14 306 222)" class="f-hold"/>
+      <ellipse cx="276" cy="186" rx="11" ry="5.5" transform="rotate(-18 276 186)" class="f-hold"/>
+      <ellipse cx="334" cy="156" rx="10" ry="6" transform="rotate(20 334 156)" class="f-hold-gold"/>
+      <ellipse cx="312" cy="120" rx="12" ry="6.5" transform="rotate(-8 312 120)" class="f-hold"/>
+      <circle cx="258" cy="250" r="2.2" fill="#fff"/><circle cx="312" cy="120" r="2.5" fill="#fff"/>
+      <text x="248" y="270" class="f-note" style="fill:#5a7545;font-weight:700">START</text>
+      <text x="330" y="114" class="f-note" style="fill:#944c24;font-weight:700">TOP</text>
+
+      <!-- Step-by-step beta callouts -->
+      <rect x="388" y="96" width="98" height="74" rx="10" class="f-card"/>
+      <text x="398" y="118" class="f-label" style="font-size:11.5px">Step beta</text>
+      <text x="398" y="134" class="f-sub">Hold order &amp;</text>
+      <text x="398" y="148" class="f-sub">footwork tips</text>
+
+      <rect x="388" y="196" width="98" height="74" rx="10" class="f-card"/>
+      <text x="398" y="218" class="f-label" style="font-size:11.5px">Wall notes</text>
+      <text x="398" y="234" class="f-sub">Pin crux moves</text>
+      <text x="398" y="248" class="f-sub">on wall photo</text>
+
+      <path d="M164 186 H220" class="f-arrow" stroke="#b57242" marker-end="url(#ARROW)"/>
+      <path d="M376 134 H386" class="f-arrow" stroke="#b57242" marker-end="url(#ARROW)"/>
+      <path d="M376 232 H386" class="f-arrow" stroke="#b57242" marker-end="url(#ARROW)"/>
+      <path d="M486 134 C504 134, 504 134, 524 134" class="f-arrow" stroke="#b57242" marker-end="url(#ARROW)"/>
+
+      <!-- Right: Check-in & Grade Pyramid -->
+      <rect x="524" y="90" width="168" height="76" rx="10" class="f-card"/>
+      <text x="536" y="114" class="f-label">Quick check-in</text>
+      <rect x="536" y="126" width="68" height="22" rx="11" class="f-chip"/><text x="570" y="140" class="f-sub" text-anchor="middle" style="fill:#3b5d2c;font-weight:600">Send ✓</text>
+      <rect x="610" y="126" width="68" height="22" rx="11" class="f-chip-warm"/><text x="644" y="140" class="f-sub" text-anchor="middle" style="fill:#875124;font-weight:600">Attempt</text>
+
+      <path d="M608 166 V186" class="f-arrow" stroke="#b57242" marker-end="url(#ARROW)"/>
+
+      <rect x="524" y="188" width="168" height="96" rx="12" fill="url(#g5-dark)" filter="drop-shadow(0 8px 16px rgba(58,35,19,0.22))"/>
+      <text x="538" y="212" class="f-white">Progress view</text>
+      <text x="538" y="226" class="f-white-sub" style="fill:#e8cdb0">Personal grade pyramid</text>
+      <!-- Mini grade bars -->
+      <rect x="538" y="256" width="22" height="16" rx="3" fill="#9bc06f"/>
+      <rect x="566" y="246" width="22" height="26" rx="3" fill="#d9b25f"/>
+      <rect x="594" y="238" width="22" height="34" rx="3" fill="#dc8a54"/>
+      <rect x="622" y="250" width="22" height="22" rx="3" fill="#9bc06f" opacity="0.75"/>
+      <rect x="650" y="260" width="22" height="12" rx="3" fill="#e8cdb0" opacity="0.65"/>
+
+      <path d="M608 284 C608 330, 104 330, 104 286" class="f-arrow f-dashed" stroke="#b8845c" marker-end="url(#ARROW)"/>
+      <rect x="296" y="313" width="136" height="19" rx="9.5" fill="#fcfcf6" stroke="#dfc8ae"/>
+      <text x="364" y="326" class="f-note" text-anchor="middle" style="fill:#855129">NEXT ROUTE SESSION</text>
+      <text x="20" y="356" class="f-note">Illustrated interaction flow for the WeChat mini program; route geometry is schematic</text>`,
+
+      /* FIG 06: Eye-AI Data Infrastructure — Retina Fundus + Layered OCT + 3D Catalog Stack */
+      `<defs>
+        <radialGradient id="g6-retina" cx="42%" cy="42%"><stop offset="0%" stop-color="#f6d59a"/><stop offset="55%" stop-color="#df9a5b"/><stop offset="100%" stop-color="#b5643b"/></radialGradient>
+        <linearGradient id="g6-oct" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#5d8fa6" stop-opacity="0.34"/><stop offset="100%" stop-color="#5d8fa6" stop-opacity="0.04"/></linearGradient>
+        <linearGradient id="g6-dark" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#294859"/><stop offset="100%" stop-color="#182e3b"/></linearGradient>
+      </defs>
+      <text x="20" y="24" class="f-title">Imaging assets connected to research context</text>
+      <text x="700" y="24" class="f-heading" text-anchor="end" style="fill:#3d5f73">RESEARCH INFRASTRUCTURE</text>
+      <rect x="16" y="42" width="194" height="264" rx="14" class="f-panel"/>
+      <text x="30" y="64" class="f-number" style="fill:#48697c">01</text><text x="50" y="64" class="f-heading" style="fill:#3d5f73">ACQUIRE</text>
+      <rect x="224" y="42" width="262" height="264" rx="14" class="f-panel"/>
+      <text x="238" y="64" class="f-number" style="fill:#48697c">02</text><text x="258" y="64" class="f-heading" style="fill:#3d5f73">VERSIONED CATALOG</text>
+      <rect x="500" y="42" width="204" height="264" rx="14" class="f-panel"/>
+      <text x="514" y="64" class="f-number" style="fill:#48697c">03</text><text x="534" y="64" class="f-heading" style="fill:#3d5f73">REPRODUCE</text>
+
+      <!-- Left: Fundus Retina Disc + Layered OCT Scan -->
+      <rect x="28" y="84" width="170" height="114" rx="11" class="f-card"/>
+      <text x="40" y="103" class="f-heading" style="fill:#48697c;font-size:8.5px">FUNDUS &amp; OCT</text>
+      <!-- Warm Retinal Fundus Disc -->
+      <circle cx="68" cy="146" r="26" fill="url(#g6-retina)" stroke="#c27a48"/>
+      <circle cx="62" cy="142" r="7" fill="#fce7bc" opacity="0.85"/>
+      <path d="M62 142 Q52 128 45 130 M62 142 Q76 128 88 134 M62 142 Q50 156 46 164 M62 142 Q78 156 88 160 M72 134 Q82 138 90 146" class="f-vessel"/>
+      <!-- OCT Multi-Band Retinal Cross-Section -->
+      <path d="M106 134 Q124 124 144 138 T186 132 L186 168 L106 168 Z" fill="url(#g6-oct)"/>
+      <path d="M106 134 Q124 124 144 138 T186 132" class="f-oct"/>
+      <path d="M106 144 Q124 134 144 148 T186 142" class="f-oct" stroke-opacity="0.72"/>
+      <path d="M106 154 Q124 144 144 158 T186 152" class="f-oct" stroke-opacity="0.48"/>
+      <path d="M106 164 Q124 154 144 168 T186 162" class="f-oct" stroke-opacity="0.32"/>
+
+      <rect x="28" y="212" width="170" height="72" rx="10" class="f-card"/>
+      <text x="40" y="236" class="f-label">Clinical metadata</text>
+      <text x="40" y="252" class="f-sub">Diagnosis · visits · eye</text>
+      <text x="40" y="266" class="f-sub">linked research context</text>
+
+      <!-- Center: Standardize + 3D Stacked Versioned Catalog -->
+      <rect x="240" y="84" width="230" height="58" rx="10" class="f-card"/>
+      <text x="254" y="107" class="f-label">Standardized terminology</text>
+      <text x="254" y="124" class="f-sub">Shared definitions across modalities</text>
+
+      <path d="M355 142 V166" class="f-arrow" stroke="#48697c" marker-end="url(#ARROW)"/>
+
+      <!-- 3D Layered Catalog Stack -->
+      <rect x="252" y="198" width="206" height="68" rx="10" class="f-stack" opacity="0.7"/>
+      <rect x="246" y="184" width="206" height="68" rx="10" class="f-stack" opacity="0.86"/>
+      <rect x="240" y="170" width="206" height="70" rx="10" class="f-stack"/>
+      <rect x="252" y="182" width="54" height="16" rx="8" fill="#e7eff4" stroke="#b9cfdc"/>
+      <text x="279" y="193" class="f-note" text-anchor="middle" style="fill:#315061;font-weight:700">DERIVA</text>
+      <text x="314" y="194" class="f-heading" style="fill:#315061;font-size:8.5px">SNAPSHOT v2.4</text>
+      <text x="252" y="216" class="f-label" style="font-size:12px">Versioned catalog</text>
+      <text x="252" y="231" class="f-sub">Assets ↔ metadata ↔ lineage</text>
+
+      <rect x="258" y="274" width="194" height="22" rx="11" class="f-chip-cool"/>
+      <text x="355" y="288" class="f-sub" text-anchor="middle" style="fill:#2a4f5e;font-weight:600">Consistent research IDs</text>
+
+      <!-- Curved Arrows -->
+      <path d="M198 140 C218 140, 218 112, 240 112" class="f-arrow" stroke="#48697c" marker-end="url(#ARROW)"/>
+      <path d="M198 248 C218 248, 218 208, 240 208" class="f-arrow" stroke="#48697c" marker-end="url(#ARROW)"/>
+      <path d="M446 205 C484 205, 486 136, 516 136" class="f-arrow" stroke="#48697c" marker-end="url(#ARROW)"/>
+
+      <!-- Right: Research Access & ML Pipelines -->
+      <rect x="516" y="92" width="174" height="76" rx="10" class="f-card"/>
+      <text x="530" y="116" class="f-label">Cohort discovery</text>
+      <text x="530" y="132" class="f-sub">Filter · select · reuse</text>
+      <rect x="530" y="142" width="54" height="16" rx="8" class="f-chip-cool"/><text x="557" y="153" class="f-sub" text-anchor="middle" style="font-size:8.5px">Query</text>
+      <rect x="590" y="142" width="60" height="16" rx="8" class="f-chip"/><text x="620" y="153" class="f-sub" text-anchor="middle" style="font-size:8.5px">Export</text>
+
+      <path d="M603 168 V192" class="f-arrow" stroke="#48697c" marker-end="url(#ARROW)"/>
+
+      <rect x="516" y="194" width="174" height="88" rx="12" fill="url(#g6-dark)" filter="drop-shadow(0 8px 16px rgba(24,46,59,0.24))"/>
+      <text x="530" y="220" class="f-white">Analysis pipelines</text>
+      <text x="530" y="236" class="f-white-sub" style="fill:#bdd7e6">Reproducible ML cohorts</text>
+      <circle cx="538" cy="260" r="4" fill="#9ee0d2"/><path d="M542 260 H576" stroke="#9ee0d2" stroke-width="1.4"/>
+      <circle cx="580" cy="260" r="4" fill="#f2d488"/><path d="M584 260 H618" stroke="#f2d488" stroke-width="1.4"/>
+      <circle cx="622" cy="260" r="4" fill="#d5e89e"/>
+
+      <text x="20" y="356" class="f-note">Conceptual research data architecture; no institutional datasets or participant data shown</text>`
+    ];
+
+    const figureDescriptions = [
+      'Clinical reports, wearables/CGM, and reference evidence feed a federated personal ontology and UK Biobank risk models, then a grounded health digital-twin agent workflow.',
+      'Health records are normalized into 26 Palantir-style Object Types aligned to the UK Biobank dictionary, supporting similar-patient retrieval and constrained agent operations.',
+      'Scanned coronary intervention surgical records undergo local OCR de-identification and human review before multimodal LLM CRF extraction with source-image coordinate highlighting and verified PDF/Excel export.',
+      'Clinical observations at fixed 1h–24h windows form an aligned feature representation for separate early (≤6h) and overall (≤48h) ventilation failure analyses.',
+      'Input CSV/ZIP profiling feeds statistical and AI cross-table join discovery, whitelisted JSON edit proposals, human approval, and a separate cleaned dataset export.',
+      '130+ gym and route discovery feeds interactive wall hold annotations with AI hold detection and step-by-step beta, followed by climbing check-ins and grade pyramid progress views.',
+      'Fundus and OCT images and clinical metadata are standardized into a Deriva versioned catalog for reproducible glaucoma research access and downstream ML analysis.'
+    ];
+
+    let currentLang = 'en';
+    try { if (localStorage.getItem('portfolio_lang') === 'zh') currentLang = 'zh'; } catch {}
+    if (!i18n[currentLang]) currentLang = 'en';
+    let currentFilter = 'all';
+
+    const t = key => i18n[currentLang][key] || i18n.en[key] || key;
+
+    const projectFigure = (i, p, prefix = 'card') => {
+      const uid = `${prefix}-${i}`;
+      const body = visualContent[i]
+        .replaceAll('ARROW', `arrow-${uid}`)
+        .replace(/id="(g\d+-[a-z0-9-]+)"/g, `id="${uid}-$1"`)
+        .replace(/url\(#(g\d+-[a-z0-9-]+)\)/g, `url(#${uid}-$1)`);
+      return `<svg class="method-figure" viewBox="0 0 720 374" role="img" aria-label="${p.title}: ${figureDescriptions[i]}"><defs><marker id="arrow-${uid}" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="context-stroke" opacity="0.9"/><path d="M0 0L7 3.5L0 7Z" fill="#769562" opacity="0.85"/></marker></defs>${body}</svg>`;
+    };
+
+    const projectVisual = (i, p) =>
+      `<div class="visual-top"><span>FIG. 0${i + 1} / ${p.label}</span><span>METHOD OVERVIEW</span></div>${projectFigure(i, p)}<div class="visual-bottom"><span>${p.subtitle[currentLang]}</span><button class="figure-expand" type="button" data-figure="${i}" aria-label="Enlarge ${p.title} method figure">${t('ui.enlarge')}</button></div>`;
+
+    const grid = document.querySelector('#projects');
+
+    function renderProjects() {
+      grid.innerHTML = '';
+      [6, 4, 0, 1, 2, 3, 5].forEach((i, position) => {
+        const p = projects[i];
+        const isFeatured = position === 0;
+        const card = document.createElement('article');
+        card.className = isFeatured ? 'project-card is-featured' : 'project-card';
+        card.dataset.category = p.category;
+        card.dataset.tone = String(i);
+        card.hidden = currentFilter !== 'all' && p.category !== currentFilter;
+        card.innerHTML = `
+          <div class="project-visual tone-${i}">${projectVisual(i, p)}</div>
+          <div class="project-body">
+            ${isFeatured ? `<div class="featured-badge">★ ${t('ui.featured')}</div>` : ''}
+            <div class="project-meta"><span>${p.label}</span><span>${p.type[currentLang]}</span></div>
+            <h3>${p.title}</h3>
+            <p class="project-desc">${p.desc[currentLang]}</p>
+            ${isFeatured ? `<div class="featured-summary"><strong>${t('ui.approach')}</strong>${p.approach[currentLang]}</div>` : ''}
+            <div class="project-tech">${p.stack.split(/ · | • /).slice(0, isFeatured ? 4 : 3).map(tag => `<span>${tag}</span>`).join('')}</div>
+            <div class="project-actions">
+              <button type="button" class="project-detail-btn" data-project="${i}" aria-label="Explore ${p.title}">${t('ui.details')} <span>↗</span></button>
+              ${p.url ? `<a class="project-source-link" href="${p.url}" target="_blank" rel="noopener noreferrer">${t('ui.source')}</a>` : ''}
+            </div>
+          </div>
+        `;
+        grid.append(card);
+      });
+    }
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      try { localStorage.setItem('portfolio_lang', lang); } catch {}
+      document.documentElement.lang = lang;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[lang][key]) el.textContent = i18n[lang][key];
+      });
+      document.querySelectorAll('[data-i18n-html]').forEach(el => {
+        const key = el.getAttribute('data-i18n-html');
+        if (i18n[lang][key]) el.innerHTML = i18n[lang][key];
+      });
+      document.querySelectorAll('#lang-toggle span').forEach(sp => {
+        sp.classList.toggle('active', sp.dataset.lang === lang);
+      });
+      const toggleBtn = document.querySelector('.motion-toggle');
+      if (toggleBtn) toggleBtn.textContent = motionPaused ? t('art.resume') : t('art.pause');
+      renderProjects();
+    }
+
+    document.getElementById('lang-toggle')?.addEventListener('click', () => {
+      applyLanguage(currentLang === 'en' ? 'zh' : 'en');
+    });
+
+    // Category filter
+    document.querySelectorAll('[data-filter]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentFilter = btn.dataset.filter;
+        document.querySelectorAll('[data-filter]').forEach(other => {
+          const active = other === btn;
+          other.classList.toggle('active', active);
+          other.setAttribute('aria-pressed', String(active));
+        });
+        let visibleCount = 0;
+        document.querySelectorAll('.project-card').forEach(card => {
+          const hide = currentFilter !== 'all' && card.dataset.category !== currentFilter;
+          card.hidden = hide;
+          if (!hide) visibleCount++;
+        });
+        document.querySelector('#filter-status').textContent = `Showing ${visibleCount} projects`;
+      });
+    });
+
+    // Figure dialog
+    const figureDialog = document.querySelector('#figure-viewer');
+    let figureTrigger;
+    document.addEventListener('click', e => {
+      const btn = e.target.closest('[data-figure]');
+      if (!btn) return;
+      figureTrigger = btn;
+      const i = Number(btn.dataset.figure);
+      const p = projects[i];
+      document.querySelector('#figure-body').innerHTML = `
+        <div class="figure-counter">FIGURE 0${i + 1} · CONCEPTUAL METHOD OVERVIEW</div>
+        <h2 id="figure-title">${p.title}</h2>
+        <div class="figure-scroll">${projectFigure(i, p, 'modal')}</div>
+        <p class="figure-caption">${figureDescriptions[i]}</p>
+      `;
+      figureDialog.showModal();
+    });
+    document.querySelector('#close-figure').addEventListener('click', () => figureDialog.close());
+    figureDialog.addEventListener('click', e => {
+      if (e.target === figureDialog) {
+        const r = figureDialog.getBoundingClientRect();
+        if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) figureDialog.close();
+      }
+    });
+    figureDialog.addEventListener('close', () => figureTrigger?.focus());
+
+    // Project detail dialog
+    const detailDialog = document.querySelector('#detail');
+    let detailTrigger;
+    grid.addEventListener('click', e => {
+      const btn = e.target.closest('[data-project]');
+      if (!btn) return;
+      detailTrigger = btn;
+      const p = projects[Number(btn.dataset.project)];
+      document.querySelector('#detail-body').innerHTML = `
+        <div class="eyebrow">${p.label} / ${p.type[currentLang].toUpperCase()}</div>
+        <h2 id="detail-title">${p.title}</h2>
+        <p>${p.desc[currentLang]}</p>
+        <div class="detail-label">${t('ui.problem')}</div>
+        <p>${p.problem[currentLang]}</p>
+        <div class="detail-label">${t('ui.method')}</div>
+        <p>${p.approach[currentLang]}</p>
+        <div class="detail-label">${t('ui.scope')}</div>
+        <p>${p.boundary[currentLang]}</p>
+        <div class="tags">${p.stack}</div>
+        ${p.url
+          ? `<a class="button" href="${p.url}" target="_blank" rel="noopener noreferrer">${t('ui.viewcode')}</a>`
+          : `<a class="button" href="mailto:ccq33927@gmail.com?subject=${encodeURIComponent('About ' + p.title)}">${t('ui.discuss')}</a>`}
+      `;
+      detailDialog.setAttribute('aria-labelledby', 'detail-title');
+      detailDialog.showModal();
+    });
+    document.querySelector('#close-detail').addEventListener('click', () => detailDialog.close());
+    detailDialog.addEventListener('click', e => {
+      if (e.target === detailDialog) {
+        const r = detailDialog.getBoundingClientRect();
+        if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) detailDialog.close();
+      }
+    });
+    detailDialog.addEventListener('close', () => detailTrigger?.focus());
+
+    // Year
+    document.querySelector('#year').textContent = new Date().getFullYear();
+
+    // Motion toggle & Interactive 3D Matcha Constellation with Card-to-Sphere Beams
+    let motionPaused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelector('.motion-toggle')?.addEventListener('click', event => {
+      const art = document.querySelector('.network-art');
+      motionPaused = art.classList.toggle('motion-paused');
+      event.currentTarget.setAttribute('aria-pressed', String(motionPaused));
+      event.currentTarget.setAttribute('aria-label', motionPaused ? 'Resume illustration animation' : 'Pause illustration animation');
+      event.currentTarget.textContent = motionPaused ? t('art.resume') : t('art.pause');
+    });
+
+    (function initMatchaSphere() {
+      const canvas = document.getElementById('matcha-sphere');
+      const host = document.getElementById('hero-network');
+      if (!canvas || !host) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const labels = Array.from(host.querySelectorAll('.network-label'));
+      let activeCard = -1;
+
+      labels.forEach((el, idx) => {
+        const enter = () => { activeCard = idx; el.classList.add('is-active'); };
+        const leave = () => { if (activeCard === idx) activeCard = -1; el.classList.remove('is-active'); };
+        el.addEventListener('pointerenter', enter);
+        el.addEventListener('pointerleave', leave);
+        el.addEventListener('focus', enter);
+        el.addEventListener('blur', leave);
+      });
+
+      // Build Fibonacci sphere nodes + neighbors
+      const N = 84;
+      const nodes = [];
+      const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+      for (let i = 0; i < N; i++) {
+        const y = 1 - (i / (N - 1)) * 2;
+        const r = Math.sqrt(Math.max(0, 1 - y * y));
+        const theta = goldenAngle * i;
+        nodes.push({
+          x: Math.cos(theta) * r,
+          y,
+          z: Math.sin(theta) * r,
+          beacon: i % 11 === 0,
+          phase: i * 0.7
+        });
+      }
+
+      const edges = [];
+      for (let i = 0; i < N; i++) {
+        for (let j = i + 1; j < N; j++) {
+          const dist = Math.hypot(nodes[i].x - nodes[j].x, nodes[i].y - nodes[j].y, nodes[i].z - nodes[j].z);
+          if (dist < 0.52) edges.push([i, j, dist]);
+        }
+      }
+
+      const pulses = Array.from({ length: 14 }, (_, k) => ({
+        edgeIndex: (k * 17) % edges.length,
+        t: (k * 0.19) % 1,
+        speed: 0.0045 + (k % 4) * 0.0014
+      }));
+
+      // Anchor positions (relative to host box) for the 3 cards
+      const cardDirections = [
+        { tx: -0.32, ty: -0.24 }, // 01 top-left
+        { tx: 0.36, ty: 0.04 },   // 02 mid-right
+        { tx: -0.22, ty: 0.32 }   // 03 bottom-left
+      ];
+
+      let w = 0, h = 0, dpr = 1;
+      let rotY = 0.4, rotX = 0.24;
+      let targetTiltX = 0, targetTiltY = 0;
+      let tiltX = 0, tiltY = 0;
+      let time = 0;
+      let beamStrength = [0, 0, 0];
+
+      function resize() {
+        const rect = host.getBoundingClientRect();
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = rect.width;
+        h = rect.height;
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      host.addEventListener('pointermove', e => {
+        const r = host.getBoundingClientRect();
+        const nx = (e.clientX - r.left) / r.width - 0.5;
+        const ny = (e.clientY - r.top) / r.height - 0.5;
+        targetTiltY = nx * 0.48;
+        targetTiltX = -ny * 0.36;
+      });
+      host.addEventListener('pointerleave', () => {
+        targetTiltX = 0;
+        targetTiltY = 0;
+      });
+
+      function getCardAnchor(idx) {
+        const el = labels[idx];
+        if (!el) return null;
+        const hr = host.getBoundingClientRect();
+        const lr = el.getBoundingClientRect();
+        const lx = lr.left - hr.left;
+        const ly = lr.top - hr.top;
+        if (idx === 0) return { x: lx + lr.width * 0.88, y: ly + lr.height * 0.72 };
+        if (idx === 1) return { x: lx + lr.width * 0.06, y: ly + lr.height * 0.5 };
+        return { x: lx + lr.width * 0.85, y: ly + lr.height * 0.22 };
+      }
+
+      function render() {
+        ctx.clearRect(0, 0, w, h);
+        const cx = w * 0.5;
+        const cy = h * 0.48;
+        const radius = Math.min(w, h) * 0.32;
+
+        if (!motionPaused) {
+          rotY += activeCard >= 0 ? 0.0014 : 0.0032;
+          time += 0.018;
+        }
+
+        // Smoothly pull tilt toward active card if hovered
+        const desiredY = activeCard >= 0 ? cardDirections[activeCard].tx * 0.9 : targetTiltY;
+        const desiredX = activeCard >= 0 ? -cardDirections[activeCard].ty * 0.9 : targetTiltX;
+        tiltX += (desiredX - tiltX) * 0.07;
+        tiltY += (desiredY - tiltY) * 0.07;
+
+        const ay = rotY + tiltY;
+        const ax = rotX + tiltX;
+        const cosY = Math.cos(ay), sinY = Math.sin(ay);
+        const cosX = Math.cos(ax), sinX = Math.sin(ax);
+
+        // Soft ceremonial matcha inner sphere glow
+        const sphereGlow = ctx.createRadialGradient(
+          cx - radius * 0.28, cy - radius * 0.28, radius * 0.1,
+          cx, cy, radius * 1.18
+        );
+        sphereGlow.addColorStop(0, 'rgba(198, 226, 134, 0.22)');
+        sphereGlow.addColorStop(0.55, 'rgba(104, 146, 68, 0.1)');
+        sphereGlow.addColorStop(1, 'rgba(20, 34, 20, 0)');
+        ctx.fillStyle = sphereGlow;
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius * 1.18, 0, Math.PI * 2);
+        ctx.fill();
+
+        const projected = nodes.map(n => {
+          const x1 = n.x * cosY - n.z * sinY;
+          const z1 = n.x * sinY + n.z * cosY;
+          const y2 = n.y * cosX - z1 * sinX;
+          const z2 = n.y * sinX + z1 * cosX;
+          const scale = 2.65 / (2.65 - z2);
+          return {
+            x: cx + x1 * radius * scale,
+            y: cy + y2 * radius * scale,
+            z: z2,
+            scale,
+            beacon: n.beacon,
+            phase: n.phase
+          };
+        });
+
+        // Draw delicate matcha mesh edges
+        ctx.lineWidth = 0.85;
+        for (let k = 0; k < edges.length; k++) {
+          const [i, j] = edges[k];
+          const a = projected[i], b = projected[j];
+          const avgZ = (a.z + b.z) * 0.5;
+          const alpha = Math.max(0.05, (avgZ + 1.15) * 0.22);
+          ctx.strokeStyle = `rgba(202, 226, 152, ${alpha.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.stroke();
+        }
+
+        // Draw interactive curved matcha energy beams between cards & sphere
+        for (let idx = 0; idx < 3; idx++) {
+          const target = activeCard === idx ? 1 : 0.16;
+          beamStrength[idx] += (target - beamStrength[idx]) * 0.1;
+          const anchor = getCardAnchor(idx);
+          if (!anchor || beamStrength[idx] < 0.02) continue;
+
+          // Find closest front-facing sphere node to this card anchor
+          let best = projected[0], bestD = Infinity;
+          for (let p of projected) {
+            if (p.z < -0.1) continue;
+            const d = Math.hypot(p.x - anchor.x, p.y - anchor.y);
+            if (d < bestD) { bestD = d; best = p; }
+          }
+
+          const mx = (anchor.x + cx) * 0.5 + (idx === 1 ? -18 : 22);
+          const my = (anchor.y + cy) * 0.5 - 24;
+          const s = beamStrength[idx];
+
+          // Glow line from card -> sphere node -> center (Matcha / Yuzu Gold / Celadon)
+          const palette = [
+            ['232, 248, 178', '186, 224, 122', '246, 255, 214'],
+            ['246, 218, 144', '224, 176, 86',  '255, 244, 204'],
+            ['158, 224, 210', '98, 194, 180',  '216, 252, 244']
+          ][idx];
+          const grad = ctx.createLinearGradient(anchor.x, anchor.y, cx, cy);
+          grad.addColorStop(0, `rgba(${palette[0]}, ${(0.92 * s).toFixed(3)})`);
+          grad.addColorStop(0.6, `rgba(${palette[1]}, ${(0.58 * s).toFixed(3)})`);
+          grad.addColorStop(1, `rgba(${palette[0]}, ${(0.26 * s).toFixed(3)})`);
+
+          ctx.save();
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 1 + s * 1.45;
+          ctx.beginPath();
+          ctx.moveTo(anchor.x, anchor.y);
+          ctx.quadraticCurveTo(mx, my, best.x, best.y);
+          ctx.lineTo(cx, cy);
+          ctx.stroke();
+
+          // Traveling light bead along the active beam
+          const bt = (time * 0.55 + idx * 0.33) % 1;
+          const inv = 1 - bt;
+          const bx = inv * inv * anchor.x + 2 * inv * bt * mx + bt * bt * best.x;
+          const by = inv * inv * anchor.y + 2 * inv * bt * my + bt * bt * best.y;
+          const beadR = 4 + s * 4.8;
+          const beadGlow = ctx.createRadialGradient(bx, by, 0, bx, by, beadR);
+          beadGlow.addColorStop(0, `rgba(${palette[2]}, ${(0.96 * s).toFixed(3)})`);
+          beadGlow.addColorStop(1, `rgba(${palette[1]}, 0)`);
+          ctx.fillStyle = beadGlow;
+          ctx.beginPath();
+          ctx.arc(bx, by, beadR, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Highlight the target sphere cluster when hovered
+          if (s > 0.3) {
+            const halo = ctx.createRadialGradient(best.x, best.y, 0, best.x, best.y, 19 * s);
+            halo.addColorStop(0, `rgba(${palette[0]}, ${(0.78 * s).toFixed(3)})`);
+            halo.addColorStop(1, `rgba(${palette[1]}, 0)`);
+            ctx.fillStyle = halo;
+            ctx.beginPath();
+            ctx.arc(best.x, best.y, 19 * s, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+
+        // Draw traveling signal pulses on sphere
+        for (let p of pulses) {
+          if (!motionPaused) {
+            p.t += p.speed;
+            if (p.t >= 1) {
+              p.t = 0;
+              p.edgeIndex = (p.edgeIndex + 7 + Math.floor(Math.random() * 13)) % edges.length;
+            }
+          }
+          const [i, j] = edges[p.edgeIndex];
+          const a = projected[i], b = projected[j];
+          const px = a.x + (b.x - a.x) * p.t;
+          const py = a.y + (b.y - a.y) * p.t;
+          const pz = a.z + (b.z - a.z) * p.t;
+          if (pz > -0.3) {
+            const glow = ctx.createRadialGradient(px, py, 0, px, py, 7);
+            glow.addColorStop(0, 'rgba(241, 250, 206, 0.95)');
+            glow.addColorStop(0.45, 'rgba(195, 226, 126, 0.45)');
+            glow.addColorStop(1, 'rgba(195, 226, 126, 0)');
+            ctx.fillStyle = glow;
+            ctx.beginPath();
+            ctx.arc(px, py, 7, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        // Draw depth-sorted nodes
+        const sorted = projected.slice().sort((a, b) => a.z - b.z);
+        for (let p of sorted) {
+          const depth = (p.z + 1) * 0.5;
+          const r = (1.35 + depth * 1.9) * p.scale * 0.85;
+          const alpha = 0.22 + depth * 0.72;
+          if (p.beacon && depth > 0.42) {
+            const pulse = 0.55 + 0.45 * Math.sin(time * 2.2 + p.phase);
+            const aura = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r * 4.5);
+            aura.addColorStop(0, `rgba(232, 246, 182, ${(0.65 * pulse).toFixed(3)})`);
+            aura.addColorStop(1, 'rgba(182, 218, 114, 0)');
+            ctx.fillStyle = aura;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, r * 4.5, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.fillStyle = p.beacon
+            ? `rgba(240, 250, 202, ${Math.min(1, alpha + 0.15).toFixed(3)})`
+            : `rgba(213, 232, 160, ${alpha.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        requestAnimationFrame(render);
+      }
+
+      resize();
+      window.addEventListener('resize', resize);
+      requestAnimationFrame(render);
+    })();
+
+    // Copy email helper
+    document.querySelector('#copy-email')?.addEventListener('click', async event => {
+      const btn = event.currentTarget;
+      try {
+        await navigator.clipboard.writeText('ccq33927@gmail.com');
+        btn.textContent = t('contact.copied');
+        setTimeout(() => { btn.textContent = t('contact.copy'); }, 2000);
+      } catch {
+        window.location.href = 'mailto:ccq33927@gmail.com';
+      }
+    });
+
+    // Floating Pill Header + Reading progress
+    const siteHeader = document.getElementById('site-header');
+    const readingBar = document.querySelector('.reading-progress span');
+    let scrollFrame = false;
+    function onScrollFrame() {
+      const distance = document.documentElement.scrollHeight - innerHeight;
+      readingBar.style.transform = `scaleX(${distance > 0 ? Math.min(1, Math.max(0, scrollY / distance)) : 0})`;
+      siteHeader.classList.toggle('is-scrolled', scrollY > 36);
+      scrollFrame = false;
+    }
+    addEventListener('scroll', () => {
+      if (!scrollFrame) {
+        scrollFrame = true;
+        requestAnimationFrame(onScrollFrame);
+      }
+    }, { passive: true });
+    addEventListener('resize', onScrollFrame);
+    onScrollFrame();
+
+    // Active nav section tracking
+    const navLinks = new Map();
+    document.querySelectorAll('header nav a[href^="#"]').forEach(link => {
+      navLinks.set(link.getAttribute('href').slice(1), link);
+    });
+    if ('IntersectionObserver' in window && navLinks.size) {
+      const navObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            navLinks.forEach((link, id) => {
+              if (id === entry.target.id) link.setAttribute('aria-current', 'location');
+              else link.removeAttribute('aria-current');
+            });
+          }
+        });
+      }, { rootMargin: '-30% 0px -55% 0px' });
+      navLinks.forEach((_, id) => {
+        const section = document.getElementById(id);
+        if (section) navObserver.observe(section);
+      });
+    }
+
+    // Initialize language & projects, then set up scroll reveal
+    applyLanguage(currentLang);
+
+    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const revealObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+
+      document.querySelectorAll('.section-heading, .paper-card, .research-row, .about > div, .experience-list article, .toolbox, .contact-inner').forEach(el => {
+        el.classList.add('reveal');
+        revealObserver.observe(el);
+      });
+    }
+  </script>
+</body>
+</html>
