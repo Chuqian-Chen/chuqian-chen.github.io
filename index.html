@@ -2027,10 +2027,16 @@
     .experience-list article:nth-child(3) .micro { color: var(--celadon); }
 
     .experience-list article:nth-child(4)::before {
+      background: var(--slate);
+      box-shadow: 0 0 0 4px var(--slate-soft);
+    }
+    .experience-list article:nth-child(4) .micro { color: var(--slate); }
+
+    .experience-list article:nth-child(5)::before {
       background: var(--clay);
       box-shadow: 0 0 0 4px var(--clay-soft);
     }
-    .experience-list article:nth-child(4) .micro { color: var(--clay); }
+    .experience-list article:nth-child(5) .micro { color: var(--clay); }
 
     .experience-list h3 {
       font-family: var(--font-serif);
@@ -2866,13 +2872,13 @@
 
           <div>
             <p class="about-lead" data-i18n="about.lead">I build clinical data workflows and design tests for clinical AI.</p>
-            <p data-i18n="about.p1">I earned a master’s degree in Analytics at USC Viterbi and worked on glaucoma-related data engineering at USC Information Sciences Institute. I later worked on aligning longitudinal records and linking evidence for pediatric stem cell transplant research.</p>
+            <p data-i18n="about.p1">I earned a master’s degree in Analytics at USC Viterbi, worked on glaucoma-related data engineering at USC Information Sciences Institute, and interned at Mayo Clinic on non-invasive ventilation failure prediction (NIV2IMV). I also worked on aligning longitudinal records and linking evidence for pediatric stem cell transplant research.</p>
             <p data-i18n="about.p2">That work shapes how I evaluate models today: I want to know where an answer came from, whether it used the right evidence, and how an agent responds when a prediction no longer fits the evidence.</p>
           </div>
         </div>
 
         <div class="now-card">
-          <span><b data-i18n="now.affLabel">BACKGROUND</b> <span data-i18n="now.base">Fudan University research team · USC ISI</span></span>
+          <span><b data-i18n="now.affLabel">BACKGROUND</b> <span data-i18n="now.base">Fudan University research team · Mayo Clinic · USC ISI</span></span>
           <span><b data-i18n="now.focusLabel">FOCUS</b> <span data-i18n="now.focus">Virtual Medication &amp; Clinical AI Evaluation</span></span>
         </div>
 
@@ -2938,6 +2944,11 @@
             <span class="micro" data-i18n="exp.mc.label">CURRENT RESEARCH</span>
             <h3 data-i18n="exp.mc.title">Fudan University research team</h3>
             <p data-i18n="exp.mc.desc">Virtual medication benchmark design and related research on cross-scale agents and post-training.</p>
+          </article>
+          <article>
+            <span class="micro" data-i18n="exp.mayo.label">RESEARCH INTERNSHIP</span>
+            <h3>Mayo Clinic</h3>
+            <p data-i18n="exp.mayo.desc">Clinical ML research on NIV2IMV, stratifying early and overall intubation risk after non-invasive ventilation using time-windowed HACOR scores.</p>
           </article>
           <article>
             <span class="micro" data-i18n="exp.2.label">RESEARCH EXPERIENCE</span>
@@ -3095,11 +3106,11 @@
         'about.eyebrow': '04 / ABOUT',
         'about.title': 'About <em>me.</em>',
         'about.lead': "I build clinical data workflows and design tests for clinical AI.",
-        'about.p1': "I earned a master’s degree in Analytics at USC Viterbi and worked on glaucoma-related data engineering at USC Information Sciences Institute. I later worked on aligning longitudinal records and linking evidence for pediatric stem cell transplant research.",
+        'about.p1': "I earned a master’s degree in Analytics at USC Viterbi, worked on glaucoma-related data engineering at USC Information Sciences Institute, and interned at Mayo Clinic on non-invasive ventilation failure prediction (NIV2IMV). I also worked on aligning longitudinal records and linking evidence for pediatric stem cell transplant research.",
         'about.p2': "That work shapes how I evaluate models today: I want to know where an answer came from, whether it used the right evidence, and how an agent responds when a prediction no longer fits the evidence.",
         'about.linkedin': 'LinkedIn ↗',
         'now.affLabel': 'BACKGROUND',
-        'now.base': "Fudan University research team · USC ISI",
+        'now.base': "Fudan University research team · Mayo Clinic · USC ISI",
         'now.focusLabel': 'FOCUS',
         'now.focus': "Virtual Medication & Clinical AI Evaluation",
         'practice.title': 'QUESTIONS THAT GUIDE MY WORK',
@@ -3123,6 +3134,8 @@
         'exp.mc.label': "CURRENT RESEARCH",
         'exp.mc.title': "Fudan University research team",
         'exp.mc.desc': "Virtual medication benchmark design and related research on cross-scale agents and post-training.",
+        'exp.mayo.label': 'RESEARCH INTERNSHIP',
+        'exp.mayo.desc': 'Clinical ML research on NIV2IMV, stratifying early and overall intubation risk after non-invasive ventilation using time-windowed HACOR scores.',
         'exp.2.label': 'RESEARCH EXPERIENCE',
         'exp.2.desc': 'Glaucoma imaging data pipelines and shared research catalogs.',
         'exp.3.label': 'EDUCATION',
@@ -3151,162 +3164,164 @@
       },
       zh: {
         'accepted.label': "期刊综述",
-        'accepted.desc': "综述分娩过程中胎心率监护信号的基本特征和模式的自动分析方法。",
-        'accepted.roleLabel': "作者角色",
+        'accepted.desc': "系统梳理了分娩期胎心监护（CTG）信号中基础特征与典型模式的自动分析方法。",
+        'accepted.roleLabel': "作者身份",
         'accepted.author': "陈楚茜 · 共同作者",
-        'accepted.scopeLabel': "主题方向",
-        'accepted.scope': "产时胎心监护 · 生理信号特征分析",
+        'accepted.scopeLabel': "研究内容",
+        'accepted.scope': "产时胎心监护 · 信号特征分析",
         'accepted.status': "已录用",
-        'review.tag': "同行评审中",
+        'review.tag': "审稿中",
         'review.desc': "另有两篇研究稿件正在同行评审中。",
         'review.count': "02 篇在审",
-        'research.more': "其他研究项目",
+        'research.more': "其他在研课题",
         'current1.label': "双层评测",
-        'current1.title': "虚拟用药双层评测",
-        'current1.desc': "我参与设计双层评测，比较哪些场景能检验患者模型对换药的反应，哪些能检验智能体在预测出错时能否及时纠正，并按病例把两层证据串起来。",
-        'current1.status': "设计中",
-        'current2.label': "宏微观智能体",
-        'current2.title': "患者与细胞层面的智能体",
-        'current2.desc': "我研究怎样连接患者层面的变化轨迹与细胞层面的药物反应，以及需要什么证据才能检验这种联系。",
-        'current2.status': "在研",
+        'current1.title': "虚拟用药双层评测基准",
+        'current1.desc': "参与设计面向患者世界模型与用药决策智能体的双层评测：梳理哪些病例适合检验模型对换药后反应差异的敏感度，哪些适合检验智能体在预测出错后的纠偏能力，并把两层评测按病例一一对应起来。",
+        'current1.status': "构建中",
+        'current2.label': "跨尺度智能体",
+        'current2.title': "患者与细胞层面的跨尺度关联",
+        'current2.desc': "探索如何把患者个体的临床变化轨迹和细胞层面的药物反应连起来，并弄清楚需要什么样的证据，才能真正检验这种跨尺度关联站不站得住脚。",
+        'current2.status': "进行中",
         'current3.label': "智能体后训练",
-        'current3.title': "用药智能体后训练",
-        'current3.desc': "我研究如何通过模拟用药情境中的反馈，训练智能体在适当的时候质疑预测、修正决策，或在证据不足时暂缓行动。",
-        'current3.status': "在研",
-        skip: '跳至精选项目',
+        'current3.title': "用药决策智能体的反馈后训练",
+        'current3.desc': "研究在模拟用药环境中如何利用过程反馈训练智能体，让它在预测可疑时敢于质疑、发现偏差时及时调整方案，而在证据不足时懂得先停下来。",
+        'current3.status': "进行中",
+        skip: '跳至代表项目',
         'nav.work': '项目',
         'nav.papers': '论文',
-        'nav.research': '在研方向',
-        'nav.about': '关于我',
+        'nav.research': '研究',
+        'nav.about': '关于',
         'nav.connect': '联系我 ↗',
-        'hero.eyebrow': "临床 AI 研究与工程",
-        'hero.status': "欢迎远程科研合作",
-        'hero.title': "临床 AI，<br>严谨评测，<br><em>证据清楚。</em>",
-        'hero.desc': "我是陈楚茜（Chuqian / Chloe）。我做虚拟用药研究：换药后，患者模型能否分辨反应的变化？如果预测错了，智能体能否及时纠正？",
-        'hero.cta': "查看当前研究",
-        'hero.stat1': '精选<br>工程与研究项目',
-        'hero.stat2': "已录用综述 ·<br>2 篇在审",
-        'hero.stat3': "当前<br>研究主线",
-        'art.n1.title': '健康数据输入',
-        'art.n1.sub': '报告 · 时序信号 · 上下文',
-        'art.n2.title': '知识与证据关联',
-        'art.n2.sub': '结构化本体 · 可溯源证据',
-        'art.n3.title': '智能体推理系统',
-        'art.n3.sub': '检索 · 评估 · 可解释输出',
-        'art.pause': '暂停动画',
-        'art.resume': '恢复动画',
-        'focus.1.title': '从数据结构出发',
-        'focus.1.desc': '清晰的 Schema 定义、可复现数据管线与可靠底座。',
-        'focus.2.title': '让证据始终可溯源',
-        'focus.2.desc': '连接临床上下文、参考文献来源，并显式呈现不确定性。',
-        'focus.3.title': '面向真实使用场景',
-        'focus.3.desc': '易读的交互界面、稳健的离线回退与人工复核机制。',
-        'work.eyebrow': '01 / 精选作品',
+        'hero.eyebrow': "医疗 AI 研究与工程",
+        'hero.status': "开放远程科研合作",
+        'hero.title': "医疗 AI，<br>把评测做实，<br><em>让证据说话。</em>",
+        'hero.desc': "我是陈楚茜（Chloe）。目前主要做虚拟用药相关研究，关注两个问题：换药之后，患者模型能不能真正反映疗效变化；预测出错时，决策智能体又能不能及时纠偏。",
+        'hero.cta': "了解在研课题",
+        'hero.stat1': '代表<br>研究与工程',
+        'hero.stat2': "已录用综述<br>另 2 篇在审",
+        'hero.stat3': "当前<br>在研方向",
+        'art.n1.title': '健康数据',
+        'art.n1.sub': '检验报告 · 生理信号 · 病史',
+        'art.n2.title': '知识与证据',
+        'art.n2.sub': '结构化知识 · 文献与出处',
+        'art.n3.title': '决策智能体',
+        'art.n3.sub': '检索 · 推演 · 给出依据',
+        'art.pause': '暂停动效',
+        'art.resume': '继续动效',
+        'focus.1.title': '先把数据理顺',
+        'focus.1.desc': '结构清晰、流程可复现，把底层数据打扎实。',
+        'focus.2.title': '让结论有据可查',
+        'focus.2.desc': '关联病历与文献出处，不回避模型的不确定性。',
+        'focus.3.title': '按真实场景打磨',
+        'focus.3.desc': '界面清晰好读，异常情况有兜底，关键节点留给人工复核。',
+        'work.eyebrow': '01 / 代表项目',
         'work.title': '精选<em>项目。</em>',
-        'work.desc': "七个代表项目，涵盖医疗 AI、科研数据工程与独立产品。点击卡片查看方法和项目边界。",
-        'filter.all': '全部项目',
+        'work.desc': "七个代表项目，涵盖医疗 AI、科研数据工程和独立小产品。点开卡片可以看具体做法和使用边界。",
+        'filter.all': '全部',
         'filter.health': '医疗 AI',
         'filter.data': '数据与证据',
         'filter.product': '独立产品',
         'papers.eyebrow': "02 / 论文成果",
         'papers.title': '学术<em>发表。</em>',
-        'papers.desc': "已录用一篇产时胎心率监护自动分析综述，另有两篇研究稿件正在同行评审中。",
+        'papers.desc': "目前有一篇产时胎心监护自动分析综述已录用，另有两篇研究稿件正在审稿中。",
         'research.eyebrow': '03 / 在研课题',
         'research.title': "虚拟<em>用药。</em>",
-        'research.desc': "三条研究线同步进行：评测患者模型和智能体、连接患者与细胞层证据、研究反馈驱动的后训练。尚未经过临床验证。",
-        'res1.title': '大语言模型真的懂数字吗？LLM 生成临床风险方程的知识阶梯分解',
-        'res1.desc': "研究大模型编写临床风险方程时如何选择变量和系数，以及如何用人群数据评估这些方程。",
-        'res1.status': '论文撰稿中',
-        'res2.title': '多少个方向构成一个社会？面向人类行为模拟的激活引导',
-        'res2.desc': '在两个 7B 模型上系统评测激活引导（Activation Steering）在公共品博弈（Fischbacher & Gächter 2010）中的个体化模拟与跨研究迁移能力。',
-        'res2.status': '论文撰稿中',
-        'res3.title': '大语言模型临床出院摘要中的社会决定因素（SDoH）选择性遗漏审计',
-        'res3.desc': '基于 MIMIC-III 与 SBDH 检验临床摘要模型在压缩曲线与反事实人群线索下是否对不同患者群体选择性遗漏健康社会决定因素。',
-        'res3.status': '实验审计中',
-        'res4.title': '双源医学知识图谱驱动的临床生存风险解释智能体',
-        'res4.desc': "探索如何把医学文献与纵向病历中的证据接到临床风险解释上。",
-        'res4.status': "探索方向",
+        'research.desc': "目前围绕三条主线推进：构建患者模型与用药智能体评测基准、打通患者与细胞两层证据，以及基于反馈做智能体后训练。注：均处探索阶段，未经临床验证。",
+        'res1.title': '大模型真的懂临床数字吗？LLM 编写临床风险方程的能力拆解',
+        'res1.desc': "考察大模型编写临床风险公式时会挑哪些变量、定什么权重，并用人群数据检验这些公式靠不靠谱。",
+        'res1.status': '撰稿中',
+        'res2.title': '多少个方向能刻画一个群体？面向人类行为模拟的激活引导',
+        'res2.desc': '在 7B 模型上系统评测激活引导（Activation Steering）在公共品博弈（Fischbacher & Gächter 2010）中的个性化模拟效果，以及跨研究迁移能力。',
+        'res2.status': '撰稿中',
+        'res3.title': '大模型生成出院小结时，会选择性漏掉哪些社会决定因素（SDoH）？',
+        'res3.desc': '基于 MIMIC-III 与 SBDH 数据，通过摘要压缩曲线和反事实人群特征测试，排查临床摘要模型是否会对不同患者群体选择性遗漏健康社会决定因素。',
+        'res3.status': '分析中',
+        'res4.title': '双源医学知识图谱驱动的临床风险解释',
+        'res4.desc': "探索如何把医学文献和纵向病历两路证据同时接入临床风险预测，让每一次风险估计都能讲出清楚的理由。",
+        'res4.status': "方向探索",
         'about.eyebrow': '04 / 关于我',
         'about.title': '关于<em>我。</em>',
-        'about.lead': "我做临床数据工程，也设计医疗 AI 的评测。",
-        'about.p1': "我在南加州大学 Viterbi 获得分析学硕士学位，曾在 USC ISI 参与青光眼相关的科研数据工程，后来也做过儿童造血干细胞移植的纵向病历对齐与证据溯源。",
-        'about.p2': "这些经历影响了我现在做评测的方式：答案从哪来？有没有用对证据？预测和新证据对不上时，智能体会怎么做？",
+        'about.lead': "既搭临床数据工程，也做医疗 AI 评测。",
+        'about.p1': "我毕业于南加州大学 Viterbi 工程学院分析学硕士项目，曾在 USC 信息科学研究所（ISI）参与青光眼科研数据工程，也在 Mayo Clinic 实习开展过无创通气失败预测（NIV2IMV）研究；此外还做过儿童造血干细胞移植方向的纵向病历对齐与证据溯源。",
+        'about.p2': "这些一线折腾数据的经历，直接决定了我现在看模型和做评测的角度：结论是从哪条证据推出来的？用没用对依据？当预测与新证据出现冲突时，智能体会固执己见还是及时修正？",
         'about.linkedin': 'LinkedIn ↗',
-        'now.affLabel': '背景',
-        'now.base': "复旦大学课题组 · USC ISI",
+        'now.affLabel': '经历',
+        'now.base': "复旦大学课题组 · Mayo Clinic · USC ISI",
         'now.focusLabel': '方向',
-        'now.focus': "虚拟用药与临床 AI 评测",
-        'practice.title': '我持续追问的三个问题',
-        'practice.1.title': '换药反应辨别。',
-        'practice.1.desc': '当治疗方案改变时，患者模型是否真的捕捉到了反应变化，而不只是复述基线分布？',
-        'practice.2.title': '纠错与审慎暂缓。',
-        'practice.2.desc': '当预测与新证据冲突时，智能体能否质疑假设、修正决策，或在依据不足时主动暂缓？',
-        'practice.3.title': '全链路证据溯源。',
-        'practice.3.desc': '每一项风险估计、字段抽取与解释输出，是否都能回溯到结构化病历与版本化数据？',
-        'collab.label': '开放合作方向',
+        'now.focus': "虚拟用药 · 临床 AI 评测",
+        'practice.title': '我一直追问的三个问题',
+        'practice.1.title': '换药之后，模型真有感知吗？',
+        'practice.1.desc': '当治疗方案变了，患者模型是真正捕捉到了疗效差异，还是只是在复述原来的基线规律？',
+        'practice.2.title': '预测错了，智能体能纠偏吗？',
+        'practice.2.desc': '当初步判断和后续证据对不上时，智能体能不能提出质疑、及时改道，或在把握不够时先暂缓决定？',
+        'practice.3.title': '每条输出，都能查到出处吗？',
+        'practice.3.desc': '不管是风险评分、字段抽取还是文字解释，能不能一路回溯到结构化病历和对应的版本数据？',
+        'collab.label': '欢迎合作的方向',
         'collab.t1': '临床 AI 评测',
         'collab.t2': '患者模拟',
         'collab.t3': '虚拟用药',
         'collab.t4': '可复现健康数据',
-        'exp.eyebrow': '05 / 经历与技能',
-        'exp.title': '背景与<em>技术栈。</em>',
-        'exp.desc': '科研经历、教育背景与日常使用的核心技术工具箱。',
-        'exp.1.label': '当前聚焦',
+        'exp.eyebrow': '05 / 个人背景',
+        'exp.title': '经历与<em>技术栈。</em>',
+        'exp.desc': '过往的科研与求学经历，以及日常打交道最多的工具和技术栈。',
+        'exp.1.label': '当前方向',
         'exp.1.title': "虚拟用药研究",
-        'exp.1.desc': "患者世界模型与智能体评测、宏微观建模及后训练。",
-        'exp.mc.label': "当前科研",
+        'exp.1.desc': "围绕患者世界模型与智能体评测、跨尺度建模和后训练展开。",
+        'exp.mc.label': "当前课题组",
         'exp.mc.title': "复旦大学课题组",
-        'exp.mc.desc': "开展虚拟用药评测设计，以及宏微观智能体和后训练相关研究。",
+        'exp.mc.desc': "参与虚拟用药评测基准设计，以及跨尺度智能体与后训练研究。",
+        'exp.mayo.label': '科研实习',
+        'exp.mayo.desc': '参与 NIV2IMV 临床预测研究，基于分时间窗的 HACOR 评分与生命体征，分层评估无创通气转有创插管的风险。',
         'exp.2.label': '科研经历',
-        'exp.2.desc': '青光眼影像数据管线与共享科研数据目录建设。',
+        'exp.2.desc': '负责青光眼影像数据流程整理与共享科研数据目录建设。',
         'exp.3.label': '教育背景',
         'exp.3.desc': '南加州大学 Viterbi 工程学院 · 分析学硕士',
-        'tool.eyebrow': '实用工具箱',
-        'tool.1.title': '数据与知识图谱',
-        'tool.2.title': '模型与实验评测',
-        'tool.3.title': '应用与工程交付',
-        'tool.github': '在 GitHub 探索代码 ↗',
-        'contact.eyebrow': '下一步 / 联系交流',
-        'contact.title': '一起做点<br><em>真正有用的事。</em>',
+        'tool.eyebrow': '常用工具箱',
+        'tool.1.title': '数据与知识工程',
+        'tool.2.title': '建模与实验评测',
+        'tool.3.title': '应用开发与交付',
+        'tool.github': '去 GitHub 看更多代码 ↗',
+        'contact.eyebrow': '联系交流',
+        'contact.title': '期待一起做点<br><em>踏实有用的事。</em>',
         'contact.copy': '复制邮箱',
         'contact.copied': '已复制 ✓',
-        'contact.note': "欢迎围绕临床 AI 评测、患者模拟和可复现的临床数据流程开展远程科研合作。",
-        'footer.top': '回到顶部 ↑',
-        'ui.featured': '代表项目 · FEATURED',
-        'ui.approach': '核心思路',
-        'ui.enlarge': '放大架构图 ↗',
-        'ui.details': '项目详情',
-        'ui.source': '源码 ↗',
-        'ui.problem': '研究与工程问题',
-        'ui.method': '实现方法',
-        'ui.scope': '状态与边界说明',
-        'ui.viewcode': '查看代码 ↗',
-        'ui.discuss': '邮件交流此项目 ↗'
+        'contact.note': "如果你也在关注临床 AI 评测、患者模拟或可复现的健康数据工作流，很欢迎发邮件聊一聊，开放远程科研合作。",
+        'footer.top': '返回顶部 ↑',
+        'ui.featured': '重点项目',
+        'ui.approach': '核心做法',
+        'ui.enlarge': '查看大图 ↗',
+        'ui.details': '查看详情',
+        'ui.source': '代码 ↗',
+        'ui.problem': '要解决的问题',
+        'ui.method': '我的做法',
+        'ui.scope': '当前状态与说明',
+        'ui.viewcode': '查看源码 ↗',
+        'ui.discuss': '发邮件聊聊这个项目 ↗'
       }
     };
 
     const projects = [
       {
         title: 'Health Digital Life & Patient Twin',
-        subtitle: { en: 'Multimodal data → digital twin → grounded action', zh: '多模态数据 → 数字孪生 → 循证干预' },
+        subtitle: { en: 'Multimodal data → digital twin → grounded action', zh: '多源健康数据 → 数字孪生 → 循证建议' },
         category: 'health',
         label: 'HEALTH AI',
         type: { en: 'Research prototype', zh: '研究原型' },
         desc: {
           en: 'A self-evolving personal health digital-twin platform combining multimodal clinical data, UK Biobank norms, 3D organ risk views, and safety-gated agent workflows.',
-          zh: '自演化个人健康数字孪生平台，整合多模态临床与穿戴数据、UK Biobank 群体常模、3D 器官风险视图与安全门控智能体工作流。'
+          zh: '面向个人的健康数字孪生原型，把体检报告、穿戴设备数据、UK Biobank 人群参考基线和 3D 器官风险视图整合到一起，并在智能体给出建议前加入安全校验。'
         },
         problem: {
           en: 'Personal health data is fragmented across clinical reports, wearables/CGM, imaging, and diet logs without unified risk reasoning or traceable clinical evidence.',
-          zh: '个人健康信息分散在检验报告、CGM/穿戴设备、超声影像与饮食记录中，缺乏统一的风险推理与可溯源循证依据。'
+          zh: '个人的健康记录分散在体检报告、动态血糖、影像检查和日常饮食里，很难统一评估风险，也很难追查每条建议背后的医学依据。'
         },
         approach: {
           en: 'Ingests multimodal inputs into a federated personal ontology, runs Framingham/FINDRISC risk models against UK Biobank norms, explores care plans via event-sourced digital-twin simulation, and pairs a FastAPI backend with an interactive 3D React Native organ client.',
-          zh: '基于 FastAPI 与联邦健康本体接入多模态记录，结合 Framingham/FINDRISC 模型与 UK Biobank 常模评估风险，支持事件溯源数字孪生仿真、安全门控建议及 React Native 3D 器官交互客户端。'
+          zh: '用 FastAPI 搭起统一的个人健康数据模型接入多源记录，对照 UK Biobank 人群基线跑 Framingham/FINDRISC 风险评估；支持基于事件记录推演干预方案，并在 React Native 端提供 3D 器官风险交互视图。'
         },
         boundary: {
           en: 'Research prototype (private repo). Not clinically validated and does not provide medical advice.',
-          zh: '科研与工程原型（私有仓库）；未经过临床验证，不构成医疗建议。'
+          zh: '科研与工程原型（私有仓库）；未经临床验证，不构成任何医疗建议。'
         },
         stack: 'FastAPI · Python · React Native · Three.js · Ontologies'
       },
@@ -3318,19 +3333,19 @@
         type: { en: 'System prototype', zh: '系统原型' },
         desc: {
           en: 'A Palantir-style medical ontology with 26 Object Types aligned to the UK Biobank dictionary for similar-patient retrieval and auditable AI actions.',
-          zh: '参照 Palantir 范式构建的医学本体系统，包含 26 类对象并完整对齐 UK Biobank 词典字段，支撑相似患者检索与可审计行动库。'
+          zh: '参考 Palantir 思路设计的医学本体平台，梳理了 26 类核心对象并完整对齐 UK Biobank 词典字段，用于相似患者检索，以及记录可追溯的 AI 辅助操作。'
         },
         problem: {
           en: 'AI workflows need consistent definitions, typed relationships, and CI-validated schemas across heterogeneous population and clinical records.',
-          zh: '跨源人群队列与临床记录缺乏统一语义和 CI 校验的 Schema 约束，导致下游 AI 流程难以复现与审计。'
+          zh: '不同来源的人群队列和临床记录口径不统一，缺少严格校验的数据规范，下游 AI 流程很难复现，出了问题也难以核查。'
         },
         approach: {
           en: 'Maps people, measurements, events, risks, and actions into 26 typed Object Types with schema generators and CI checks aligned to UK Biobank terminology, supporting top-10 similar-patient lookup.',
-          zh: '将人物、指标、事件、风险与干预映射至 26 类强类型对象，配合代码生成器与 CI 校验对齐 UK Biobank 术语，支持 Top-10 相似人群检索与动作推荐。'
+          zh: '把人、检验指标、临床事件、风险评估和干预动作统一抽象为 26 类强类型对象，配套代码生成与 CI 自动校验以对齐 UK Biobank 术语，支持检索 Top-10 相似人群并给出动作参考。'
         },
         boundary: {
           en: 'Architecture & schema prototype (private repo); no individual patient records are exposed.',
-          zh: '架构与本体原型（私有仓库）；不展示任何真实患者个体数据。'
+          zh: '架构与数据结构原型（私有仓库）；不涉及也不展示任何真实患者数据。'
         },
         stack: 'Python · Medical Ontologies · UK Biobank Schema · CI'
       },
@@ -3342,67 +3357,67 @@
         type: { en: 'Workflow prototype', zh: '工作流原型' },
         desc: {
           en: 'Extracts structured clinical trial CRF fields from scanned coronary intervention surgical records with local OCR de-identification and source-image coordinate highlighting.',
-          zh: '面向冠脉介入手术扫描病历的多模态大模型 CRF 智能预填系统，内置本地 OCR 脱敏、人工审核门控与原图坐标高亮溯源。'
+          zh: '面向冠脉介入手术扫描病历的 CRF 智能预填工具：先在本地完成 OCR 脱敏与人工核验，再抽取结构化字段，每条结果都能点回原图对应位置核对。'
         },
         problem: {
           en: 'Manual CRF transcription from scanned surgical records is slow and error-prone, while sending raw patient identifiers to cloud models creates privacy risks.',
-          zh: '临床研究从扫描手术记录人工抄录 CRF 耗时易错，而直接将含隐私信息的原始病历发往云端大模型存在合规风险。'
+          zh: '临床研究里靠人工从扫描手术记录往 CRF 表单抄数据，费时又容易出错；但直接把带患者信息的原始病历传给云端大模型，又有隐私合规风险。'
         },
         approach: {
           en: 'Performs local OCR de-identification with human review gating before multimodal LLM field extraction, links every extracted value back to bounding-box coordinates on the source scan, and exports Excel/CSV or 5-page verified CRF PDFs.',
-          zh: '先在本地完成 OCR 隐私脱敏与人工复核，再由多模态大模型抽取结构化字段并回标原图坐标框，支持双向核验及 5 页标准 CRF PDF / Excel 导出。'
+          zh: '先在本地用 OCR 自动遮盖隐私字段并经人工确认，再交给多模态大模型抽取字段，同时把每个填好的值标回原图坐标框方便双向核对，最后导出 Excel/CSV 或 5 页标准 CRF PDF。'
         },
         boundary: {
           en: 'Clinical engineering demo (private repo); no clinical records or sample files are shared on this site.',
-          zh: '临床工程演示系统（私有仓库）；页面不分享病历或样本文件。'
+          zh: '临床工程演示原型（私有仓库）；本页不展示真实病历或样本文件。'
         },
         stack: 'FastAPI · Multimodal LLM · Local OCR · PDF/Excel Export'
       },
       {
         title: 'NIV2IMV Predictor',
-        subtitle: { en: 'When does ventilation support need to change?', zh: '何时需要升级通气支持？' },
+        subtitle: { en: 'When does ventilation support need to change?', zh: '无创通气何时需要升级插管？' },
         category: 'health',
         label: 'CLINICAL ML',
-        type: { en: 'Research project', zh: '科研项目' },
+        type: { en: 'Mayo Clinic', zh: 'Mayo Clinic' },
         desc: {
-          en: 'Tracks HACOR scores and clinical parameters at 1h, 6h, 12h, and 24h after BiPAP/NIV initiation to stratify early (≤6h) and overall (≤48h) intubation risk.',
-          zh: '在无创通气（BiPAP/NIV）启动后 1h、6h、12h、24h 追踪 HACOR 评分与临床特征，分层分析早期（≤6h）与总体（≤48h）插管升级风险。'
+          en: 'Built during a Mayo Clinic internship to track HACOR scores and clinical parameters at 1h, 6h, 12h, and 24h after BiPAP/NIV initiation for early (≤6h) and overall (≤48h) intubation risk stratification.',
+          zh: '在 Mayo Clinic 实习期间参与开发：在无创通气（BiPAP/NIV）开始后的 1h、6h、12h、24h 节点，结合 HACOR 评分与临床指标，分层评估早期（≤6h）和总体（≤48h）转有创插管的风险。'
         },
         problem: {
           en: 'Patients receiving non-invasive ventilation may require timely escalation to invasive mechanical ventilation.',
-          zh: '接受无创通气的患者需要及时识别失败信号，避免延误有创机械通气升级时机。'
+          zh: '接受无创通气的患者一旦出现失败苗头，需要尽早识别，避免错过转为有创机械通气的最佳时机。'
         },
         approach: {
           en: 'Aligns HACOR scores and physiological covariates across fixed clinical windows, separates early and later failure trajectories, and provides interactive cohort exploration in Streamlit.',
-          zh: '在固定时间窗对齐 HACOR 评分与生命体征，区分早期与晚期失败轨迹，并通过 Streamlit 提供可解释队列探索与模型分析。'
+          zh: '按固定时间窗对齐 HACOR 评分与生理指标，分别刻画早期与中后期失败轨迹，并用 Streamlit 做了可交互的队列分析界面。'
         },
         boundary: {
-          en: 'Research application (private repo); not a deployed bedside decision system.',
-          zh: '科研分析应用（私有仓库）；未用于床旁部署，此处不作临床性能宣称。'
+          en: 'Research internship project at Mayo Clinic (private repo); no institutional patient data are shown, and it is not a deployed bedside decision system.',
+          zh: 'Mayo Clinic 实习期间的科研项目（私有仓库）；不展示机构患者数据，未用于床旁部署，这里也不作临床效果宣称。'
         },
         stack: 'Python · Streamlit · PostgreSQL · HACOR · Clinical ML'
       },
       {
         title: 'Data Preprocessing Workbench v2',
-        subtitle: { en: 'Messy CSVs. Clear next steps.', zh: '杂乱表格，清晰清洗路径' },
+        subtitle: { en: 'Messy CSVs. Clear next steps.', zh: '告别杂乱表格，安全清洗数据' },
         category: 'data',
         label: 'DATA ENGINEERING',
         type: { en: 'Public source', zh: '开源项目' },
         desc: {
           en: 'Local-first workbench for CSV/ZIP profiling, statistical & AI cross-table join discovery (Mermaid), whitelisted JSON cleaning, and before/after Chart.js visuals.',
-          zh: '本地优先的数据质控与预处理工作台，支持 CSV/ZIP 自动体检、跨表关联发现（Mermaid）、白名单 JSON 清洗与前后对比可视化。'
+          zh: '本地优先的数据体检与清洗工作台：上传 CSV/ZIP 即可自动排查数据问题、发现跨表关联（Mermaid 图示）、按白名单安全清洗，并直观对比清洗前后分布变化。'
         },
         problem: {
           en: 'New multi-table datasets require repeatable quality checks, join discovery, and safe cleaning without overwriting original files.',
-          zh: '多表新数据集需要可复现的质量诊断、关联键发现与安全清洗，同时确保原始文件不被破坏。'
+          zh: '拿到一份陌生的多表数据集，往往要反复查缺失值、找关联键、做清洗，同时还得保证绝不弄坏原始文件。'
         },
         approach: {
           en: 'FastAPI + offline-capable vanilla JS workbench that profiles types, missingness, and ranges, discovers joins statistically or with AI, and applies human-approved whitelisted JSON transforms to a separate clean export.',
-          zh: '基于 FastAPI 与离线可用的纯前端构建，自动诊断缺失值与分布、辅助发现跨表 Join 关系，经人工审核白名单变换后导出独立清洗结果。'
+          zh: '用 FastAPI 搭配纯原生前端实现，离线也能跑；先自动分析字段类型、缺失和异常值，结合统计与 AI 推荐跨表关联方式，所有清洗操作都经人工确认白名单后，再单独导出干净的新文件。'
         },
         boundary: {
           en: 'Open source on GitHub. Original files stay separate; core statistical QC runs offline without an AI key.',
-          zh: 'GitHub 开源项目；原始输入与清洗输出严格隔离，核心统计质控无需联网即可运行。'
+          zh: 'GitHub 开源项目；原始文件与清洗结果完全隔离，核心统计质控无需配置 AI 密钥即可离线使用。'
         },
         stack: 'FastAPI · Python · JavaScript · Chart.js · Mermaid',
         url: 'https://github.com/Chuqian-Chen/preprocess-ui'
@@ -3415,44 +3430,44 @@
         type: { en: 'Public source', zh: '开源项目' },
         desc: {
           en: 'WeChat Mini Program with a 130+ gym directory, AI-assisted wall hold annotation, height/ape-index-matched beta, 13 cloud functions, and ascent heatmaps.',
-          zh: '微信小程序产品，收录 130+ 岩馆目录，支持 AI 辅助岩点标注、身高臂展匹配 Beta 拆解、13 个云函数与完攀热力图/难度金字塔。'
+          zh: '自己做的攀岩微信小程序，收录 130+ 家岩馆，支持 AI 辅助标注岩点、按身高臂展匹配线路拆解，内置 13 个云函数以及完攀热力图和难度金字塔。'
         },
         problem: {
           en: 'Indoor climbers need a fast way to read route beta tailored to their reach and track attempts, sends, and grade progression across gyms.',
-          zh: '室内抱石岩友需要快速获取贴合自身身高臂展的线路拆解，并持续记录不同岩馆的尝试与完攀进度。'
+          zh: '室内抱石时，同一条线不同身高臂展的爬法差别很大，岩友既想快速找到适合自己身型的 Beta，也想顺手记下在各家岩馆的磕线和完攀记录。'
         },
         approach: {
           en: 'Connects gym/route browsing to interactive wall hold annotation (with AI candidate hold detection + vision review), quick check-in posters, and footprint pyramids, with a local demo fallback.',
-          zh: '打通岩馆线路浏览、交互式岩壁标注（结合 AI 候选岩点识别与视觉复核）、快速打卡海报与个人足迹金字塔，并支持本地离线演示模式。'
+          zh: '把岩馆线路查询、岩壁交互标注（带 AI 候选岩点识别与复核）、一键生成打卡海报和个人难度金字塔串成完整体验，也内置了本地离线演示模式。'
         },
         boundary: {
           en: 'Public demo on GitHub; includes automated demo-video tooling and local fallback state.',
-          zh: 'GitHub 公开演示项目；内置演示模式与自动化录屏工具。'
+          zh: 'GitHub 公开演示项目；附带离线演示模式和自动化录屏脚本。'
         },
         stack: 'JavaScript · WeChat Mini Program · Cloud Functions · Vision AI',
         url: 'https://github.com/Chuqian-Chen/Climbing_Project_Demo'
       },
       {
         title: 'Eye-AI Data Infrastructure',
-        subtitle: { en: 'Imaging data, ready for research.', zh: '面向科研复现的眼科影像数据底座' },
+        subtitle: { en: 'Imaging data, ready for research.', zh: '让眼科影像数据开箱即可做研究' },
         category: 'data',
         label: 'RESEARCH DATA',
         type: { en: 'USC ISI', zh: 'USC ISI' },
         desc: {
           en: 'Organizes glaucoma fundus imaging, OCT scans, and clinical metadata in Deriva versioned catalogs for reproducible research workflows.',
-          zh: '在 USC ISI 参与构建青光眼科研数据基础设施，将眼底影像、OCT 与临床元数据整合至 Deriva 版本化目录。'
+          zh: '在 USC ISI 参与搭建青光眼科研数据基础设施，把眼底彩照、OCT 影像和临床元数据统一纳入 Deriva 版本化数据目录，方便团队复现实验。'
         },
         problem: {
           en: 'Imaging research depends on consistent, versioned, accessible data across clinical records and multiple ophthalmic image modalities.',
-          zh: '眼科医学影像研究高度依赖跨模态影像与临床记录之间的一致性、版本控制与可复现访问。'
+          zh: '眼科影像研究同时涉及多种模态的片子和临床随访记录，如果口径不统一、版本没管好，后续建队列和复现实验会非常吃力。'
         },
         approach: {
           en: 'Standardizes fundus images, OCT, and clinical metadata through Deriva versioned catalogs and shared terminology to enable reproducible ML cohorts.',
-          zh: '依托 Deriva 版本化数据目录与统一术语规范，连接多模态影像与临床元数据，支撑可复现的机器学习研究队列。'
+          zh: '用 Deriva 版本化目录和统一术语标准，把眼底图、OCT 和临床元数据串起来，让下游模型能直接抽取可复现队列。'
         },
         boundary: {
           en: 'Describes research engineering experience at USC ISI; no institutional datasets or participant data are shown.',
-          zh: 'USC ISI 科研工程经历说明；不展示机构内部数据集或受试者信息。'
+          zh: '介绍在 USC ISI 参与的科研工程工作；不展示任何机构内部数据或患者信息。'
         },
         stack: 'Deriva · Python · Ophthalmic Imaging · Research Pipelines',
         url: 'https://github.com/eye-ai-usc'
@@ -4065,7 +4080,7 @@
 
     function renderProjects() {
       grid.innerHTML = '';
-      [6, 4, 0, 1, 2, 3, 5].forEach((i, position) => {
+      [6, 3, 4, 0, 2, 1, 5].forEach((i, position) => {
         const p = projects[i];
         const figNum = position + 1;
         const isFeatured = position === 0;
