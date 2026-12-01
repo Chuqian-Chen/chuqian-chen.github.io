@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Chuqian Chen works on clinical AI evaluation, virtual medication benchmarks, patient world models, and reproducible health data.">
   <meta name="theme-color" content="#1a291a">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%231a291a'/%3E%3Crect x='3' y='3' width='58' height='58' rx='15' fill='none' stroke='%23d5e89e' stroke-opacity='0.38' stroke-width='1.5'/%3E%3Ctext x='31' y='44' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='34' fill='%23d5e89e'%3EC%3C/text%3E%3Ccircle cx='47' cy='18' r='3.5' fill='%23d5e89e'/%3E%3C/svg%3E">
   <title>Chuqian Chen — AI Research &amp; Engineering</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -57,6 +58,16 @@
     html {
       scroll-behavior: smooth;
       scroll-padding-top: 104px;
+    }
+
+    section[id] {
+      scroll-margin-top: 104px;
+    }
+
+    html[lang="zh"] h1 em,
+    html[lang="zh"] h2 em,
+    html[lang="zh"] .contact h2 em {
+      font-style: normal;
     }
 
     body {
@@ -300,6 +311,43 @@
       transform: translateY(-1px);
     }
 
+    .nav-menu-btn {
+      display: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--ink);
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 4.5px;
+      padding: 0;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .nav-menu-btn span {
+      display: block;
+      width: 15px;
+      height: 1.5px;
+      background: currentColor;
+      border-radius: 2px;
+      transition: transform 0.22s ease, opacity 0.22s ease;
+    }
+
+    .nav-menu-btn[aria-expanded="true"] span:first-child {
+      transform: translateY(3px) rotate(45deg);
+    }
+
+    .nav-menu-btn[aria-expanded="true"] span:last-child {
+      transform: translateY(-3px) rotate(-45deg);
+    }
+
+    .mobile-nav {
+      display: none;
+    }
+
     /* Shared typography & layout */
     .eyebrow {
       display: inline-flex;
@@ -431,24 +479,35 @@
 
     .hero-badges {
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
     }
 
     .hero-copy .eyebrow {
-      padding: 7px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: rgba(255, 255, 255, 0.76);
-      box-shadow: var(--shadow-sm);
+      padding: 0;
+      border: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .hero-copy .eyebrow::before {
+      content: '';
+      width: 22px;
+      height: 1px;
+      background: currentColor;
+      opacity: 0.55;
+    }
+
+    .hero-copy .eyebrow i {
+      display: none;
     }
 
     .hero-status {
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      padding: 7px 13px;
+      padding: 6px 13px;
       border-radius: 999px;
       border: 1px solid #e2cfa8;
       background: linear-gradient(120deg, rgba(247, 237, 214, 0.85), rgba(233, 242, 214, 0.78));
@@ -535,6 +594,15 @@
       color: var(--ink);
     }
 
+    .hero-index b small {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent);
+      margin-left: 3px;
+      letter-spacing: -0.02em;
+    }
+
     .hero-index span {
       font-size: 12px;
       line-height: 1.45;
@@ -552,7 +620,7 @@
         radial-gradient(circle at 50% 48%, rgba(164, 206, 112, 0.26) 0%, rgba(92, 134, 67, 0.12) 38%, transparent 66%),
         radial-gradient(ellipse at 32% 24%, #344f2c 0%, #1f331e 48%, #132114 100%);
       border: 1px solid rgba(214, 232, 166, 0.26);
-      box-shadow: var(--shadow-lg), 0 0 0 8px rgba(234, 238, 214, 0.8), 0 0 0 9px rgba(214, 216, 186, 0.92);
+      box-shadow: var(--shadow-lg), 0 0 0 6px rgba(234, 238, 214, 0.72), 0 0 0 7px rgba(212, 218, 192, 0.78);
       color: var(--dark-ink);
       overflow: hidden;
       isolation: isolate;
@@ -694,12 +762,12 @@
       font-family: var(--font-mono);
       font-size: 10px;
       letter-spacing: 0.1em;
-      color: #d3e2be;
+      color: #dce9ca;
     }
 
     .network-process b {
       font-weight: 400;
-      color: #84a26d;
+      color: #9ec082;
     }
 
     .motion-toggle {
@@ -1340,49 +1408,114 @@
       border-radius: var(--radius-md);
       overflow: hidden;
       box-shadow: var(--shadow-sm);
-      transition: transform 0.28s ease, box-shadow 0.28s ease;
+      transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
     }
 
     .paper-card:hover {
       transform: translateY(-4px);
       box-shadow: var(--shadow-md);
+      border-color: #b7cba4;
     }
 
-    .paper-art {
-      width: 100%;
-      aspect-ratio: 3.1;
-      background: linear-gradient(125deg, #dce8ca, #eef4e3);
-      border-bottom: 1px solid #d3dfc4;
-      padding: 10px 18px;
+    .paper-card.paper-accepted {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.52fr) minmax(260px, 0.88fr);
+      align-items: stretch;
     }
 
-    .paper-card:last-child .paper-art {
-      background: linear-gradient(125deg, #f1e6d2, #edf2e3);
-      border-bottom-color: #e0d3bc;
+    .paper-content {
+      padding: 30px 34px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      flex: 1;
     }
-    .paper-card:last-child .micro { color: var(--amber); }
-    .paper-card:last-child .status { background: var(--amber-soft); border-color: #e2cbb4; color: #7a4923; }
 
-    .paper-art svg {
+    .paper-aside {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 26px 28px;
+      background: linear-gradient(155deg, #f3f7ea 0%, #eaf2df 100%);
+      border-left: 1px solid #d8e3ca;
+    }
+
+    .paper-aside-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .paper-status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px rgba(86, 122, 68, 0.18);
+      flex-shrink: 0;
+    }
+
+    .paper-signal-box {
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid #d3e0c4;
+      background: rgba(255, 255, 255, 0.72);
+    }
+
+    .paper-signal-box svg {
       display: block;
       width: 100%;
-      height: 100%;
+      height: 54px;
       overflow: visible;
     }
 
-    .paper-art .paper-line { stroke: #7c9b68; stroke-width: 1.2; fill: none; }
-    .paper-art text { font-family: var(--font-sans); fill: #35542d; font-size: 9.5px; font-weight: 600; letter-spacing: 0.8px; }
-    .paper-art .paper-block { fill: #fcfdf8; stroke: #a4bc92; stroke-width: 1; }
-    .paper-art .paper-dark { fill: #314f2a; stroke: #314f2a; }
-    .paper-art .paper-light { fill: #e8f1d8; }
-    .paper-art .paper-text-white { fill: #e9f5d5; font-size: 10px; letter-spacing: 0.6px; }
-    .paper-art .paper-micro { font-family: var(--font-mono); font-size: 7.5px; font-weight: 500; letter-spacing: 0.9px; fill: #627d52; }
+    .paper-signal-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 7px;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
 
-    .paper-content {
-      padding: 24px 26px 26px;
+    .paper-signal-caption span {
+      white-space: nowrap;
+    }
+
+    .paper-meta-list {
+      display: grid;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid #d5e0c7;
+    }
+
+    .paper-meta-item {
       display: flex;
       flex-direction: column;
-      flex: 1;
+      gap: 2px;
+    }
+
+    .paper-meta-item b {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .paper-meta-item span {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-2);
+      line-height: 1.45;
     }
 
     .micro {
@@ -1396,34 +1529,77 @@
 
     .paper-card h3 {
       font-family: var(--font-serif);
-      font-size: 24px;
+      font-size: clamp(23px, 2.2vw, 28px);
       font-weight: 400;
-      line-height: 1.28;
+      line-height: 1.26;
       letter-spacing: -0.015em;
       margin: 10px 0 12px;
+      max-width: 34ch;
     }
 
-    .paper-card p {
-      font-size: 14px;
-      line-height: 1.72;
+    .paper-venue {
+      font-size: 14.5px;
+      color: var(--ink-2);
+      margin: 0 0 12px;
+    }
+
+    .paper-venue em {
+      font-style: italic;
+      color: var(--ink);
+    }
+
+    .paper-card .paper-summary {
+      font-size: 14.5px;
+      line-height: 1.75;
       color: var(--muted);
       margin: 0;
+      max-width: 56ch;
     }
 
-    .paper-footer {
-      margin-top: auto;
-      padding-top: 20px;
+    .paper-review-note {
+      margin-top: 20px;
+      padding: 15px 22px;
+      border-radius: 14px;
+      border: 1px dashed #d8c29d;
+      background: linear-gradient(120deg, rgba(253, 249, 240, 0.92), rgba(248, 244, 232, 0.82));
       display: flex;
+      align-items: center;
       justify-content: space-between;
+      gap: 14px 20px;
+      flex-wrap: wrap;
+    }
+
+    .paper-review-left {
+      display: flex;
       align-items: center;
       gap: 12px;
       flex-wrap: wrap;
     }
 
-    .authorship {
-      font-size: 13px;
+    .paper-review-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
       font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--amber);
+    }
+
+    .paper-review-tag i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #c5843c;
+      box-shadow: 0 0 0 3px rgba(197, 132, 60, 0.18);
+    }
+
+    .paper-review-text {
+      font-size: 13.5px;
       color: var(--ink-2);
+      margin: 0;
     }
 
     .status {
@@ -1438,6 +1614,12 @@
       background: var(--surface-sage);
       color: var(--accent-ink);
       white-space: nowrap;
+    }
+
+    .status-amber {
+      background: var(--amber-soft);
+      border-color: #e2cbb4;
+      color: #7a4923;
     }
 
     /* Research in progress (dark matcha showcase) */
@@ -1578,10 +1760,10 @@
       flex-shrink: 0;
       width: 144px;
       border-radius: 76px 76px 16px 16px;
-      padding: 7px;
-      background: linear-gradient(160deg, #ffffff, #e5eed6);
-      border: 1px solid #cbd8bc;
-      box-shadow: var(--shadow-md);
+      padding: 6px;
+      background: linear-gradient(160deg, #ffffff, #edf3e1);
+      border: 1px solid #d1ddc3;
+      box-shadow: var(--shadow-sm);
     }
 
     .portrait-inner {
@@ -1760,20 +1942,34 @@
       margin: 6px 0 0;
     }
 
-    .practice-stack {
+    .practice-collab {
       border-top: 1px solid #cdd9be;
-      padding-top: 20px;
+      padding-top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .practice-collab-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .practice-stack {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
     }
 
     .practice-stack span {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      padding: 4px 10px;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.76);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.78);
       border: 1px solid #cdd9c2;
       color: var(--ink-2);
     }
@@ -1853,12 +2049,21 @@
     }
 
     .toolbox {
+      position: relative;
+      overflow: hidden;
       border: 1px solid var(--line);
-      border-top: 3px solid var(--accent);
       border-radius: var(--radius-md);
-      padding: 28px 30px;
+      padding: 30px 30px 28px;
       background: var(--surface);
       box-shadow: var(--shadow-sm);
+    }
+
+    .toolbox::before {
+      content: '';
+      position: absolute;
+      inset: 0 0 auto;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), #9ab97a 68%, transparent);
     }
 
     .toolbox > .eyebrow { margin-bottom: 18px; }
@@ -1963,46 +2168,54 @@
     .contact-row {
       display: flex;
       align-items: center;
+      justify-content: space-between;
       flex-wrap: wrap;
-      gap: 18px;
+      gap: 16px 20px;
       max-width: 740px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(202, 224, 168, 0.36);
     }
 
     .contact-email {
-      flex: 1 1 320px;
-      display: flex;
-      justify-content: space-between;
+      display: inline-flex;
       align-items: center;
-      gap: 20px;
-      border-bottom: 1px solid rgba(202, 224, 168, 0.42);
-      padding-bottom: 16px;
-      font-size: clamp(20px, 2.8vw, 32px);
+      gap: 14px;
+      font-size: clamp(22px, 2.8vw, 32px);
       font-family: var(--font-serif);
       color: var(--dark-ink);
-      transition: color 0.2s ease, border-color 0.2s ease;
+      transition: color 0.2s ease;
     }
 
     .contact-email:hover {
       color: var(--lime);
-      border-color: var(--lime);
     }
 
-    .contact-email span {
+    .contact-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .contact-arrow {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
-      border: 1px solid rgba(213, 232, 158, 0.4);
+      border: 1px solid rgba(213, 232, 158, 0.38);
+      color: var(--dark-ink);
       font-family: var(--font-sans);
-      font-size: 20px;
-      transition: transform 0.2s ease, background 0.2s ease;
+      font-size: 19px;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
     }
 
-    .contact-email:hover span {
-      transform: translate(3px, -3px);
+    .contact-arrow:hover {
+      transform: translate(2px, -2px);
       background: rgba(213, 232, 158, 0.14);
+      border-color: var(--lime);
+      color: var(--lime);
     }
 
     .copy-email {
@@ -2013,6 +2226,7 @@
       padding: 10px 16px;
       font-family: var(--font-mono);
       font-size: 11.5px;
+      outline: none;
       transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
     }
 
@@ -2020,6 +2234,11 @@
       background: rgba(213, 232, 158, 0.16);
       border-color: var(--lime);
       color: #ffffff;
+    }
+
+    .copy-email:focus-visible {
+      outline: 2px solid var(--lime);
+      outline-offset: 3px;
     }
 
     .contact-note {
@@ -2040,8 +2259,8 @@
       color: var(--muted);
     }
 
-    footer div { display: flex; gap: 24px; }
-    footer a { transition: color 0.2s ease; }
+    footer div { display: flex; flex-wrap: wrap; gap: 12px 24px; }
+    footer a { white-space: nowrap; transition: color 0.2s ease; }
     footer a:hover { color: var(--ink); }
 
     /* Dialogs */
@@ -2187,6 +2406,8 @@
       .section-heading { flex-direction: column; align-items: flex-start; gap: 16px; }
       .section-heading > p { max-width: none; }
       .project-grid, .paper-grid, .about, .experience-layout { grid-template-columns: 1fr; }
+      .paper-card.paper-accepted { grid-template-columns: 1fr; }
+      .paper-aside { border-left: 0; border-top: 1px solid #d8e3ca; }
       .research-row { grid-template-columns: 44px 1fr; gap: 16px; }
       .research-row .status { grid-column: 2; justify-self: start; }
       .nav-contact { display: none; }
@@ -2194,10 +2415,52 @@
 
     @media (max-width: 640px) {
       header.is-scrolled { padding: 8px 12px 0; }
-      header.is-scrolled .header-inner { padding: 8px 14px; }
-      .header-inner { padding: 14px 18px; }
+      header.is-scrolled .header-inner { padding: 8px 12px 8px 16px; }
+      .header-inner { padding: 12px 16px; gap: 12px; }
       .wordmark span { display: none; }
-      nav { gap: 14px; font-size: 12.5px; }
+      header nav { display: none; }
+      .nav-menu-btn { display: inline-flex; }
+      .mobile-nav {
+        position: absolute;
+        left: 12px;
+        right: 12px;
+        top: calc(100% + 8px);
+        padding: 10px;
+        border-radius: 18px;
+        border: 1px solid rgba(196, 209, 178, 0.9);
+        background: rgba(252, 252, 246, 0.96);
+        backdrop-filter: blur(22px);
+        -webkit-backdrop-filter: blur(22px);
+        box-shadow: 0 18px 42px -12px rgba(26, 41, 26, 0.24);
+        flex-direction: column;
+        gap: 2px;
+        z-index: 40;
+      }
+      .mobile-nav.is-open { display: flex; }
+      .mobile-nav a {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 44px;
+        padding: 10px 14px;
+        border-radius: 10px;
+        font-size: 14.5px;
+        font-weight: 500;
+        color: var(--ink);
+        transition: background 0.18s ease;
+      }
+      .mobile-nav a:hover,
+      .mobile-nav a[aria-current="location"] {
+        background: var(--surface-sage);
+        color: var(--accent-ink);
+      }
+      .mobile-nav .mobile-nav-connect {
+        margin-top: 6px;
+        padding-top: 12px;
+        border-top: 1px solid var(--line);
+        color: var(--accent-ink);
+        font-weight: 600;
+      }
       .hero, .section, .focus-wrap, .band-wrap, .research-wrap, .contact-inner, footer {
         padding-left: 18px; padding-right: 18px;
       }
@@ -2215,10 +2478,14 @@
       .art-top span:last-child, .network-process { display: none; }
       .art-bottom { justify-content: flex-end; }
       .manuscripts, .research { padding: 36px 20px 28px; border-radius: 16px; }
+      .paper-content { padding: 24px 22px; }
+      .paper-aside { padding: 20px 22px; }
+      .paper-review-note { padding: 14px 16px; }
       .filters { border-radius: 14px; }
-      .filters button { padding: 7px 13px; font-size: 12.5px; }
+      .filters button { padding: 9px 14px; min-height: 40px; font-size: 12.5px; }
       .visual-top > span:last-child { display: none; }
-      footer { flex-direction: column; align-items: flex-start; }
+      footer { flex-direction: column; align-items: flex-start; gap: 14px; }
+      footer div { gap: 10px 18px; }
       dialog { padding: 30px 22px; }
     }
 
@@ -2228,8 +2495,69 @@
       .reveal { opacity: 1; transform: none; }
       .motion-toggle { display: none; }
     }
-  .research-more{margin-top:22px;border-top:1px solid var(--line);padding-top:15px}.research-more>summary{padding:9px 0;cursor:pointer}
-  .paper-accepted{grid-column:1/-1}.paper-accepted h3{max-width:72ch}
+
+    .research-more {
+      margin-top: 12px;
+      border-top: 1px solid rgba(179, 196, 167, 0.18);
+      padding-top: 22px;
+    }
+
+    .research-more > summary {
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(213, 232, 158, 0.28);
+      background: rgba(213, 232, 158, 0.07);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--lime);
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .research-more > summary::-webkit-details-marker { display: none; }
+
+    .research-more > summary::before {
+      content: '+';
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: rgba(213, 232, 158, 0.14);
+      font-size: 13px;
+      line-height: 1;
+      transition: transform 0.22s ease, background 0.2s ease;
+    }
+
+    .research-more[open] > summary {
+      margin-bottom: 20px;
+      background: rgba(213, 232, 158, 0.14);
+      border-color: rgba(213, 232, 158, 0.48);
+    }
+
+    .research-more[open] > summary::before {
+      content: '−';
+    }
+
+    .research-more > summary:hover {
+      background: rgba(213, 232, 158, 0.15);
+      border-color: rgba(213, 232, 158, 0.55);
+      color: #f4fae6;
+    }
+
+    .research-more > summary small {
+      opacity: 0.72;
+      padding-left: 6px;
+      border-left: 1px solid rgba(213, 232, 158, 0.28);
+    }
   </style>
 </head>
 <body>
@@ -2252,7 +2580,18 @@
           <span data-lang="zh">中</span>
         </button>
         <a class="nav-contact" href="mailto:ccq33927@gmail.com" data-i18n="nav.connect">Let’s connect ↗</a>
+        <button type="button" class="nav-menu-btn" id="nav-menu-btn" aria-expanded="false" aria-controls="mobile-nav" aria-label="Toggle navigation menu">
+          <span></span>
+          <span></span>
+        </button>
       </div>
+    </div>
+    <div class="mobile-nav" id="mobile-nav" role="navigation" aria-label="Mobile navigation">
+      <a href="#work" data-i18n="nav.work">Work</a>
+      <a href="#manuscripts" data-i18n="nav.papers">Papers</a>
+      <a href="#research" data-i18n="nav.research">Research</a>
+      <a href="#about" data-i18n="nav.about">About</a>
+      <a class="mobile-nav-connect" href="mailto:ccq33927@gmail.com" data-i18n="nav.connect">Let’s connect ↗</a>
     </div>
   </header>
 
@@ -2272,7 +2611,7 @@
         </div>
         <div class="hero-index">
           <a href="#work"><b>07</b><span data-i18n-html="hero.stat1">Selected<br>projects</span></a>
-          <a href="#manuscripts"><b>01</b><span data-i18n-html="hero.stat2">Accepted<br>journal review</span></a>
+          <a href="#manuscripts"><b>01<small>+2</small></b><span data-i18n-html="hero.stat2">Accepted paper ·<br>2 under review</span></a>
           <a href="#research"><b>03</b><span data-i18n-html="hero.stat3">Current research<br>threads</span></a>
         </div>
       </div>
@@ -2393,9 +2732,9 @@
         <div class="section-heading">
           <div>
             <div class="eyebrow" data-i18n="papers.eyebrow">02 / SELECTED PUBLICATIONS</div>
-            <h2 data-i18n-html="papers.title">Papers &amp; <em>benchmarks.</em></h2>
+            <h2 data-i18n-html="papers.title">Selected <em>publications.</em></h2>
           </div>
-          <p data-i18n="papers.desc">An accepted review of automated analysis in intrapartum fetal heart rate monitoring.</p>
+          <p data-i18n="papers.desc">One accepted journal review in intrapartum fetal heart rate analysis, alongside two manuscripts currently under review.</p>
         </div>
 
         <div class="paper-grid">
@@ -2403,17 +2742,53 @@
             <div class="paper-content">
               <div class="micro" data-i18n="accepted.label">JOURNAL REVIEW</div>
               <h3>A Scope Review of Automatic Analysis for Basic Features/Patterns in Intrapartum Cardiotocographic Fetal Heart Rate</h3>
-              <p><em>Journal of Advances in Artificial Intelligence</em></p>
-              <p data-i18n="accepted.desc">Reviews automated methods for identifying basic features and patterns in fetal heart rate recordings during labor.</p>
-              <div class="paper-footer">
-                <span class="authorship" data-i18n="accepted.author">Chuqian Chen · Co-author</span>
-                <span class="status" data-i18n="accepted.status">Accepted for publication</span>
-              </div>
+              <p class="paper-venue"><em>Journal of Advances in Artificial Intelligence</em></p>
+              <p class="paper-summary" data-i18n="accepted.desc">Reviews automated methods for identifying basic features and patterns in fetal heart rate recordings during labor.</p>
             </div>
+            <aside class="paper-aside" aria-label="Publication metadata">
+              <div class="paper-aside-top">
+                <span class="status"><i class="paper-status-dot" aria-hidden="true"></i> <span data-i18n="accepted.status">Accepted for publication</span></span>
+              </div>
+              <div class="paper-signal-box" aria-hidden="true">
+                <svg viewBox="0 0 260 56" xmlns="http://www.w3.org/2000/svg">
+                  <g stroke="#dce6cf" stroke-width="0.8">
+                    <line x1="0" y1="14" x2="260" y2="14"/>
+                    <line x1="0" y1="28" x2="260" y2="28" stroke-dasharray="3 3"/>
+                    <line x1="0" y1="42" x2="260" y2="42"/>
+                    <line x1="52" y1="4" x2="52" y2="52"/>
+                    <line x1="130" y1="4" x2="130" y2="52"/>
+                    <line x1="208" y1="4" x2="208" y2="52"/>
+                  </g>
+                  <path d="M4 31 C16 28, 22 33, 32 30 C44 26, 52 32, 64 28 C76 23, 86 12, 98 14 C110 16, 118 29, 130 29 C144 29, 154 25, 166 30 C178 35, 188 45, 200 42 C212 39, 222 27, 234 29 C244 30, 250 28, 256 29" fill="none" stroke="#567a44" stroke-width="1.8" stroke-linecap="round"/>
+                  <circle cx="98" cy="14" r="3" fill="#567a44"/>
+                  <circle cx="200" cy="42" r="3" fill="#b3733e"/>
+                </svg>
+                <div class="paper-signal-caption">
+                  <span>CTG · FHR</span>
+                  <span>BASELINE · ACCEL · DECEL</span>
+                </div>
+              </div>
+              <div class="paper-meta-list">
+                <div class="paper-meta-item">
+                  <b data-i18n="accepted.roleLabel">AUTHORSHIP</b>
+                  <span data-i18n="accepted.author">Chuqian Chen · Co-author</span>
+                </div>
+                <div class="paper-meta-item">
+                  <b data-i18n="accepted.scopeLabel">FOCUS</b>
+                  <span data-i18n="accepted.scope">Intrapartum CTG · Signal Feature Analysis</span>
+                </div>
+              </div>
+            </aside>
           </article>
-
         </div>
-        <p style="margin: 1rem 0 0;">Two manuscripts are currently under review.</p>
+
+        <div class="paper-review-note">
+          <div class="paper-review-left">
+            <span class="paper-review-tag"><i aria-hidden="true"></i> <span data-i18n="review.tag">IN PEER REVIEW</span></span>
+            <p class="paper-review-text" data-i18n="review.desc">Two additional manuscripts are currently under review.</p>
+          </div>
+          <span class="status status-amber" data-i18n="review.count">02 manuscripts</span>
+        </div>
       </section>
     </div>
 
@@ -2430,9 +2805,9 @@
         <article class="research-row"><span class="row-num">01</span><div><span class="micro" data-i18n="current1.label">BENCHMARK DESIGN</span><h3 data-i18n="current1.title">Virtual medication benchmarks</h3><p data-i18n="current1.desc">I help design a two-stage benchmark for patient world models and medication decision agents. I compare candidate scenarios and define which can test differences in treatment response, which can test recovery from a bad prediction, and how to link the two evaluations at the case level.</p></div><span class="status" data-i18n="current1.status">In development</span></article>
         <article class="research-row"><span class="row-num">02</span><div><span class="micro" data-i18n="current2.label">CROSS-SCALE AGENTS</span><h3 data-i18n="current2.title">Patient and cellular agents</h3><p data-i18n="current2.desc">I study how to link patient-level trajectories with cell-level drug responses, and what evidence is needed to test whether those links hold.</p></div><span class="status" data-i18n="current2.status">In progress</span></article>
         <article class="research-row"><span class="row-num">03</span><div><span class="micro" data-i18n="current3.label">AGENT POST-TRAINING</span><h3 data-i18n="current3.title">Post-training for medication agents</h3><p data-i18n="current3.desc">I investigate how feedback in simulated medication scenarios can improve when agents question predictions, revise decisions, or defer when evidence is insufficient.</p></div><span class="status" data-i18n="current3.status">In progress</span></article>
-        <details class="research-more"><summary data-i18n="research.more">Additional research</summary>
+        <details class="research-more"><summary><span data-i18n="research.more">Additional research</span><small>04</small></summary>
         <article class="research-row">
-          <span class="row-num">01</span>
+          <span class="row-num">04</span>
           <div>
             <span class="micro">CLINICAL MACHINE LEARNING · NHANES &amp; KNHANES</span>
             <h3 data-i18n="res1.title">Do Language Models Know the Numbers? LLM-Written Clinical Risk Equations</h3>
@@ -2442,7 +2817,7 @@
         </article>
 
         <article class="research-row">
-          <span class="row-num">02</span>
+          <span class="row-num">05</span>
           <div>
             <span class="micro">MODEL BEHAVIOR &amp; HUMAN SIMULATION · UMAP 2027 DRAFT</span>
             <h3 data-i18n="res2.title">How Many Directions Make a Society? Activation Steering for Human Simulation</h3>
@@ -2452,7 +2827,7 @@
         </article>
 
         <article class="research-row">
-          <span class="row-num">03</span>
+          <span class="row-num">06</span>
           <div>
             <span class="micro">CLINICAL NLP FAIRNESS · MIMIC-III + SBDH</span>
             <h3 data-i18n="res3.title">Selective SDoH Omission in LLM Clinical Summarization</h3>
@@ -2462,7 +2837,7 @@
         </article>
 
         <article class="research-row">
-          <span class="row-num">04</span>
+          <span class="row-num">07</span>
           <div>
             <span class="micro">EVIDENCE-GROUNDED CLINICAL AGENTS · NEO4J + SURVIVAL ML</span>
             <h3 data-i18n="res4.title">Dual-Source Knowledge Graphs for Clinical Risk Explanations</h3>
@@ -2509,30 +2884,36 @@
       </div>
 
       <div class="practice">
-        <div class="practice-title" data-i18n="practice.title">HOW I APPROACH THE WORK</div>
+        <div class="practice-title" data-i18n="practice.title">QUESTIONS THAT GUIDE MY WORK</div>
         <div class="practice-item">
           <b>01</b>
           <div>
-            <h3 data-i18n="practice.1.title">Start with the data.</h3>
-            <p data-i18n="practice.1.desc">Quality checks, clear schemas, reproducible pipelines.</p>
+            <h3 data-i18n="practice.1.title">Counterfactual sensitivity.</h3>
+            <p data-i18n="practice.1.desc">Does a patient model reflect what shifts when treatment changes, rather than echoing baseline patterns?</p>
           </div>
         </div>
         <div class="practice-item">
           <b>02</b>
           <div>
-            <h3 data-i18n="practice.2.title">Keep the evidence close.</h3>
-            <p data-i18n="practice.2.desc">Traceable sources and explicit uncertainty.</p>
+            <h3 data-i18n="practice.2.title">Error recovery &amp; deferral.</h3>
+            <p data-i18n="practice.2.desc">When a prediction conflicts with new evidence, can an agent question it, revise course, or defer?</p>
           </div>
         </div>
         <div class="practice-item">
           <b>03</b>
           <div>
-            <h3 data-i18n="practice.3.title">Build for actual use.</h3>
-            <p data-i18n="practice.3.desc">Readable interfaces, thoughtful fallbacks, human review.</p>
+            <h3 data-i18n="practice.3.title">End-to-end traceability.</h3>
+            <p data-i18n="practice.3.desc">Can every score, extraction, and explanation trace back to structured records and versioned data?</p>
           </div>
         </div>
-        <div class="practice-stack">
-          <span>Python</span><span>FastAPI</span><span>SQL</span><span>Neo4j</span><span>PyTorch</span><span>TypeScript</span><span>WeChat</span><span>Cloud workflows</span>
+        <div class="practice-collab">
+          <div class="practice-collab-label" data-i18n="collab.label">OPEN TO COLLABORATION ON</div>
+          <div class="practice-stack">
+            <span data-i18n="collab.t1">Clinical AI evaluation</span>
+            <span data-i18n="collab.t2">Patient simulation</span>
+            <span data-i18n="collab.t3">Virtual medication</span>
+            <span data-i18n="collab.t4">Reproducible health data</span>
+          </div>
         </div>
       </div>
     </section>
@@ -2600,8 +2981,11 @@
         <div class="eyebrow" data-i18n="contact.eyebrow">NEXT / LET’S TALK</div>
         <h2 data-i18n-html="contact.title">Let’s build<br><em>something useful.</em></h2>
         <div class="contact-row">
-          <a class="contact-email" href="mailto:ccq33927@gmail.com">ccq33927@gmail.com <span>↗</span></a>
-          <button type="button" class="copy-email" id="copy-email" data-i18n="contact.copy">Copy email</button>
+          <a class="contact-email" href="mailto:ccq33927@gmail.com">ccq33927@gmail.com</a>
+          <div class="contact-actions">
+            <a class="contact-arrow" href="mailto:ccq33927@gmail.com" aria-label="Send email to ccq33927@gmail.com">↗</a>
+            <button type="button" class="copy-email" id="copy-email" data-i18n="contact.copy">Copy email</button>
+          </div>
         </div>
         <p class="contact-note" data-i18n="contact.note">Open to remote research collaborations on clinical AI evaluation, patient simulation, and reproducible health data workflows.</p>
       </div>
@@ -2634,8 +3018,14 @@
       en: {
         'accepted.label': "JOURNAL REVIEW",
         'accepted.desc': "Reviews automated methods for identifying basic features and patterns in fetal heart rate recordings during labor.",
+        'accepted.roleLabel': "AUTHORSHIP",
         'accepted.author': "Chuqian Chen · Co-author",
+        'accepted.scopeLabel': "FOCUS",
+        'accepted.scope': "Intrapartum CTG · Signal Feature Analysis",
         'accepted.status': "Accepted for publication",
+        'review.tag': "IN PEER REVIEW",
+        'review.desc': "Two additional manuscripts are currently under review.",
+        'review.count': "02 manuscripts",
         'research.more': "Additional research",
         'current1.label': "BENCHMARK DESIGN",
         'current1.title': "Virtual medication benchmarks",
@@ -2661,7 +3051,7 @@
         'hero.desc': "I’m Chuqian (Chloe) Chen. I work on virtual medication research, testing whether patient models capture what changes when treatment changes, and whether decision agents can recover when a prediction is wrong.",
         'hero.cta': "Current research",
         'hero.stat1': 'Selected<br>projects',
-        'hero.stat2': "Accepted<br>journal review",
+        'hero.stat2': "Accepted paper ·<br>2 under review",
         'hero.stat3': "Current research<br>threads",
         'art.n1.title': 'Health data',
         'art.n1.sub': 'Reports · Signals · Context',
@@ -2685,8 +3075,8 @@
         'filter.data': 'Data & evidence',
         'filter.product': 'Products',
         'papers.eyebrow': "02 / SELECTED PUBLICATIONS",
-        'papers.title': 'Papers &amp; <em>benchmarks.</em>',
-        'papers.desc': "An accepted review of automated analysis in intrapartum fetal heart rate monitoring.",
+        'papers.title': 'Selected <em>publications.</em>',
+        'papers.desc': "One accepted journal review in intrapartum fetal heart rate analysis, alongside two manuscripts currently under review.",
         'research.eyebrow': '03 / RESEARCH IN PROGRESS',
         'research.title': "Virtual <em>medication.</em>",
         'research.desc': "Three ongoing research threads: benchmarking patient models and agents, connecting evidence across scales, and improving agents through feedback. This work is not validated for clinical use.",
@@ -2712,13 +3102,18 @@
         'now.base': "Fudan University research team · USC ISI",
         'now.focusLabel': 'FOCUS',
         'now.focus': "Virtual Medication & Clinical AI Evaluation",
-        'practice.title': 'HOW I APPROACH THE WORK',
-        'practice.1.title': 'Start with the data.',
-        'practice.1.desc': 'Quality checks, clear schemas, reproducible pipelines.',
-        'practice.2.title': 'Keep the evidence close.',
-        'practice.2.desc': 'Traceable sources and explicit uncertainty.',
-        'practice.3.title': 'Build for actual use.',
-        'practice.3.desc': 'Readable interfaces, thoughtful fallbacks, human review.',
+        'practice.title': 'QUESTIONS THAT GUIDE MY WORK',
+        'practice.1.title': 'Counterfactual sensitivity.',
+        'practice.1.desc': 'Does a patient model reflect what shifts when treatment changes, rather than echoing baseline patterns?',
+        'practice.2.title': 'Error recovery & deferral.',
+        'practice.2.desc': 'When a prediction conflicts with new evidence, can an agent question it, revise course, or defer?',
+        'practice.3.title': 'End-to-end traceability.',
+        'practice.3.desc': 'Can every score, extraction, and explanation trace back to structured records and versioned data?',
+        'collab.label': 'OPEN TO COLLABORATION ON',
+        'collab.t1': 'Clinical AI evaluation',
+        'collab.t2': 'Patient simulation',
+        'collab.t3': 'Virtual medication',
+        'collab.t4': 'Reproducible health data',
         'exp.eyebrow': '05 / BACKGROUND',
         'exp.title': 'Experience &amp; <em>skills.</em>',
         'exp.desc': 'Research experience, academic training, and the technical toolkit I use daily.',
@@ -2757,8 +3152,14 @@
       zh: {
         'accepted.label': "期刊综述",
         'accepted.desc': "综述分娩过程中胎心率监护信号的基本特征和模式的自动分析方法。",
+        'accepted.roleLabel': "作者角色",
         'accepted.author': "陈楚茜 · 共同作者",
+        'accepted.scopeLabel': "主题方向",
+        'accepted.scope': "产时胎心监护 · 生理信号特征分析",
         'accepted.status': "已录用",
+        'review.tag': "同行评审中",
+        'review.desc': "另有两篇研究稿件正在同行评审中。",
+        'review.count': "02 篇在审",
         'research.more': "其他研究项目",
         'current1.label': "双层评测",
         'current1.title': "虚拟用药双层评测",
@@ -2784,7 +3185,7 @@
         'hero.desc': "我是陈楚茜（Chuqian / Chloe）。我做虚拟用药研究：换药后，患者模型能否分辨反应的变化？如果预测错了，智能体能否及时纠正？",
         'hero.cta': "查看当前研究",
         'hero.stat1': '精选<br>工程与研究项目',
-        'hero.stat2': "已录用<br>期刊综述",
+        'hero.stat2': "已录用综述 ·<br>2 篇在审",
         'hero.stat3': "当前<br>研究主线",
         'art.n1.title': '健康数据输入',
         'art.n1.sub': '报告 · 时序信号 · 上下文',
@@ -2808,8 +3209,8 @@
         'filter.data': '数据与证据',
         'filter.product': '独立产品',
         'papers.eyebrow': "02 / 论文成果",
-        'papers.title': '论文与<em>评测基准。</em>',
-        'papers.desc': "已录用综述：分娩过程中胎心率监护信号的自动分析。",
+        'papers.title': '学术<em>发表。</em>',
+        'papers.desc': "已录用一篇产时胎心率监护自动分析综述，另有两篇研究稿件正在同行评审中。",
         'research.eyebrow': '03 / 在研课题',
         'research.title': "虚拟<em>用药。</em>",
         'research.desc': "三条研究线同步进行：评测患者模型和智能体、连接患者与细胞层证据、研究反馈驱动的后训练。尚未经过临床验证。",
@@ -2835,13 +3236,18 @@
         'now.base': "复旦大学课题组 · USC ISI",
         'now.focusLabel': '方向',
         'now.focus': "虚拟用药与临床 AI 评测",
-        'practice.title': '我的工作方法',
-        'practice.1.title': '先打牢数据底座。',
-        'practice.1.desc': '质量核查、清晰 Schema 与可复现处理流水线。',
-        'practice.2.title': '让证据触手可及。',
-        'practice.2.desc': '每一条结论都保留来源脉络与不确定性说明。',
-        'practice.3.title': '为真实用户而建。',
-        'practice.3.desc': '清爽界面、审慎的降级策略与清晰的人机协作边界。',
+        'practice.title': '我持续追问的三个问题',
+        'practice.1.title': '换药反应辨别。',
+        'practice.1.desc': '当治疗方案改变时，患者模型是否真的捕捉到了反应变化，而不只是复述基线分布？',
+        'practice.2.title': '纠错与审慎暂缓。',
+        'practice.2.desc': '当预测与新证据冲突时，智能体能否质疑假设、修正决策，或在依据不足时主动暂缓？',
+        'practice.3.title': '全链路证据溯源。',
+        'practice.3.desc': '每一项风险估计、字段抽取与解释输出，是否都能回溯到结构化病历与版本化数据？',
+        'collab.label': '开放合作方向',
+        'collab.t1': '临床 AI 评测',
+        'collab.t2': '患者模拟',
+        'collab.t3': '虚拟用药',
+        'collab.t4': '可复现健康数据',
         'exp.eyebrow': '05 / 经历与技能',
         'exp.title': '背景与<em>技术栈。</em>',
         'exp.desc': '科研经历、教育背景与日常使用的核心技术工具箱。',
@@ -3652,8 +4058,8 @@
       return `<svg class="method-figure" viewBox="0 0 720 374" role="img" aria-label="${p.title}: ${figureDescriptions[i]}"><defs><marker id="arrow-${uid}" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="context-stroke" opacity="0.9"/><path d="M0 0L7 3.5L0 7Z" fill="#769562" opacity="0.85"/></marker></defs>${body}</svg>`;
     };
 
-    const projectVisual = (i, p) =>
-      `<div class="visual-top"><span>FIG. 0${i + 1} / ${p.label}</span><span>METHOD OVERVIEW</span></div>${projectFigure(i, p)}<div class="visual-bottom"><span>${p.subtitle[currentLang]}</span><button class="figure-expand" type="button" data-figure="${i}" aria-label="Enlarge ${p.title} method figure">${t('ui.enlarge')}</button></div>`;
+    const projectVisual = (i, p, figNum) =>
+      `<div class="visual-top"><span>FIG. 0${figNum} / ${p.label}</span><span>METHOD OVERVIEW</span></div>${projectFigure(i, p)}<div class="visual-bottom"><span>${p.subtitle[currentLang]}</span><button class="figure-expand" type="button" data-figure="${i}" data-fig-num="${figNum}" aria-label="Enlarge ${p.title} method figure">${t('ui.enlarge')}</button></div>`;
 
     const grid = document.querySelector('#projects');
 
@@ -3661,6 +4067,7 @@
       grid.innerHTML = '';
       [6, 4, 0, 1, 2, 3, 5].forEach((i, position) => {
         const p = projects[i];
+        const figNum = position + 1;
         const isFeatured = position === 0;
         const card = document.createElement('article');
         card.className = isFeatured ? 'project-card is-featured' : 'project-card';
@@ -3668,7 +4075,7 @@
         card.dataset.tone = String(i);
         card.hidden = currentFilter !== 'all' && p.category !== currentFilter;
         card.innerHTML = `
-          <div class="project-visual tone-${i}">${projectVisual(i, p)}</div>
+          <div class="project-visual tone-${i}">${projectVisual(i, p, figNum)}</div>
           <div class="project-body">
             ${isFeatured ? `<div class="featured-badge">★ ${t('ui.featured')}</div>` : ''}
             <div class="project-meta"><span>${p.label}</span><span>${p.type[currentLang]}</span></div>
@@ -3686,7 +4093,18 @@
       });
     }
 
-    function applyLanguage(lang) {
+    function applyLanguage(lang, preserveScroll = false) {
+      let anchorEl = null;
+      let anchorOffset = 0;
+      if (preserveScroll && scrollY > 120) {
+        const landmarks = Array.from(document.querySelectorAll('main section[id], main .contact'));
+        anchorEl = landmarks.reduce((best, el) => {
+          const dist = Math.abs(el.getBoundingClientRect().top - 104);
+          return !best || dist < best.dist ? { el, dist } : best;
+        }, null)?.el || null;
+        if (anchorEl) anchorOffset = anchorEl.getBoundingClientRect().top;
+      }
+
       currentLang = lang;
       try { localStorage.setItem('portfolio_lang', lang); } catch {}
       document.documentElement.lang = lang;
@@ -3704,10 +4122,15 @@
       const toggleBtn = document.querySelector('.motion-toggle');
       if (toggleBtn) toggleBtn.textContent = motionPaused ? t('art.resume') : t('art.pause');
       renderProjects();
+
+      if (anchorEl) {
+        const delta = anchorEl.getBoundingClientRect().top - anchorOffset;
+        if (Math.abs(delta) > 1) window.scrollBy({ top: delta, behavior: 'instant' });
+      }
     }
 
     document.getElementById('lang-toggle')?.addEventListener('click', () => {
-      applyLanguage(currentLang === 'en' ? 'zh' : 'en');
+      applyLanguage(currentLang === 'en' ? 'zh' : 'en', true);
     });
 
     // Category filter
@@ -3737,9 +4160,10 @@
       if (!btn) return;
       figureTrigger = btn;
       const i = Number(btn.dataset.figure);
+      const figNum = btn.dataset.figNum || (i + 1);
       const p = projects[i];
       document.querySelector('#figure-body').innerHTML = `
-        <div class="figure-counter">FIGURE 0${i + 1} · CONCEPTUAL METHOD OVERVIEW</div>
+        <div class="figure-counter">FIGURE 0${figNum} · CONCEPTUAL METHOD OVERVIEW</div>
         <h2 id="figure-title">${p.title}</h2>
         <div class="figure-scroll">${projectFigure(i, p, 'modal')}</div>
         <p class="figure-caption">${figureDescriptions[i]}</p>
@@ -4102,14 +4526,65 @@
       }
     });
 
+    // Mobile navigation drawer
+    const menuBtn = document.getElementById('nav-menu-btn');
+    const mobileNav = document.getElementById('mobile-nav');
+    function closeMobileNav() {
+      if (!menuBtn || !mobileNav) return;
+      mobileNav.classList.remove('is-open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    }
+    menuBtn?.addEventListener('click', e => {
+      e.stopPropagation();
+      const open = mobileNav.classList.toggle('is-open');
+      menuBtn.setAttribute('aria-expanded', String(open));
+    });
+    mobileNav?.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMobileNav));
+    document.addEventListener('click', e => {
+      if (mobileNav?.classList.contains('is-open') && !e.target.closest('#site-header')) closeMobileNav();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeMobileNav();
+    });
+    addEventListener('resize', () => { if (innerWidth > 640) closeMobileNav(); });
+
     // Floating Pill Header + Reading progress
     const siteHeader = document.getElementById('site-header');
     const readingBar = document.querySelector('.reading-progress span');
+    const navLinks = new Map();
+    document.querySelectorAll('header nav a[href^="#"], #mobile-nav a[href^="#"]').forEach(link => {
+      const id = link.getAttribute('href').slice(1);
+      if (!navLinks.has(id)) navLinks.set(id, []);
+      navLinks.get(id).push(link);
+    });
+    function setActiveNav(activeId) {
+      navLinks.forEach((links, id) => {
+        links.forEach(link => {
+          if (activeId && id === activeId) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+      });
+    }
+
+    const navSections = Array.from(navLinks.keys())
+      .map(id => [id, document.getElementById(id)])
+      .filter(([, el]) => Boolean(el));
+
     let scrollFrame = false;
     function onScrollFrame() {
       const distance = document.documentElement.scrollHeight - innerHeight;
       readingBar.style.transform = `scaleX(${distance > 0 ? Math.min(1, Math.max(0, scrollY / distance)) : 0})`;
       siteHeader.classList.toggle('is-scrolled', scrollY > 36);
+      if (scrollY < 240) {
+        setActiveNav(null);
+      } else {
+        let activeId = null;
+        const triggerY = Math.min(260, innerHeight * 0.34);
+        for (const [id, section] of navSections) {
+          if (section.getBoundingClientRect().top <= triggerY) activeId = id;
+        }
+        setActiveNav(activeId);
+      }
       scrollFrame = false;
     }
     addEventListener('scroll', () => {
@@ -4121,27 +4596,12 @@
     addEventListener('resize', onScrollFrame);
     onScrollFrame();
 
-    // Active nav section tracking
-    const navLinks = new Map();
-    document.querySelectorAll('header nav a[href^="#"]').forEach(link => {
-      navLinks.set(link.getAttribute('href').slice(1), link);
+    // Ensure revealed items inside collapsible Additional research appear immediately on open
+    document.querySelector('.research-more')?.addEventListener('toggle', e => {
+      if (e.currentTarget.open) {
+        e.currentTarget.querySelectorAll('.reveal').forEach(el => el.classList.add('is-visible'));
+      }
     });
-    if ('IntersectionObserver' in window && navLinks.size) {
-      const navObserver = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            navLinks.forEach((link, id) => {
-              if (id === entry.target.id) link.setAttribute('aria-current', 'location');
-              else link.removeAttribute('aria-current');
-            });
-          }
-        });
-      }, { rootMargin: '-30% 0px -55% 0px' });
-      navLinks.forEach((_, id) => {
-        const section = document.getElementById(id);
-        if (section) navObserver.observe(section);
-      });
-    }
 
     // Initialize language & projects, then set up scroll reveal
     applyLanguage(currentLang);
